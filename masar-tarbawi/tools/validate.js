@@ -1,0 +1,70 @@
+// فحص سلامة البيانات: node tools/validate.js  (كل الكتب الجاهزة وقائمة الكتب)
+//                     node tools/validate.js books/harthi  (كتاب واحد)
+const fs = require('fs'), vm = require('vm'), path = require('path');
+const ROOT = path.join(__dirname, '..');
+function load(files) { const w = {}; w.window = w; vm.createContext(w); files.forEach(f => vm.runInContext(fs.readFileSync(f, 'utf8'), w)); return w.MASAR; }
+function checkBook(dir) {
+  const M = load(['course.js', 'questions.js', 'notes.js'].map(f => path.join(dir, 'data', f))); const err = [];
+  M.questions.forEach(q => { const u = M.units.find(x => x.id === q.unit); const t = u && u.topics[q.topic]; if (!t) { err.push(q.id + ' topic'); return; }
+    if (q.page < t.from || q.page > t.to) err.push(q.id + ' page ' + q.page + ' outside topic ' + t.from + '-' + t.to);
+    if (q.options.length !== 4 || new Set(q.options).size !== 4) err.push(q.id + ' options'); if (q.near === q.correct) err.push(q.id + ' near==correct'); });
+  M.units.forEach(u => u.topics.forEach(t => t.nodes.forEach(n => { if ((n[2] < t.from || n[2] > t.to) && !(t.extra || []).includes(n[2])) err.push(u.id + ' «' + t.title + '» node «' + n[0] + '» p' + n[2] + ' outside ' + t.from + '-' + t.to); })));
+  const miss = p => (M.course.missingPages || []).some(m => p >= m.from && p <= m.to);
+  for (let p = M.course.firstPage || 1; p <= M.course.pageCount; p++) if (!miss(p) && !fs.existsSync(path.join(dir, 'pages', 'p-' + String(p).padStart(2, '0') + '.webp'))) err.push('missing page image ' + p);
+  /* تمارين الترتيب والتوصيل (اختيارية) */
+  const exf = path.join(dir, 'data', 'exercises.js');
+  if (fs.existsSync(exf)) {
+    const E = load([exf]).exercises || [], seen = new Set();
+    E.forEach(x => {
+      const tag = 'exercise ' + x.id, u = M.units.find(v => v.id === x.unit);
+      if (seen.has(x.id)) err.push(tag + ' duplicate id'); seen.add(x.id);
+      if (!u) { err.push(tag + ' unit'); return; }
+      const idm = /^(u\d+)-(o|m)\d+$/.exec(x.id || '');
+      if (!idm || idm[1] !== x.unit || (idm[2] === 'o') !== (x.type === 'order')) err.push(tag + ' id must be <unit>-o<n> for order or <unit>-m<n> for match');
+      if (!x.title || !x.prompt) err.push(tag + ' title/prompt');
+      const pages = x.pages || [x.page];
+      if (!Number.isInteger(x.page) || !pages.every(Number.isInteger)) { err.push(tag + ' page must be an integer'); return; }
+      if (!pages.includes(x.page)) err.push(tag + ' page not in pages');
+      pages.forEach(p => { if (p < u.from || p > u.to) err.push(tag + ' page ' + p + ' outside unit ' + u.from + '-' + u.to); });
+      // المحور مطلوب لأن زر «خريطة المحور» يعتمد عليه، والصفحة الرئيسية يجب أن تقع داخله
+      const t = u.topics[x.topic];
+      if (!Number.isInteger(x.topic) || !t) err.push(tag + ' topic');
+      else if ((x.page < t.from || x.page > t.to) && !(t.extra || []).includes(x.page)) err.push(tag + ' page ' + x.page + ' outside topic ' + t.from + '-' + t.to);
+      if (x.type === 'order') { if (!Array.isArray(x.items) || x.items.length < 3) err.push(tag + ' needs ≥3 items'); else { if (x.items.some(it => typeof it !== 'string' || !it.trim())) err.push(tag + ' empty item'); if (new Set(x.items).size !== x.items.length) err.push(tag + ' duplicate items'); } }
+      else if (x.type === 'match') {
+        if (!x.left || !x.right) err.push(tag + ' left/right headings');
+        if (!Array.isArray(x.pairs) || x.pairs.length < 3) err.push(tag + ' needs ≥3 pairs');
+        else { if (x.pairs.some(pr => pr.length !== 2 || !pr[0] || !pr[1])) err.push(tag + ' malformed pair');
+          if (new Set(x.pairs.map(pr => pr[0])).size !== x.pairs.length) err.push(tag + ' duplicate left');
+          if (new Set(x.pairs.map(pr => pr[1])).size !== x.pairs.length) err.push(tag + ' duplicate right'); }
+      } else err.push(tag + ' type');
+    });
+    M.exercises = E;
+  }
+  return { M, err };
+}
+let bad = 0;
+if (process.argv[2]) {
+  const { M, err } = checkBook(process.argv[2]); bad += err.length;
+  console.log(err.join('\n') || 'OK'); console.log(M.units.map(u => u.id + ': ' + u.topics.length + ' محاور/' + u.comparisons.length + ' مقارنات/' + u.figures.length + ' أعلام' + (M.exercises ? '/' + M.exercises.filter(x => x.unit === u.id).length + ' تمارين' : '')).join('\n'));
+} else {
+  const L = load([path.join(ROOT, 'data', 'library.js')]).library;
+  const ids = new Set(); if (L.books.filter(b => b.legacy).length > 1) { console.log('أكثر من كتاب legacy'); bad++; }
+  L.books.forEach(b => {
+    if (ids.has(b.id)) { console.log(b.id + ': معرّف مكرر'); bad++; } ids.add(b.id);
+    if (b.status !== 'ready') { // كتاب قيد الإعداد: تُفحص صور صفحاته فقط إن وُجد مجلدها
+      const pd = path.join(ROOT, b.dir, 'pages'); let note = '';
+      if (fs.existsSync(pd)) { const want = (b.pageFiles || []).filter(p => !fs.existsSync(path.join(pd, 'p-' + String(p).padStart(2, '0') + '.webp')));
+        if (want.length) { note = '; صور ناقصة: ' + want.join(','); bad++; } else note = '; صور الصفحات: ' + fs.readdirSync(pd).filter(f => f.endsWith('.webp')).length; }
+      console.log(b.id + ': قيد الإعداد (لم يُفحص محتواه)' + note); return; }
+    const { M, err } = checkBook(path.join(ROOT, b.dir));
+    if (M.units.length !== b.units) err.push('library units ' + b.units + ' ≠ ' + M.units.length);
+    if (M.questions.length !== b.questions) err.push('library questions ' + b.questions + ' ≠ ' + M.questions.length);
+    { const miss = p => (M.course.missingPages || []).some(m => p >= m.from && p <= m.to); let have = 0; for (let p = M.course.firstPage || 1; p <= M.course.pageCount; p++) if (!miss(p)) have++;
+      if (have !== b.pages) err.push('library pages ' + b.pages + ' ≠ ' + have); }
+    if (!!b.exercises !== !!M.exercises) err.push(b.exercises ? 'library exercises: true but no data/exercises.js' : 'data/exercises.js exists but library lacks exercises: true');
+    if (M.course.author !== b.author) err.push('library author «' + b.author + '» ≠ «' + M.course.author + '»');
+    bad += err.length; console.log(b.id + ': ' + (err.join('; ') || 'OK'));
+  });
+}
+process.exitCode = bad ? 1 : 0;
