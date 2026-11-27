@@ -15,7 +15,8 @@
 - التحقق من البنية والأعداد: `node tools/validate.js`
 - مطابقة الاقتباسات: `python3 tools/check_quotes.py books/<id>` (يقارن بـ `reference/*.txt` و`reference/verified.txt`)
 - التغطية: داخل مجلد الكتاب `python3 ../../tools/coverage.py .` يولّد `COVERAGE.md` من `coverage_meta.py`
-- الأسئلة: عدّل `books/<id>/questions_src.py` ثم `python3 tools/build_questions.py books/<id>` فيولّد `data/questions.js` (لا تعدّله يدويًا). ارفع `BANK_VERSION` حين يتغير محتوى البدائل (يصفّر إجابات المتدربين المحفوظة لذلك الكتاب فقط). القيم الحالية: harthi 5, zahrani 3, manahij 4, madkhal 3, tadris 2, qiyada 3, taqniyat 4, usul 1, muqaddima 1.
+- الأسئلة: عدّل `books/<id>/questions_src.py` ثم `python3 tools/build_questions.py books/<id>` فيولّد `data/questions.js` (لا تعدّله يدويًا). ارفع `BANK_VERSION` حين يتغير محتوى البدائل (يصفّر إجابات المتدربين المحفوظة لذلك الكتاب فقط). القيم الحالية: harthi 6, zahrani 3, manahij 4, madkhal 3, tadris 3, qiyada 3, taqniyat 5, usul 1, muqaddima 1.
+- قرينة الطول: لا يدل طول البديل على الجواب. الهدف في كل بنك: الجواب أطول البدائل في نحو ربع الأسئلة أو أقل، وأقصرها في نحو ربعها أو أقل، ونسبة طوله إلى متوسط المشتتات بين ٠٫٨ و١٫٢؛ ويُستثنى ما كانت بدائله أسماء ثابتة من المذكرة (مراحل، أنواع، كلمة واحدة). تُعدَّل المشتتات بألفاظ المذكرة وتبقى خاطئة بنصها.
 - الاختبارات (تحتاج خادم 8080): `tools/tests/` فيها `e2e.py` و`e2e_all.py` و`step3.py` و`student.py` و`srs.py` و`drills.py` و`nav.py` و`map_filter.py` و`no_units.py` و`drills_all.py` و`book_<id>.py`، ويحتاج `a11y.py` (مسار axe-core) و`library.py` (نسخة اختبار على 8081) إعدادًا خاصًّا. مخرج «ERR []» يعني بلا أخطاء.
 
 ## مسار المحتوى لكل كتاب
@@ -27,7 +28,7 @@
 - تمارين الترتيب والتوصيل في `books/<id>/data/exercises.js`، وتُفعَّل بـ`exercises: true` في `data/library.js`. مفعّلة لكل الكتب التسعة: harthi ٢٦، zahrani ٢٠، tadris ٢٣، qiyada ٢٣، taqniyat ١٤، manahij ٢٠، madkhal ١٢، usul ١٥، muqaddima ٢٠ (١٧٣ تمرينًا: ٤٣ ترتيب و١٣٠ توصيل). كُتبت مسودات الكتب الستة بوكلاء مستقلين ثم رُوجعت على نص المذكرة. قاعدة الترتيب: تتابع حقيقي فقط (مراحل، خطوات، تواريخ، هرم) مرقّم أو صريح في المذكرة، لا تعداد مرقّم. عناصرها من course.js المدقق أو نص المذكرة، ولا ترتيب إلا لتسلسل نصت عليه المذكرة.
 
 ## النشر
-نُشر كل شيء حتى الإصدار v53 (وفيه الكتابان الثامن usul والتاسع muqaddima) عبر أداة Artifact على الرابط https://claude.ai/artifact/EFdXuQVaryPoarRMteexRC. من Claude Code يمكن رفع المجلد كما هو إلى أي استضافة ثابتة.
+نُشر كل شيء حتى الإصدار v54 (v53: الكتابان الثامن usul والتاسع muqaddima؛ v54: إزالة قرينة طول الجواب من بنوك taqniyat وtadris وharthi) عبر أداة Artifact على الرابط https://claude.ai/artifact/EFdXuQVaryPoarRMteexRC. من Claude Code يمكن رفع المجلد كما هو إلى أي استضافة ثابتة.
 
 ## قرارات معتمدة (بنية الأنشطة)
 - الوحدة أداة تصفية داخل نطاق «المقرر كاملًا»، لا صفحات أنشطة منفصلة. (حلّ شريط «الوحدة» المشترك محلّ فلتر الخرائط الأول.)
