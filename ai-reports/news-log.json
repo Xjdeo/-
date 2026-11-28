@@ -1,15 +1,99 @@
 {
   "description": "سجل منع التكرار لتقارير الذكاء الاصطناعي اليومية. يُقرأ قبل كل تقرير ويُحدَّث بعده.",
   "last_report": {
-    "date": "2026-11-21",
-    "prepared_at": "2026-11-21T09:40:00+03:00",
-    "coverage_start": "2026-11-17T22:15:00+03:00",
-    "coverage_end": "2026-11-21T09:40:00+03:00",
-    "file": "ai-reports/reports/2026-11-21.md",
-    "doc_url": "https://claude.ai/artifact/3bsrF9C6pbL1LByR6rPrMo",
+    "date": "2026-11-28",
+    "prepared_at": "2026-11-28T09:40:00+03:00",
+    "coverage_start": "2026-11-21T09:40:00+03:00",
+    "coverage_end": "2026-11-28T09:40:00+03:00",
+    "file": "ai-reports/reports/2026-11-28.md",
+    "doc_url": "https://claude.ai/artifact/ENWaiUSYSf9b3xsVv3CdjU",
     "cadence": "weekly (Saturday)"
   },
   "items": [
+    {
+      "id": "openai-healthcare-api-protein-research",
+      "title": "OpenAI healthcare configurations in API; GPT-6 protein design research",
+      "company": "OpenAI",
+      "url": "https://openai.com/research/index/",
+      "announced": "2026-11-24",
+      "first_listed": "2026-11-28",
+      "availability": "unverified terms",
+      "verification": "official-search",
+      "notes": "titles only"
+    },
+    {
+      "id": "anthropic-artifacts-as-apps",
+      "title": "Install artifacts as Mac/Windows apps (beta)",
+      "company": "Anthropic",
+      "url": "https://claude.com/resources/articles/install-as-app",
+      "announced": "2026-11-24",
+      "first_listed": "2026-11-28",
+      "availability": "beta, all plans",
+      "verification": "official-search"
+    },
+    {
+      "id": "nvidia-huang-reinstated",
+      "title": "NVIDIA board reinstates Jensen Huang as CEO",
+      "company": "NVIDIA",
+      "url": "https://nvidianews.nvidia.com/news/nvidia-board-reinstates-jensen-huang-as-president-ceo-and-board-director",
+      "announced": "2026-11-23",
+      "first_listed": "2026-11-28",
+      "availability": "in effect",
+      "verification": "official-search",
+      "notes": "update to nvidia-ceo-resignation"
+    },
+    {
+      "id": "anthropic-enterprise-frontier-safeguards",
+      "title": "Enterprise Frontier Safeguards (ZDR) beta",
+      "company": "Anthropic",
+      "url": "https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/overview",
+      "announced": "2026-11-23",
+      "first_listed": "2026-11-28",
+      "availability": "beta, by request",
+      "verification": "official-search"
+    },
+    {
+      "id": "openai-businesses-outside-us",
+      "title": "Businesses in ChatGPT eligible outside US",
+      "company": "OpenAI",
+      "url": "https://openai.com/index/introducing-businesses-chatgpt/",
+      "announced": "2026-11-19",
+      "first_listed": "2026-11-28",
+      "availability": "beta",
+      "verification": "official-search",
+      "notes": "update to openai-businesses-in-chatgpt"
+    },
+    {
+      "id": "openai-voice-retirement-confirmed",
+      "title": "Advanced/Standard Voice retirement on 2026-12-11 confirmed",
+      "company": "OpenAI",
+      "url": "https://help.openai.com/en/articles/20001638-retiring-advanced-and-standard-voice-in-chatgpt",
+      "announced": "2026-11-10",
+      "first_listed": "2026-11-28",
+      "availability": "retires 2026-12-11",
+      "verification": "official-search",
+      "notes": "moved from unconfirmed"
+    },
+    {
+      "id": "ant-ling-3-2-flash",
+      "title": "Ling-3.2-flash",
+      "company": "Ant Group",
+      "url": "https://developer.ant-ling.com/en/docs/models/ling/",
+      "announced": "2026-11",
+      "first_listed": "2026-11-28",
+      "availability": "API and chat; weights unconfirmed",
+      "verification": "secondary"
+    },
+    {
+      "id": "anthropic-opus-4-8-fast-deprecation",
+      "title": "Opus 4.8 fast mode removal on 2026-11-30",
+      "company": "Anthropic",
+      "url": "https://platform.claude.com/docs/en/release-notes/overview",
+      "announced": "2026-11",
+      "first_listed": "2026-11-28",
+      "availability": "removal 2026-11-30",
+      "verification": "official-search"
+    },
     {
       "id": "openai-chatgpt-space-plus",
       "title": "ChatGPT Space rolling out to Plus",
@@ -419,14 +503,6 @@
       "status": "conflicting dates (Nov 7 vs Nov 14)"
     },
     {
-      "id": "openai-voice-retirement-dec-11",
-      "title": "ChatGPT Advanced/Standard Voice retirement on 2026-12-11 for GPT-Live",
-      "company": "OpenAI",
-      "url": "https://releasebot.io/updates/openai/chatgpt",
-      "first_listed": "2026-11-17",
-      "status": "secondary only"
-    },
-    {
       "id": "us-federal-deepseek-removal",
       "title": "US federal civilian systems to remove DeepSeek",
       "company": "DeepSeek",
@@ -449,14 +525,6 @@
       "url": "https://getcoai.com/news/xai-makes-grok-video-generator-free-as-openai-launches-gpt-5",
       "first_listed": "2026-11-21",
       "status": "likely recycled Aug 2025 news"
-    },
-    {
-      "id": "deepseek-release-nov-23",
-      "title": "DeepSeek release expected ~Nov 23",
-      "company": "DeepSeek",
-      "url": "",
-      "first_listed": "2026-11-21",
-      "status": "tracker speculation"
     },
     {
       "id": "meta-muse-privacy-charm-price",
@@ -497,32 +565,60 @@
       "url": "https://aiweekly.co/alerts/isomorphic-labs-in-talks-for-5b-round-at-50b-valuation",
       "first_listed": "2026-11-21",
       "status": "talks only"
+    },
+    {
+      "id": "gpt-6-2-usage-limits",
+      "title": "GPT-6.2 Astra usage caps reached 40% faster",
+      "company": "OpenAI",
+      "url": "https://tecadmin.net/november-2026-ai-model-releases/",
+      "first_listed": "2026-11-28",
+      "status": "single secondary source"
+    },
+    {
+      "id": "openai-private-inference-pilot",
+      "title": "OpenAI Private Inference limited pilot (Nov 26)",
+      "company": "OpenAI",
+      "url": "https://venturebeat.com/ai/openais-new-private-intelligence-targets-a-growing-enterprise-concern-who-can-see-your-ai-data/",
+      "first_listed": "2026-11-28",
+      "status": "single newsletter; product in preview"
+    },
+    {
+      "id": "openai-cisco-shirudo",
+      "title": "OpenAI and Cisco introduce Shirudo",
+      "company": "OpenAI",
+      "url": "",
+      "first_listed": "2026-11-28",
+      "status": "no page found"
+    },
+    {
+      "id": "ant-ling-3-2-air-mit",
+      "title": "Ling-3.2-air open weights MIT",
+      "company": "Ant Group",
+      "url": "https://note.com/right_crab9040/n/n1e8b2daeba30?hl=en",
+      "first_listed": "2026-11-28",
+      "status": "not found"
     }
   ],
   "upcoming": [
     {
-      "date": "2026-11-23",
-      "event": "ChatGPT for Academic Researchers applications open"
-    },
-    {
-      "date": "2026-11-25",
-      "event": "qwen4-max-preview ends; ERNIE 5.5 Flash weights promised"
-    },
-    {
       "date": "2026-11-30",
-      "event": "AWS re:Invent Nov 30 - Dec 4"
+      "event": "Claude Opus 4.8 fast mode removed"
     },
     {
       "date": "2026-12-01",
-      "event": "Gemini 4 Carbon price rises to $4/$20 (one source: Nov 30)"
+      "event": "Gemini 4 Carbon price rises to $4/$20"
+    },
+    {
+      "date": "2026-12-02",
+      "event": "EU AI Act prohibition on certain content-generating/manipulating systems begins (details unverified)"
     },
     {
       "date": "2026-12",
-      "event": "Copilot Code GA (plan)"
+      "event": "AWS re:Invent 2026 (dates unverified); Copilot Code GA (plan)"
     },
     {
       "date": "2026-12-11",
-      "event": "ChatGPT legacy voice retirement (unconfirmed)"
+      "event": "ChatGPT legacy voice retirement (confirmed)"
     },
     {
       "date": "2026-12-17",
@@ -535,6 +631,10 @@
     {
       "date": "2027-02-10",
       "event": "Claude Meetings free docs/boards period ends"
+    },
+    {
+      "date": "TBD",
+      "event": "ERNIE 5.5 Flash Preview weights (promised by Nov 25, not confirmed)"
     }
   ],
   "unlogged_daily_reports_backfilled": [
@@ -549,6 +649,13 @@
     {
       "date": "2026-11-20",
       "url": "https://claude.ai/artifact/TLupRDjjAF5uFEdxT3a7Y9"
+    }
+  ],
+  "resolved_unconfirmed": [
+    {
+      "id": "deepseek-release-nov-23",
+      "resolution": "did not happen (no release found by 2026-11-28)",
+      "date": "2026-11-28"
     }
   ]
 }
