@@ -9,7 +9,7 @@ async def main():
         errs=[]; pg.on('pageerror',lambda e:errs.append(str(e)))
         await pg.goto(B+'#course'); await pg.evaluate("localStorage.clear()"); await pg.reload(); await pg.wait_for_timeout(300)
         ok('course has one whole-course hero (no stage cards)', await pg.locator('.course-hero').count()==1 and await pg.locator('.stage').count()==0)
-        await pg.click('.course-hero button:has-text("خرائط المفاهيم")'); await pg.wait_for_timeout(300)
+        await pg.click('.start-path button:has-text("خرائط المفاهيم")'); await pg.wait_for_timeout(300)
         ok('hero maps button opens whole-course maps', 'unit-all-maps' in pg.url)
         nav=await pg.locator('#nav').inner_text()
         ok('nav labels', 'الاختبار الشامل' in nav and 'خلاصة المقرر' in nav, nav.replace('\n','|'))

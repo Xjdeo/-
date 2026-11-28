@@ -406,7 +406,7 @@ function welcomeView() {
   <ul class="wl-books" aria-label="الكتب الجاهزة للمذاكرة">${ready().map(b => `<li><button class="wl-book" onclick="M.openBook('${b.id}')">
     <span class="wl-mark" aria-hidden="true">${esc(b.mark || b.title.slice(0, 1))}</span>
     <span class="wl-info"><span class="wl-title">${esc(b.title)}</span><span class="wl-author">${esc(b.author)}</span>
-    <span class="wl-facts">${AR(b.units)} وحدات · ${countQ(b.questions)}</span></span>
+    <span class="wl-facts">${AR(b.units)} وحدات، ${countQ(b.questions)}</span></span>
     <span class="wl-badge">جاهز</span></button></li>`).join('')}</ul>
   <h2 class="wl-books-h">ماذا تجد في كل كتاب</h2>
   <ul class="wl-features">
@@ -428,8 +428,8 @@ function libraryView() {
   const card = b => {
     const isReady = b.status === 'ready', p = isReady ? bookProgress(b) : null, cur = b.id === lastId && isReady;
     const done = p ? pct(Math.min(p.answered, b.questions), b.questions) : 0;
-    const meta = [b.kind, b.institution, b.year].filter(Boolean).map(esc).join(' · ');
-    const facts = [b.code ? 'المقرر ' + esc(b.code) : '', AR(b.pages) + ' صفحة', isReady ? unitsN(b.units) : '', isReady ? countQ(b.questions) : ''].filter(Boolean).join(' · ');
+    const meta = [b.kind, b.institution, b.year].filter(Boolean).map(esc).join('، ');
+    const facts = [b.code ? 'المقرر ' + esc(b.code) : '', AR(b.pages) + ' صفحة', isReady ? unitsN(b.units) : '', isReady ? countQ(b.questions) : ''].filter(Boolean).join('، ');
     return `<li class="book-card ${isReady ? '' : 'is-soon'} ${cur ? 'is-current' : ''}" style="${BOOK_TONE[b.id] ? `--tone:${BOOK_TONE[b.id]}` : ''}">
     <div class="book-spine" aria-hidden="true"><span>${esc(b.mark || b.title.slice(0, 1))}</span></div>
     <div class="book-body">
@@ -438,7 +438,7 @@ function libraryView() {
       <p class="book-facts">${facts}</p>
       ${isReady && b.draft ? `<details class="book-review"><summary><span class="book-badge">مدقق</span> تفاصيل المراجعة</summary><p>${esc(b.draft)}</p></details>` : ''}
       ${isReady ? `<div class="book-progress"><div class="bar b1" role="img" aria-label="أجبت عن ${AR(p.answered)} من ${AR(b.questions)} سؤالًا"><span style="width:${done}%"></span></div>
-        <span class="small">${p.answered ? `أجبت عن ${AR(Math.min(p.answered, b.questions))} من ${AR(b.questions)} · صحيحة ${AR(p.correct)}` : 'لم تبدأ بعد'}</span></div>
+        <span class="small">${p.answered ? `أجبت عن ${AR(Math.min(p.answered, b.questions))} من ${AR(b.questions)}، صحيحة ${AR(p.correct)}` : 'لم تبدأ بعد'}</span></div>
         ${p.answered ? `<p class="small book-due">${p.due ? `مستحق للمراجعة اليوم: ${countQ(p.due)}.` : 'لا مراجعة مستحقة اليوم.'}</p>` : ''}
         ${p.running ? `<p class="book-alert" role="status">محاولة اختبار جارية في هذا الكتاب.</p>` : ''}
         <div class="actions"><button class="primary" onclick="M.openBook('${b.id}')">${p.answered ? 'ادخل الكتاب' : 'ابدأ هذا الكتاب'}</button>
@@ -510,24 +510,24 @@ function courseView() {
   const active = activeExams();
   const rows = UNITS.map(u => { const s = unitStats(u.id); return { u, s, done: pct(s.answered, s.total), acc: pct(s.correct, s.answered) }; });
   const masteredN = UNITS.filter(u => mastered(u.id)).length;
+  const SP = startSteps(all);
   $('#main').innerHTML = `
   <section class="course-hero">
     <p class="book-switch"><span>${esc(C.title)} — <strong>${esc(C.author)}</strong></span><button class="row-link" onclick="M.go('#library')">تغيير الكتاب</button></p>
     <div class="eyebrow">مسار · ${esc(C.title)}${C.code ? ' (' + esc(C.code) + ')' : ''}</div>
     <h1>المقرر كله<br>في مكان واحد</h1>
     <p>مراجعة ${esc(C.reference)} ${byA(C)}: ${unitsN(UNITS.length)} ${esc(C.orderNote)}.</p>
-    <p class="course-meta">${AR(ALL.topics.length)} محورًا · ${AR(ALL.comparisons.length)} مقارنة · ${AR(all.total)} سؤالًا · الصفحات ${pagesOf(ALL)}</p>
+    <p class="course-meta">${AR(ALL.topics.length)} محورًا، ${AR(ALL.comparisons.length)} مقارنة، ${AR(all.total)} سؤالًا، الصفحات ${pagesOf(ALL)}</p>
     <div class="actions">
-      ${lastOk ? `<button class="primary" onclick="M.go('#unit-${last.unit}-${last.tab}')">تابع من حيث توقفت</button>` : `<button class="primary" onclick="M.startPractice('all', true)">ابدأ التدريب</button>`}
-      ${tabsFor(ALL).filter(t => t[0] !== 'home' && (lastOk || t[0] !== 'practice')).map(t => `<button onclick="M.go('${t[0] === 'exam' ? '#mock' : t[0] === 'figures' ? '#figures' : '#unit-all-' + t[0]}')">${esc(tabLabel(ALL, t[0]))}</button>`).join('')}
-      <button onclick="M.go('#bank')">بنك الأسئلة</button>
+      ${lastOk ? `<button class="primary" onclick="M.go('#unit-${last.unit}-${last.tab}')">تابع من حيث توقفت</button>` : `<button class="primary" onclick="${SP.cur < 0 ? "M.go('#mock')" : SP.steps[SP.cur].go}">${SP.cur < 0 ? 'أعد الاختبار الشامل' : 'ابدأ الخطوة التالية'}</button>`}
+      <span class="bank-cta"><button onclick="M.go('#bank')">بنك الأسئلة</button><span class="bank-hint">صفِّ بالنوع، أو اعرض الأسئلة بإجاباتها</span></span>
     </div>
     ${lastOk ? `<p class="resume">آخر نشاط: ${esc(tabLabel(U[last.unit], last.tab))} — ${esc(U[last.unit].isAll ? 'المقرر كاملًا' : U[last.unit].name)}</p>` : ''}
     ${all.answered ? `<p class="overall">أجبت عن ${AR(all.answered)} من ${AR(all.total)} سؤالًا في المقرر.</p>` : ''}
   </section>
   ${LS_OK ? '' : `<div class="banner" role="status"><p><strong>المتصفح لا يسمح بحفظ البيانات</strong> (تصفح خاص أو إعدادات خصوصية). الموقع يعمل، لكن تقدمك ومحاولاتك تضيع عند إغلاق الصفحة أو إعادة تحميلها.</p></div>`}
   ${bankResetFor[BOOK.id] ? `<div class="banner" role="status"><p><strong>حُدّث بنك الأسئلة بعد مراجعة شاملة.</strong> أُعيد ضبط إجابات التدريب والمحاولات الجارية لأن البدائل تغيّرت؛ أما المفضلة وسجل نتائج الاختبارات السابقة فباقية.</p><button onclick="this.parentElement.remove()">حسنًا</button></div>` : ''}
-  ${startPath(all)}
+  ${startPath(SP)}
   ${active.map(e => `<div class="banner" role="status"><p><strong>محاولة اختبار جارية:</strong> ${e.scope === 'all' ? 'الاختبار الشامل' : 'الاختبار الشامل · ' + U[e.scope].name} — متبقٍ ${fmtTime(e.end - Date.now())}. الوقت يستمر حتى لو غادرت الصفحة.</p><button class="primary" onclick="M.go('${e.scope === 'all' ? '#mock' : '#unit-' + e.scope + '-exam'}')">تابع الاختبار</button></div>`).join('')}
   <section class="dash" aria-labelledby="dashTitle">
     <div class="dash-head"><div><h2 id="dashTitle">لوحة التقدم</h2><p class="small" style="margin:0">تُحسب من إجاباتك الفعلية في التدريب وبنك الأسئلة. <button class="row-link small" onclick="M.go('#about')">معنى المؤشرات</button></p></div></div>
@@ -542,7 +542,7 @@ function courseView() {
         <div class="legend"><span><i class="l1"></i>الإنجاز</span><span><i class="l2"></i>الدقة</span></div>
         <ul class="bars">${rows.map(r => `<li><span class="bl">الوحدة ${AR(r.u.number)}</span><div class="track" role="img" aria-label="الوحدة ${AR(r.u.number)}: الإنجاز ${AR(r.done)}٪، الدقة ${r.s.answered ? AR(r.acc) + '٪' : 'لا إجابات بعد'}">
           <div class="bar b1"><span style="width:${r.done}%"></span></div><div class="bar b2"><span style="width:${r.s.answered ? r.acc : 0}%"></span></div>
-          <span class="bv">إنجاز ${AR(r.done)}٪ · دقة ${r.s.answered ? AR(r.acc) + '٪' : '—'}</span></div></li>`).join('')}</ul>
+          <span class="bv">إنجاز ${AR(r.done)}٪، دقة ${r.s.answered ? AR(r.acc) + '٪' : '—'}</span></div></li>`).join('')}</ul>
       </div>
       <div class="dash-box"><h3>الوحدات المثبّتة</h3>
         <p class="small" style="margin:0">${favs.filter(id => U[id]).length ? favs.filter(id => U[id]).map(id => '★ ' + U[id].name).join('، ') + '. تظهر أولًا في شريط «الوحدة».' : 'لا وحدات مثبّتة. اختر وحدة من شريط «الوحدة» داخل الأنشطة ثم اضغط «ثبّت الوحدة» لتظهر أولًا فيه.'}</p>
@@ -556,27 +556,31 @@ function courseView() {
   renderAside();
 }
 /* «ابدأ من هنا»: مسار ثابت من أربع خطوات، تُعلَّم المنجزة منها والخطوة التالية بحسب تقدم الطالب */
-function startPath(all) {
+function startSteps(all) {
   const seen = store.get('seen', {}) || {}, hist = store.get('hist:all', []) || [];
   const tabs = tabsFor(ALL).map(t => t[0]), drills = ['order', 'match'].filter(id => tabs.includes(id));
   const b = (go, label) => `<button onclick="${go}">${esc(label)}</button>`;
+  const practiceGo = `M.startPractice('all', ${all.answered === all.total ? 'true' : 'false'})`;
   const steps = [
-    { t: 'اقرأ خلاصة المقرر', d: 'صورة عامة عن الوحدات قبل التفاصيل.', done: !!seen.summary,
+    { t: 'اقرأ خلاصة المقرر', d: 'صورة عامة عن الوحدات قبل التفاصيل.', done: !!seen.summary, go: "M.go('#unit-all-summary')",
       btns: b("M.go('#unit-all-summary')", tabLabel(ALL, 'summary')) },
-    { t: 'افهم المفاهيم وعلاقاتها', d: 'الخرائط تربط المحاور بفروعها، والمقارنات تميّز المتشابه.', done: !!(seen.maps || seen.compare),
+    { t: 'افهم المفاهيم وعلاقاتها', d: 'الخرائط تربط المحاور بفروعها، والمقارنات تميّز المتشابه.', done: !!(seen.maps || seen.compare), go: "M.go('#unit-all-maps')",
       btns: b("M.go('#unit-all-maps')", 'خرائط المفاهيم') + b("M.go('#unit-all-compare')", 'المقارنات') + (tabs.includes('figures') ? b("M.go('#figures')", 'الأعلام والنظريات') : '') },
     { t: 'تدرّب وصحّح أخطاءك', d: all.answered ? `أجبت عن ${AR(all.answered)} من ${AR(all.total)} سؤالًا، والأسئلة الخاطئة تعود إليك في المراجعة.` : 'أسئلة على المقرر كله، مع تعليل كل إجابة من نص المذكرة.',
-      done: all.total > 0 && all.answered === all.total,
-      btns: b(`M.startPractice('all', ${all.answered === all.total ? 'true' : 'false'})`, 'التدريب الموضوعي') + drills.map(id => b(`M.go('#unit-all-${id}')`, tabLabel(ALL, id))).join('') },
-    { t: 'قِس نفسك', d: hist.length ? `آخر نتيجة في الاختبار الشامل: ${AR(hist[0].s)} من ${AR(hist[0].t)}.` : 'اختبار بوقت محدد، لا يظهر تصحيحه إلا بعد التسليم.', done: hist.length > 0,
+      done: all.total > 0 && all.answered === all.total, go: practiceGo,
+      btns: b(practiceGo, 'التدريب الموضوعي') + drills.map(id => b(`M.go('#unit-all-${id}')`, tabLabel(ALL, id))).join('') },
+    { t: 'قِس نفسك', d: hist.length ? `آخر نتيجة في الاختبار الشامل: ${AR(hist[0].s)} من ${AR(hist[0].t)}.` : 'اختبار بوقت محدد، لا يظهر تصحيحه إلا بعد التسليم.', done: hist.length > 0, go: "M.go('#mock')",
       btns: b("M.go('#mock')", 'الاختبار الشامل') }
   ];
-  const cur = steps.findIndex(s => !s.done);
+  return { steps, cur: steps.findIndex(s => !s.done) };
+}
+function startPath(SP) {
+  const { steps, cur } = SP;
   return `<section class="start-path" aria-labelledby="startTitle">
     <h2 id="startTitle">ابدأ من هنا</h2>
     <p class="small sp-intro">${cur < 0 ? 'أنهيت الخطوات الأربع. أعد الاختبار الشامل بعد مراجعة أخطائك.' : 'مسار مقترح للمذاكرة في أربع خطوات، وتظهر عليه الخطوة التي وصلت إليها.'}</p>
     <ol class="sp-steps">${steps.map((s, i) => `<li class="${s.done ? 'done' : i === cur ? 'current' : ''}"${i === cur ? ' aria-current="step"' : ''}>
-      <span class="sp-num" aria-hidden="true">${s.done ? '✓' : AR(i + 1)}</span>
+      <span class="sp-num" aria-hidden="true">${s.done ? '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>' : AR(i + 1)}</span>
       <div class="sp-body"><h3>${s.t}${s.done ? ' <span class="sp-tag">تمّت</span>' : i === cur ? ' <span class="sp-tag now">خطوتك التالية</span>' : ''}</h3>
       <p class="small">${s.d}</p><div class="sp-btns">${s.btns}</div></div></li>`).join('')}</ol>
   </section>`;
@@ -627,7 +631,7 @@ function unitHome(u) {
   ${u.note ? `<div class="note">${esc(u.note)}</div>` : ''}
   ${actMap(u)}
     ${u.figures.length ? '' : '<p class="small">لا ترد في هذه الوحدة أعلام أو نظريات، لذلك لا يظهر تبويبها. انظر الصفحة العامة للأعلام والنظريات.</p>'}
-  <section class="panel"><h2>محاور الوحدة</h2><ol style="margin:0;padding-inline-start:1.3em">${u.topics.map((t, i) => `<li style="margin:.25em 0"><button class="row-link" onclick="M.openMap('${u.id}',${i})">${esc(t.title)}</button> <span class="small">(${qCountLabel(unitQs(u.id).filter(q => q.topic === i).length)} · ص ${tPages(t)})</span></li>`).join('')}</ol></section>
+  <section class="panel"><h2>محاور الوحدة</h2><ol style="margin:0;padding-inline-start:1.3em">${u.topics.map((t, i) => `<li style="margin:.25em 0"><button class="row-link" onclick="M.openMap('${u.id}',${i})">${esc(t.title)}</button> <span class="small">(${qCountLabel(unitQs(u.id).filter(q => q.topic === i).length)}، ص ${tPages(t)})</span></li>`).join('')}</ol></section>
   <p class="small">الاختبار الشامل لهذه الوحدة: ${countQ(n)} في ${countMin(n)} (دقيقة لكل سؤال)، تُسحب جميع أسئلة الوحدة بترتيب عشوائي، ولا يظهر التصحيح إلا بعد التسليم.</p>${foot()}`;
 }
 
@@ -664,7 +668,7 @@ function allHome() {
   <div class="actions"><button class="primary has-ic" data-ic="play" onclick="M.startPractice('all', ${s.answered === n ? 'true' : 'false'})">${ic('play')}${label}</button><button onclick="M.go('#mock')">${ex && !ex.submitted ? 'تابع الاختبار الشامل' : 'الاختبار الشامل'}</button></div>
   <p class="resume">${!s.answered ? 'لم تبدأ بعد.' : `أجبت عن ${AR(s.answered)} من ${AR(n)}، منها ${AR(s.correct)} صحيحة${s.wrong ? ' و' + AR(s.wrong) + ' خاطئة' : ''}.`} التقدم هنا هو تقدمك نفسه في الوحدات؛ السؤال الواحد يُحسب مرة واحدة أينما أجبت عنه.</p></section>
   ${actMap(u)}
-  <section class="panel"><h2>الوحدات في هذا النطاق</h2><ol style="margin:0;padding-inline-start:1.3em">${UNITS.map(x => { const st = unitStats(x.id); return `<li style="margin:.3em 0"><button class="row-link" onclick="M.openMapUnit('${x.id}')">${x.name}: ${esc(x.title)}</button> <span class="small">(${AR(x.topics.length)} محاور · ${qCountLabel(st.total)} · ص ${pagesOf(x)})</span></li>`; }).join('')}</ol>
+  <section class="panel"><h2>الوحدات في هذا النطاق</h2><ol style="margin:0;padding-inline-start:1.3em">${UNITS.map(x => { const st = unitStats(x.id); return `<li style="margin:.3em 0"><button class="row-link" onclick="M.openMapUnit('${x.id}')">${x.name}: ${esc(x.title)}</button> <span class="small">(${AR(x.topics.length)} محاور، ${qCountLabel(st.total)}، ص ${pagesOf(x)})</span></li>`; }).join('')}</ol>
    <p class="small" style="margin:10px 0 0">الضغط على اسم الوحدة يفتح خرائطها ضمن هذا النطاق المتصل، فيأخذك «المحور التالي» إلى الوحدة التي بعدها.</p></section>${foot()}`;
 }
 
@@ -804,7 +808,7 @@ function bankView() {
     <select aria-label="الفئة" onchange="M.bankSet('cat',this.value)"><option value="all">كل الفئات</option>${Object.entries(CATS).map(([k, v]) => `<option value="${k}" ${b.cat === k ? 'selected' : ''}>${v}</option>`).join('')}</select>
     <select aria-label="حالة الأسئلة" onchange="M.bankSet('status',this.value)">${[['all', 'جميع الأسئلة'], ['unanswered', 'لم أجب عنها'], ['wrong', 'أخطأت فيها']].map(o => `<option value="${o[0]}" ${b.status === o[0] ? 'selected' : ''}>${o[1]}</option>`).join('')}</select></div>`;
   const s = statsOf(pool);
-  let body = `<p class="small" aria-live="polite"><strong>${pool.length ? countQ(pool.length) : 'لا أسئلة'}</strong> في نطاق التصفية${pool.length ? ` · أجبت عن ${AR(s.answered)} · صحيحة ${AR(s.correct)}` : ''}.</p>
+  let body = `<p class="small" aria-live="polite"><strong>${pool.length ? countQ(pool.length) : 'لا أسئلة'}</strong> في نطاق التصفية${pool.length ? `، أجبت عن ${AR(s.answered)}، صحيحة ${AR(s.correct)}` : ''}.</p>
    <div class="seg" role="group" aria-label="طريقة العرض"><button class="${b.view === 'practice' ? 'on' : ''}" aria-pressed="${b.view === 'practice'}" onclick="M.bankSet('view','practice')">تدرّب سؤالًا سؤالًا</button><button class="${b.view === 'review' ? 'on' : ''}" aria-pressed="${b.view === 'review'}" onclick="M.bankSet('view','review')">اعرض الأسئلة بإجاباتها</button></div>`;
   const ctx = { key: 'bank', pool, scopeLabel: 'نطاق التصفية الحالي', showUnit: true, roundSize: Math.min(10, pool.length), roundLabel: 'جولات من ١٠', scopeSig: sig,
     emptyHint: b.status === 'wrong' ? 'لا أخطاء مسجلة في هذا النطاق بعد. اختر «جميع الأسئلة» أو غيّر الوحدة أو الفئة.' : b.status === 'unanswered' ? 'أجبت عن جميع أسئلة هذا النطاق. اختر «جميع الأسئلة» لمراجعتها.' : 'لا أسئلة تجمع هذه الوحدة وهذه الفئة. جرّب «كل الفئات».' };
@@ -879,7 +883,7 @@ function drillsView(u) {
       return `<option value="${j}" ${j === i ? 'selected' : ''}>${esc(AR(j + 1) + '. ' + (u.isAll ? U[e.unit].name + ' — ' : '') + e.title + (rr ? ' (آخر نتيجة ' + AR(rr.last) + ' من ' + AR(rr.total) + ')' : ''))}</option>`; }).join('')}</select>
     <p class="small" style="margin:0">ما حللته من هذه التمارين: ${AR(done)} من ${AR(list.length)}.</p></div>
     <div class="actions"><button class="has-ic" data-ic="prev" ${i === 0 ? 'disabled' : ''} onclick="M.drStep('${u.id}','${kind}',-1)">${ic('prev')}التمرين السابق</button><button class="has-ic" data-ic="next" ${i >= list.length - 1 ? 'disabled' : ''} onclick="M.drStep('${u.id}','${kind}',1)">التمرين التالي${ic('next')}</button></div>
-    <section class="panel"><div class="dr-meta small"><span>${isO ? 'ترتيب' : 'توصيل'} · ${itemsN(total)}</span><span>${U[x.unit].name} · ص ${(x.pages || [x.page]).map(AR).join('، ')}</span>${r ? `<span>أفضل نتيجة: ${AR(r.best)} من ${AR(r.total)}</span>` : ''}</div>
+    <section class="panel"><div class="dr-meta small"><span>${isO ? 'ترتيب' : 'توصيل'}، ${itemsN(total)}</span><span>${U[x.unit].name} · ص ${(x.pages || [x.page]).map(AR).join('، ')}</span>${r ? `<span>أفضل نتيجة: ${AR(r.best)} من ${AR(r.total)}</span>` : ''}</div>
     <h2 class="drtitle" id="drt" tabindex="-1">${esc(x.title)}</h2><p>${esc(x.prompt)}</p>${isO ? orderList(x, st) : matchList(x, st)}`;
   if (!st.checked) {
     const ready = isO || Object.keys(st.picks).length === total;
@@ -981,7 +985,7 @@ function mockOneView(u) {
   const n = unitQs(u.id).length, area = examArea(u.id);
   $('#main').innerHTML = head(u.name, 'الاختبار الشامل', 'أسئلة ' + u.name + ' في جولة واحدة موقوتة، مع نتيجة مفصلة. المحاكاة للتدريب وليست نموذجًا رسميًّا.') +
     (area || `<section class="panel"><h2>قبل البدء</h2><p>${countQ(n)} في ${countMin(n)} (دقيقة لكل سؤال): تُسحب جميع أسئلة ${u.name} بترتيب عشوائي، دون تكرار، وتغطي محاورها. لا يظهر التصحيح حتى تسلّم أو ينتهي الوقت.</p>
-     <button class="primary has-ic" data-ic="play" onclick="M.examStartOne()">${ic('play')}ابدأ الاختبار · ${countMin(n)}</button></section>`) + historyHtml(u.id) + foot();
+     <button class="primary has-ic" data-ic="play" onclick="M.examStartOne()">${ic('play')}ابدأ الاختبار، ${countMin(n)}</button></section>`) + historyHtml(u.id) + foot();
 }
 function mockView() {
   if (UF !== 'all') return mockOneView(U[UF]);
@@ -1014,7 +1018,7 @@ function mapsView(u) {
     : u.topics.map((x, i) => `<option value="${i}" ${i === ti ? 'selected' : ''}>${AR(i + 1)}. ${esc(x.title)}</option>`).join('');
   const prevT = u.topics[ti - 1], nextT = u.topics[ti + 1];
   const crossNote = u.isAll && nextT && nextT.unitId !== t.unitId ? `<p class="small">آخر محاور ${tu.name}؛ «المحور التالي» ينقلك إلى ${U[nextT.unitId].name}.</p>` : '';
-  $('#main').innerHTML = head('خريطة تفاعلية · ' + AR(ti + 1) + ' من ' + AR(u.topics.length) + (u.isAll ? ' · ' + tu.name : ''), 'خرائط ' + scopeName(u), 'اختر محورًا ثم اضغط فروعه لقراءة الشرح. حاول إعادة بناء الخريطة من ذاكرتك بعد قراءتها.') +
+  $('#main').innerHTML = head('خريطة تفاعلية، ' + AR(ti + 1) + ' من ' + AR(u.topics.length) + (u.isAll ? '، ' + tu.name : ''), 'خرائط ' + scopeName(u), 'اختر محورًا ثم اضغط فروعه لقراءة الشرح. حاول إعادة بناء الخريطة من ذاكرتك بعد قراءتها.') +
   `<div class="toolbar"><select class="topic-pick" aria-label="اختر محور الخريطة" onchange="M.mapTopic(+this.value)">${opts}</select>${srcBtn(t.from)}</div>
   <div class="panel"><div class="small">${u.isAll ? tu.name + ': ' + esc(tu.title) + ' · ' : ''}المذكرة ص ${tPages(t)}</div><p>${esc(t.intro)}</p>
    <div class="maproot"><strong>${esc(t.title)}</strong></div>
@@ -1037,7 +1041,7 @@ function compareView(u) {
   const opt = x => `<option value="${x.key}" ${x.key === key ? 'selected' : ''}>${esc(x.title)}</option>`;
   const opts = u.isAll ? UNITS.map(x => `<optgroup label="${x.name}">${x.comparisons.map(opt).join('')}</optgroup>`).join('') : u.comparisons.map(opt).join('');
   const prev = u.comparisons[ci - 1], next = u.comparisons[ci + 1];
-  $('#main').innerHTML = head('الفهم بالمقارنة · ' + scopeName(u) + (u.isAll ? ' · ' + AR(ci + 1) + ' من ' + AR(u.comparisons.length) : ''), 'افصل بين الأفكار المتشابهة', 'قارن وفق معيار ثابت، ثم استرجع الفرق مع مثال من المذكرة.') +
+  $('#main').innerHTML = head('الفهم بالمقارنة، ' + scopeName(u) + (u.isAll ? '، ' + AR(ci + 1) + ' من ' + AR(u.comparisons.length) : ''), 'افصل بين الأفكار المتشابهة', 'قارن وفق معيار ثابت، ثم استرجع الفرق مع مثال من المذكرة.') +
   `<div class="toolbar"><select aria-label="اختر المقارنة" onchange="M.cmp('${u.id}',this.value)">${opts}</select>${srcBtn(firstNum(c.ref))}</div>
   <p class="small">${u.isAll ? '<strong>' + U[c.unitId].name + '</strong> · ' : ''}${esc(c.desc)} الإحالة: ${esc(c.ref)}.</p>${tableHtml(c)}${c.note ? `<p class="tbl-note">${esc(c.note)}</p>` : '<p class="tbl-note">محتوى الجدول من المذكرة، بصياغة مختصرة.</p>'}
   <div class="actions nav-row"><button class="has-ic" data-ic="prev" ${prev ? '' : 'disabled'} onclick="M.cmp('${u.id}','${prev ? prev.key : ''}')">${ic('prev')}المقارنة السابقة</button><button class="primary has-ic" data-ic="next" ${next ? '' : 'disabled'} onclick="M.cmp('${u.id}','${next ? next.key : ''}')">المقارنة التالية${ic('next')}</button></div>` + foot();
