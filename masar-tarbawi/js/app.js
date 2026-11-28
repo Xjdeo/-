@@ -252,18 +252,18 @@ let scopeFocus = false;                             // بعد اختيار وح�
 window.addEventListener('hashchange', () => { actsOpen = false; render(true); if (scopeFocus) { scopeFocus = false; drFocus('#scopeSel'); return; } const m = document.getElementById('main'); if (m) m.focus({ preventScroll: true }); });
 
 const TABS = [
-  ['home', 'ابدأ من هنا', 'home'], ['practice', 'التدريب الموضوعي', 'practice'],
+  ['home', 'نظرة على الوحدة', 'home'], ['practice', 'التدريب الموضوعي', 'practice'],
   ['order', 'تمارين الترتيب', 'order'], ['match', 'تمارين التوصيل', 'match'], ['exam', 'الاختبار الشامل', 'exam'],
   ['maps', 'خرائط المفاهيم', 'maps'], ['compare', 'المقارنات', 'compare'], ['figures', 'الأعلام والنظريات', 'figures'],
   ['summary', 'خلاصة الفصل', 'summary']
 ];
-/* أنشطة الوحدة في ثلاث مجموعات بتسلسل المذاكرة: تعلّم ثم تدرّب ثم قِس نفسك؛ و«ابدأ من هنا» فوقها */
+/* أنشطة الوحدة في ثلاث مجموعات بتسلسل المذاكرة: تعلّم ثم تدرّب ثم قِس نفسك؛ و«نظرة على الوحدة» فوقها */
 const GROUPS = [
   { label: 'تعلّم', ids: ['maps', 'compare', 'figures', 'summary'] },
   { label: 'تدرّب', ids: ['practice', 'order', 'match'] },
   { label: 'قِس نفسك', ids: ['exam'] }
 ];
-const tabLabel = (u, id) => id === 'summary' ? (u.isAll ? 'خلاصة المقرر' : 'خلاصة الوحدة') : id === 'exam' && u.isAll ? 'الاختبار الشامل' : TABS.find(t => t[0] === id)[1];
+const tabLabel = (u, id) => id === 'home' ? (u.isAll ? 'نظرة على المقرر' : 'نظرة على الوحدة') : id === 'summary' ? (u.isAll ? 'خلاصة المقرر' : 'خلاصة الوحدة') : id === 'exam' && u.isAll ? 'الاختبار الشامل' : TABS.find(t => t[0] === id)[1];
 let actsOpen = false;
 let UF = 'all';                                     // الوحدة المختارة في تصفية الكتاب: 'all' أو معرّف وحدة؛ تُحفظ في مساحة الكتاب
 const scopeU = () => UF === 'all' ? ALL : U[UF];
@@ -332,6 +332,7 @@ function render(scrollTop) {
     const u = U[R.unit];
     if (!tabsFor(u).some(t => t[0] === R.tab)) R.tab = 'home';
     const lp = store.get('last', null); if (!lp || lp.unit !== R.unit || lp.tab !== R.tab) store.set('last', { unit: R.unit, tab: R.tab });
+    const sn = store.get('seen', {}) || {}; if (!sn[R.tab]) { sn[R.tab] = 1; store.set('seen', sn); }   // لإرشاد «ابدأ من هنا»
   }
   paintChrome();
   applySide(sidePref());
@@ -526,6 +527,7 @@ function courseView() {
   </section>
   ${LS_OK ? '' : `<div class="banner" role="status"><p><strong>المتصفح لا يسمح بحفظ البيانات</strong> (تصفح خاص أو إعدادات خصوصية). الموقع يعمل، لكن تقدمك ومحاولاتك تضيع عند إغلاق الصفحة أو إعادة تحميلها.</p></div>`}
   ${bankResetFor[BOOK.id] ? `<div class="banner" role="status"><p><strong>حُدّث بنك الأسئلة بعد مراجعة شاملة.</strong> أُعيد ضبط إجابات التدريب والمحاولات الجارية لأن البدائل تغيّرت؛ أما المفضلة وسجل نتائج الاختبارات السابقة فباقية.</p><button onclick="this.parentElement.remove()">حسنًا</button></div>` : ''}
+  ${startPath(all)}
   ${active.map(e => `<div class="banner" role="status"><p><strong>محاولة اختبار جارية:</strong> ${e.scope === 'all' ? 'الاختبار الشامل' : 'الاختبار الشامل · ' + U[e.scope].name} — متبقٍ ${fmtTime(e.end - Date.now())}. الوقت يستمر حتى لو غادرت الصفحة.</p><button class="primary" onclick="M.go('${e.scope === 'all' ? '#mock' : '#unit-' + e.scope + '-exam'}')">تابع الاختبار</button></div>`).join('')}
   <section class="dash" aria-labelledby="dashTitle">
     <div class="dash-head"><div><h2 id="dashTitle">لوحة التقدم</h2><p class="small" style="margin:0">تُحسب من إجاباتك الفعلية في التدريب وبنك الأسئلة. <button class="row-link small" onclick="M.go('#about')">معنى المؤشرات</button></p></div></div>
@@ -553,6 +555,32 @@ function courseView() {
   <div class="note unit-note">${esc(C.unitNote)}</div>${foot()}`;
   renderAside();
 }
+/* «ابدأ من هنا»: مسار ثابت من أربع خطوات، تُعلَّم المنجزة منها والخطوة التالية بحسب تقدم الطالب */
+function startPath(all) {
+  const seen = store.get('seen', {}) || {}, hist = store.get('hist:all', []) || [];
+  const tabs = tabsFor(ALL).map(t => t[0]), drills = ['order', 'match'].filter(id => tabs.includes(id));
+  const b = (go, label) => `<button onclick="${go}">${esc(label)}</button>`;
+  const steps = [
+    { t: 'اقرأ خلاصة المقرر', d: 'صورة عامة عن الوحدات قبل التفاصيل.', done: !!seen.summary,
+      btns: b("M.go('#unit-all-summary')", tabLabel(ALL, 'summary')) },
+    { t: 'افهم المفاهيم وعلاقاتها', d: 'الخرائط تربط المحاور بفروعها، والمقارنات تميّز المتشابه.', done: !!(seen.maps || seen.compare),
+      btns: b("M.go('#unit-all-maps')", 'خرائط المفاهيم') + b("M.go('#unit-all-compare')", 'المقارنات') + (tabs.includes('figures') ? b("M.go('#figures')", 'الأعلام والنظريات') : '') },
+    { t: 'تدرّب وصحّح أخطاءك', d: all.answered ? `أجبت عن ${AR(all.answered)} من ${AR(all.total)} سؤالًا، والأسئلة الخاطئة تعود إليك في المراجعة.` : 'أسئلة على المقرر كله، مع تعليل كل إجابة من نص المذكرة.',
+      done: all.total > 0 && all.answered === all.total,
+      btns: b(`M.startPractice('all', ${all.answered === all.total ? 'true' : 'false'})`, 'التدريب الموضوعي') + drills.map(id => b(`M.go('#unit-all-${id}')`, tabLabel(ALL, id))).join('') },
+    { t: 'قِس نفسك', d: hist.length ? `آخر نتيجة في الاختبار الشامل: ${AR(hist[0].s)} من ${AR(hist[0].t)}.` : 'اختبار بوقت محدد، لا يظهر تصحيحه إلا بعد التسليم.', done: hist.length > 0,
+      btns: b("M.go('#mock')", 'الاختبار الشامل') }
+  ];
+  const cur = steps.findIndex(s => !s.done);
+  return `<section class="start-path" aria-labelledby="startTitle">
+    <h2 id="startTitle">ابدأ من هنا</h2>
+    <p class="small sp-intro">${cur < 0 ? 'أنهيت الخطوات الأربع. أعد الاختبار الشامل بعد مراجعة أخطائك.' : 'مسار مقترح للمذاكرة في أربع خطوات، وتظهر عليه الخطوة التي وصلت إليها.'}</p>
+    <ol class="sp-steps">${steps.map((s, i) => `<li class="${s.done ? 'done' : i === cur ? 'current' : ''}"${i === cur ? ' aria-current="step"' : ''}>
+      <span class="sp-num" aria-hidden="true">${s.done ? '✓' : AR(i + 1)}</span>
+      <div class="sp-body"><h3>${s.t}${s.done ? ' <span class="sp-tag">تمّت</span>' : i === cur ? ' <span class="sp-tag now">خطوتك التالية</span>' : ''}</h3>
+      <p class="small">${s.d}</p><div class="sp-btns">${s.btns}</div></div></li>`).join('')}</ol>
+  </section>`;
+}
 function guidance(rows) {
   const untouched = rows.filter(r => !r.s.answered);
   const weak = rows.filter(r => r.s.answered && r.acc < 70);
@@ -570,7 +598,7 @@ function renderAside() {
   const vis = tabsFor(u), has = id => vis.some(t => t[0] === id);
   const btn = t => `<button class="${R.tab === t[0] ? 'active' : ''}" ${R.tab === t[0] ? 'aria-current="page"' : ''} onclick="M.go('#unit-${u.id}-${t[0]}')"><span class="nav-glyph" aria-hidden="true">${ic(t[2], '')}</span>${tabLabel(u, t[0])}</button>`;
   $('#nav').classList.toggle('open', actsOpen);
-  $('#nav').innerHTML = `<button type="button" class="acts-toggle" aria-expanded="${actsOpen}" aria-controls="navGroups" onclick="M.toggleActs()"><span class="acts-cur">${ic(TABS.find(t => t[0] === R.tab)[2], '')}${R.tab === 'home' ? 'ابدأ من هنا' : tabLabel(u, R.tab)}</span><span class="acts-more">الأنشطة <span aria-hidden="true">▾</span></span></button>
+  $('#nav').innerHTML = `<button type="button" class="acts-toggle" aria-expanded="${actsOpen}" aria-controls="navGroups" onclick="M.toggleActs()"><span class="acts-cur">${ic(TABS.find(t => t[0] === R.tab)[2], '')}${tabLabel(u, R.tab)}</span><span class="acts-more">الأنشطة <span aria-hidden="true">▾</span></span></button>
     <div class="navgroups" id="navGroups">${btn(TABS[0])}${GROUPS.map((g, gi) => { const ids = g.ids.filter(has); return ids.length ? `<div class="navgroup" role="group" aria-labelledby="ng-${gi}"><p class="navgroup-l" id="ng-${gi}">${g.label}</p>${ids.map(id => btn(TABS.find(t => t[0] === id))).join('')}</div>` : ''; }).join('')}</div>`;
   $('#progressText').textContent = AR(s.correct) + ' من ' + AR(s.total) + ' إجابة صحيحة' + (u.isAll ? ' في المقرر' : '');
   $('#progress').value = pct(s.correct, s.total);

@@ -21,7 +21,7 @@ with sync_playwright() as p:
     ok([t.strip() for t in groups[0]] == ['خرائط المفاهيم', 'المقارنات', 'الأعلام والنظريات', 'خلاصة الوحدة'], 'learn group items')
     ok([t.strip() for t in groups[1]] == ['التدريب الموضوعي', 'تمارين الترتيب', 'تمارين التوصيل'], 'practice group items')
     ok([t.strip() for t in groups[2]] == ['الاختبار الشامل'], 'test group item')
-    ok(pg.locator('#nav .navgroups > button').first.inner_text().strip() == 'ابدأ من هنا', 'home above groups')
+    ok(pg.locator('#nav .navgroups > button').first.inner_text().strip() == 'نظرة على الوحدة', 'home above groups')
     ok(pg.locator('#nav button.active').inner_text().strip() == 'خرائط المفاهيم', 'active marks current tab')
     ok(pg.locator('.acts-toggle').is_hidden(), 'toggle hidden on desktop')
     # وحدة بلا أعلام: يختفي البند فقط
@@ -53,7 +53,7 @@ with sync_playwright() as p:
     ok(m.locator('#dueTop').is_hidden(), 'no due button in mobile header')
     ok(m.locator('.tabbar button:has-text("بنك الأسئلة")').count() == 1, 'tabbar label unified: بنك الأسئلة')
     ok(m.locator('.navgroups').is_hidden() and m.locator('.acts-toggle').is_visible(), 'mobile: groups collapsed behind toggle')
-    ok('ابدأ من هنا' in m.inner_text('.acts-toggle'), 'toggle shows current activity')
+    ok('نظرة على' in m.inner_text('.acts-toggle'), 'toggle shows current activity')
     if SHOT: m.screenshot(path=SHOT + '/nav_phone_closed.png')
     m.locator('.acts-toggle').tap(); m.wait_for_timeout(200)
     ok(m.locator('.navgroups').is_visible() and m.get_attribute('.acts-toggle', 'aria-expanded') == 'true', 'toggle opens groups')
