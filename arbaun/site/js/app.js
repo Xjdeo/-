@@ -201,6 +201,8 @@ const mastered = id => { const s = unitStats(id); return s.answered === s.total 
 /* ---------- أيقونات ---------- */
 const ICON = {
   home: '<path d="M4 11 12 4l8 7v9H4z M10 20v-5h4v5"/>',
+  who: '<path d="M4 5h16v11H9l-5 4z M8 9h8 M8 12.5h5"/>',
+  essay: '<path d="M4 20h4L19 9l-4-4L4 16z M13.5 6.5l4 4 M4 20h16"/>',
   practice: '<circle cx="12" cy="12" r="8.5"/><path d="m8.5 12.2 2.4 2.4 4.6-5"/>',
   exam: '<path d="M12 8v5l3 2 M9 2h6 M12 5a8 8 0 1 0 0 16 8 8 0 1 0 0-16"/>',
   maps: '<rect x="9" y="3" width="6" height="5" rx="1"/><rect x="3" y="16" width="6" height="5" rx="1"/><rect x="15" y="16" width="6" height="5" rx="1"/><path d="M12 8v4 M6 16v-4h12v4"/>',
@@ -375,7 +377,7 @@ function paintChrome() {
   const ab = $('#aboutBtn'), abOn = R.mode === 'about' || R.mode === 'welcome';
   ab.classList.toggle('active', abOn); if (abOn) ab.setAttribute('aria-current', 'page'); else ab.removeAttribute('aria-current');
   ab.setAttribute('aria-label', inBook ? 'عن هذا الكتاب' : 'عن الموقع');
-  const abl = ab.querySelector('.long'); if (abl) abl.textContent = inBook ? 'عن الكتاب' : 'عن الموقع';
+  const abl = ab.querySelector('.long'); if (abl) abl.textContent = 'عن الموقع';
   const due = inBook && DATA[R.book] && BOOK && BOOK.id === R.book ? dueQs(QS).length : 0;
   const dt = $('#dueTop'); if (dt) { dt.hidden = !due; dt.querySelector('.due-n').textContent = AR(due); dt.setAttribute('aria-label', 'مراجعة اليوم: ' + countQ(due)); }
   const tb = $('#dueTab'); if (tb) { tb.querySelector('.due-n').textContent = due ? AR(due) : ''; tb.classList.toggle('has-due', !!due);

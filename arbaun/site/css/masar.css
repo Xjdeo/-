@@ -1385,3 +1385,4 @@ body.in-book .lib-only{display:none!important}
   .rule-card{break-inside:avoid;padding:8pt 10pt!important;margin:0 0 8pt!important}
   .rc-src{background:#f4f1ea!important}
 }
+.sum-nav{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px}.sum-nav .row-link{display:inline-block}

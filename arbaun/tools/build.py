@@ -25,7 +25,7 @@ errors, warns = [], []
 def norm(s):
     s = re.sub(r'[ً-ْٰـۖ-ۭ]', '', s)            # التشكيل والتطويل وعلامات المصحف
     s = re.sub('[أإآٱا]', 'ا', s).replace('ى', 'ي').replace('ة', 'ه').replace('ؤ', 'و').replace('ئ', 'ي')
-    s = re.sub(r'[^ء-ي0-9٠-٩]+', '', s)
+    s = re.sub(r'[^ء-ي]+', '', s)   # تُحذف الأرقام أيضًا: أرقام الحواشي تتخلل نص التعرف الضوئي
     return s
 REFTXT = {}
 for f in glob.glob(os.path.join(REF, 'p-*.txt')):
@@ -41,7 +41,7 @@ def check_quotes(text, page, where):
         parts = [p for p in re.split(r'…|\.\.\.', qt) if len(norm(p)) >= 6]
         for p in parts:
             n = norm(p)
-            if n in VERIFIED: continue
+            if n in VERIFIED or any(len(v) >= 20 and (n.startswith(v) or v.startswith(n)) for v in VERIFIED): continue   # طوبق بالعين على الصورة
             pages = [page - 1, page, page + 1] if page else list(REFTXT)
             if not any(n in REFTXT.get(x, '') for x in pages):
                 warns.append(f'اقتباس غير مطابق ({where}، ص {page}): «{p.strip()[:70]}»')
@@ -68,9 +68,12 @@ for f in sorted(glob.glob(os.path.join(SRC, 'u*.py'))):
         t['from'] = t.pop('from_')
         topics.append(t)
         rules_all.append(r['n'])
+    if not rules:
+        check_quotes(U.get('meaning', ''), U['page_from'], f'{uid} معنى')
+        for a in U.get('aqwal', []): check_quotes(a.get('qawl', ''), a.get('page'), f'{uid} قول')
     if not topics:   # وحدة بلا قواعد مرقمة (المقدمة): محور واحد بعنوانها
         topics.append(dict(title=U['title'], n=0, rule=U['title'], **{'from': U['page_from']}, to=U['page_to'],
-                           meaning=U.get('meaning', ''), aqwal=U.get('aqwal', []), apps=[], rajih=None,
+                           meaning=U.get('meaning', ''), aqwal=U.get('aqwal', []), apps=[], rajih=U.get('rajih'),
                            juwayni=None, imriti=None))
     units.append(dict(id=uid, number=U['number'], name=UNIT_NAMES[U['number']], title=U['title'],
                       subject=U.get('subject', '، '.join(t['rule'] for t in topics)),
@@ -87,8 +90,9 @@ for f in sorted(glob.glob(os.path.join(SRC, 'u*.py'))):
             (Q if kind == 'q' else WHO).append(it)
     for x in ns.get('EX', []):
         x = dict(x); x['unit'] = uid; x['topic'] = tindex.get(x.get('rule', 0), 0)
-    x.setdefault('prompt', 'صِل كل عنصر بما يقابله كما في المذكرة.' if x['type'] == 'match' else 'رتّب العناصر كما وردت في المذكرة.')
-    EX.append(x)
+        x.setdefault('prompt', 'صِل كل عنصر بما يقابله كما في المذكرة.' if x['type'] == 'match' else 'رتّب العناصر كما وردت في المذكرة.')
+        if x['type'] == 'match': x.setdefault('left', 'العنصر'); x.setdefault('right', 'ما يقابله')
+        EX.append(x)
     for e in ns.get('ESSAY', []):
         e = dict(e); e['unit'] = uid; e['topic'] = tindex.get(e.get('rule', 0), 0); ESSAY.append(e)
         check_quotes(e.get('model', ''), e.get('page'), f"{uid} مقالي")
