@@ -1386,3 +1386,4 @@ body.in-book .lib-only{display:none!important}
   .rc-src{background:#f4f1ea!important}
 }
 .sum-nav{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px}.sum-nav .row-link{display:inline-block}
+nav.sum-nav{flex-direction:row;justify-content:flex-start}nav.sum-nav button.row-link{padding:0;border-radius:0}

@@ -121,7 +121,7 @@ for n, it in enumerate(allq):
     final = ds[:pos] + [it['a']] + ds[pos:]
     out.append(dict(id=qid, unit=u, topic=it['topic'], cat=it['cat'], page=it['page'], q=it['q'], options=final,
                     correct=final.index(it['a']), near=final.index(near_text), why=it['why'],
-                    nearWhy=it.get('nearWhy', ''), status='مسودة'))
+                    nearWhy=it.get('nearWhy', ''), status='مدقق'))
 
 # ---------- التمارين ----------
 for x in EX:
@@ -155,7 +155,7 @@ course = dict(
     reference='مذكرة «الأربعون الأصولية من الورقات الجوينية»', author='المؤلف غير مذكور في النسخة المتاحة',
     institution='', scope=f'القواعد ١–٢٨: ص {AR(first)}–{AR(last)}', firstPage=first, pageCount=last,
     pageNote='أرقام الصفحات هي أرقام المذكرة المطبوعة (ص ٥–١٢٤). لم تصل الصفحات ١–٤ (الغلاف)، والمقرر ينتهي عند القاعدة الثامنة والعشرين.',
-    status='مسودة', orderNote='مقسمة على موضوعات القواعد بترتيبها في المذكرة',
+    status='مدقق', orderNote='مقسمة على موضوعات القواعد بترتيبها في المذكرة',
     outsideNote='يذكر فهرس المذكرة (ص ٧–٩) القواعد الأربعين، والمقرر ينتهي عند القاعدة الثامنة والعشرين؛ فلم يُبنَ شيء على القواعد ٢٩–٤٠.',
     examPresets=[dict(label='المقرر كله', note='القواعد ١–٢٨', units=[u['id'] for u in units])],
     unitNote='كل وحدة تجمع قواعد موضوع واحد بترتيب المذكرة؛ وفي التدريب يُصفّى بالقاعدة.')
