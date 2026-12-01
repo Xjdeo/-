@@ -53,7 +53,7 @@ with sync_playwright() as p:
     pg.goto(B + '#b/harthi/unit-all-exam'); pg.wait_for_timeout(300)
     pg.select_option('#scopeSel', 'u1'); pg.wait_for_timeout(300)
     ok('الاختبار الشامل' in pg.inner_text('main') and pg.locator('fieldset.chips').count() == 0, 'unit exam is the filtered mock, no unit chooser')
-    ok('٨ أسئلة في ٨ دقائق' in pg.inner_text('main'), 'unit 1 exam has all 8 questions, no minimum')
+    ok('١٢ سؤالًا في ١٢ دقيقة' in pg.inner_text('main'), 'unit 1 exam has all 12 questions, no minimum')
     pg.click('button:has-text("ابدأ الاختبار")'); pg.wait_for_timeout(300)
     ok(pg.locator('#timer').count() == 1, 'exam runner opened (timer)')
     ok(pg.evaluate("JSON.parse(localStorage.getItem('%sexam:u1')).units" % NS) == ['u1'] and pg.evaluate("localStorage.getItem('%sexam:all')" % NS) is None, 'unit exam stored under its own key, not the course exam')

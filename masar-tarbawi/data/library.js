@@ -13,7 +13,7 @@ MASAR.library = {
     { id: 'harthi', legacy: true, status: 'ready', dir: 'books/harthi/', exercises: true,
       title: 'علم النفس التربوي', author: 'د. هلال الحارثي', short: 'التربوي · الحارثي', mark: 'ح',
       kind: 'مذكرة', code: '٣٠٦ ربب', institution: 'الجامعة الإسلامية بالمدينة المنورة',
-      pages: 40, units: 7, questions: 40 },
+      pages: 40, units: 7, questions: 60 },
     { id: 'zahrani', status: 'ready', exercises: true, draft: 'مدقق: راجعه ثلاثة مراجعين مستقلين (نماذج ذكاء اصطناعي) على صور الصفحات، وطُبّقت تصحيحاتهم. الاعتماد النهائي بانتظار مراجعة صاحب الموقع.', dir: 'books/zahrani/',
       title: 'مذكرة علم النفس التربوي', author: 'أ.د. حسن بن محمد الزهراني', short: 'التربوي · الزهراني', mark: 'ز',
       kind: 'مذكرة', institution: 'الجامعة الإسلامية بالمدينة المنورة', year: '١٤٤٥هـ',

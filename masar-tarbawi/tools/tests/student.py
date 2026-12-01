@@ -24,7 +24,7 @@ async def main():
         await pg.locator('.branch').first.click(); await pg.wait_for_timeout(150)
         ok('S1 branch opens detail', await pg.locator('.detail').count()==1)
         await pg.click('text=تدرّب على أسئلة هذا المحور'); await pg.wait_for_timeout(250)
-        ok('S1 topic practice filtered', 'unit-u1-practice' in pg.url and 'سؤالان' in await pg.locator('p.small[aria-live]').inner_text(), await pg.locator('p.small[aria-live]').inner_text())
+        ok('S1 topic practice filtered', 'unit-u1-practice' in pg.url and '٣ أسئلة' in await pg.locator('p.small[aria-live]').inner_text(), await pg.locator('p.small[aria-live]').inner_text())
         # أجب عن سؤالي المحور: الأول خطأ والثاني صحيح
         for k in range(2):
             qid=await pg.evaluate("JSON.parse(localStorage.getItem('masar-tarbawi:v1:ps:u1')).cur")
@@ -34,17 +34,17 @@ async def main():
         # لوحة الوحدة والمقرر
         await pg.goto(B+'#unit-u1-home'); await pg.wait_for_timeout(250)
         t=await pg.locator('.hero .resume').inner_text()
-        ok('S1 unit status 2 answered 1 correct', 'أجبت عن ٢ من ٨، منها ١ صحيحة و١ خاطئة' in t, t)
+        ok('S1 unit status 2 answered 1 correct', 'أجبت عن ٢ من ١٢، منها ١ صحيحة و١ خاطئة' in t, t)
         ok('S1 label continue', 'تابع التدريب' in await pg.locator('.hero .primary').inner_text())
-        ok('S1 aside progress', '١ من ٨' in await pg.locator('#progressText').inner_text())
+        ok('S1 aside progress', '١ من ١٢' in await pg.locator('#progressText').inner_text())
         await pg.click('text=راجع أخطاءك (١)'); await pg.wait_for_timeout(250)
         ok('S1 mistakes view = 1', 'سؤال واحد' in await pg.locator('p.small[aria-live]').inner_text())
         await pg.goto(B+'#course'); await pg.wait_for_timeout(300)
         k=await pg.locator('.kpis').inner_text()
-        ok('S1 dashboard done 5%', '٥٪' in k, k.replace('\n',' | '))
+        ok('S1 dashboard done 3%', '٣٪' in k, k.replace('\n',' | '))
         ok('S1 dashboard accuracy 50%', '٥٠٪' in k)
         bars=await pg.locator('.bars li').first.inner_text()
-        ok('S1 unit1 bar: done 25% acc 50%', '٢٥٪' in bars and '٥٠٪' in bars, bars.replace('\n',' '))
+        ok('S1 unit1 bar: done 17% acc 50%', '١٧٪' in bars and '٥٠٪' in bars, bars.replace('\n',' '))
         ok('S1 resume points to last activity', 'الوحدة الأولى' in await pg.locator('.course-hero .resume').inner_text())
         # البنك يعكس الإجابات نفسها
         await pg.goto(B+'#bank'); await pg.wait_for_timeout(250)
@@ -53,7 +53,7 @@ async def main():
         await pg.select_option('select[aria-label="حالة الأسئلة"]','all')
         # المقرر كاملًا يعكسها
         await pg.goto(B+'#unit-all-home'); await pg.wait_for_timeout(250)
-        ok('S1 all-scope shares answers', 'أجبت عن ٢ من ٤٠' in await pg.locator('.hero .resume').inner_text())
+        ok('S1 all-scope shares answers', 'أجبت عن ٢ من ٦٠' in await pg.locator('.hero .resume').inner_text())
         # الرجوع بزر المتصفح
         await pg.goto(B+'#unit-u1-maps'); await pg.wait_for_timeout(150); await pg.goto(B+'#unit-u1-compare'); await pg.wait_for_timeout(150)
         await pg.go_back(); await pg.wait_for_timeout(250)

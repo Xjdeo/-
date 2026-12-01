@@ -14,11 +14,11 @@ async def main():
         # round: skip all, finish
         await pg.goto(B+'#unit-u3-practice'); await pg.wait_for_timeout(300)
         await pg.locator('.quiz-option').nth(0).click(); await pg.click('#checkBtn'); await pg.wait_for_timeout(150)
-        for i in range(3): await pg.click('button[data-ic=next]'); await pg.wait_for_timeout(100)
+        for i in range(4): await pg.click('button[data-ic=next]'); await pg.wait_for_timeout(100)
         ok('finish enabled without answering last', not await pg.locator('button[data-ic=finish]').is_disabled())
         await pg.click('button[data-ic=finish]'); await pg.wait_for_timeout(200)
         t=await pg.locator('.round-end').inner_text()
-        ok('round end skipped count', 'تخطيت ٣' in t, t[:160])
+        ok('round end skipped count', 'تخطيت ٤' in t, t[:160])
         wrong=await pg.locator('article.review').count()
         ok('wrong listed with answers or none', ('أخطأت' in t and wrong==1) or ('لا أخطاء' in t and wrong==0), (wrong,))
         # confirm list
