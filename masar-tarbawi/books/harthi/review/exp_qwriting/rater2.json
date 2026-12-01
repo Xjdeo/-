@@ -1,0 +1,363 @@
+[
+ {
+  "id": "X01",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 3
+ },
+ {
+  "id": "X02",
+  "bloom": "تطبيق",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 3
+ },
+ {
+  "id": "X03",
+  "bloom": "فهم",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 2
+ },
+ {
+  "id": "X04",
+  "bloom": "تطبيق",
+  "key_ok": true,
+  "flaws": [
+   5
+  ],
+  "flaw_notes": "٥: «تعلم الكلام والأكل والمشي» و«التحكم في الإخراج» من مطالب ٠–٥ ولا تناسب طفلة في الثامنة؛ يستبعدهما من لم يذاكر",
+  "plausibility": 1
+ },
+ {
+  "id": "X05",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 2
+ },
+ {
+  "id": "X06",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [
+   2,
+   3
+  ],
+  "flaw_notes": "٢: الجواب الأطول/الأكثر تفصيلًا (أي البحث المنهجي)؛ ٣: «فقط» في مشتت (السلوك الظاهر فقط) وحده",
+  "plausibility": 2
+ },
+ {
+  "id": "X07",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [
+   5
+  ],
+  "flaw_notes": "٥: «البلوغ» مرحلة متأخرة تستبعدها كلمة «الرضيع» في الجذع",
+  "plausibility": 2
+ },
+ {
+  "id": "X08",
+  "bloom": "فهم",
+  "key_ok": true,
+  "flaws": [
+   3
+  ],
+  "flaw_notes": "٣: «بعض الأفراد فقط» قيد مطلق في مشتت وحده",
+  "plausibility": 2
+ },
+ {
+  "id": "X09",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 3
+ },
+ {
+  "id": "X10",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 3
+ },
+ {
+  "id": "X11",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 3
+ },
+ {
+  "id": "X12",
+  "bloom": "فهم",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 3
+ },
+ {
+  "id": "X13",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 3
+ },
+ {
+  "id": "X14",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 3
+ },
+ {
+  "id": "X15",
+  "bloom": "فهم",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 3
+ },
+ {
+  "id": "X16",
+  "bloom": "تطبيق",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 3
+ },
+ {
+  "id": "X17",
+  "bloom": "تطبيق",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 2
+ },
+ {
+  "id": "X18",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [
+   5
+  ],
+  "flaw_notes": "٥: «الشواذ» يستبعده الجذع نفسه («الأسوياء»)",
+  "plausibility": 2
+ },
+ {
+  "id": "X19",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 3
+ },
+ {
+  "id": "X20",
+  "bloom": "فهم",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 3
+ },
+ {
+  "id": "X21",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 3
+ },
+ {
+  "id": "X22",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [
+   5
+  ],
+  "flaw_notes": "٥: «الرضاعة أو المهد» مرحلة بعد الولادة والجذع يقول «جنينها»",
+  "plausibility": 2
+ },
+ {
+  "id": "X23",
+  "bloom": "تطبيق",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 3
+ },
+ {
+  "id": "X24",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 3
+ },
+ {
+  "id": "X25",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [
+   2
+  ],
+  "flaw_notes": "٢: الجواب أطول البدائل وأكثرها تفصيلًا",
+  "plausibility": 3
+ },
+ {
+  "id": "X26",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 2
+ },
+ {
+  "id": "X27",
+  "bloom": "فهم",
+  "key_ok": true,
+  "flaws": [
+   4
+  ],
+  "flaw_notes": "٤: «جهدًا… دافعه» في الجذع تطابق «الدافع…الجهد» في الجواب",
+  "plausibility": 3
+ },
+ {
+  "id": "X28",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 2
+ },
+ {
+  "id": "X29",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 3
+ },
+ {
+  "id": "X30",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 2
+ },
+ {
+  "id": "X31",
+  "bloom": "تطبيق",
+  "key_ok": true,
+  "flaws": [
+   1
+  ],
+  "flaw_notes": "١: «مستوى طموح الأفراد» و«مظاهر النمو العضوي» عاملان ذكرتهما المذكرة أيضًا ولا يستبعدهما الموقف تمامًا",
+  "plausibility": 3
+ },
+ {
+  "id": "X32",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 3
+ },
+ {
+  "id": "X33",
+  "bloom": "فهم",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 3
+ },
+ {
+  "id": "X34",
+  "bloom": "تطبيق",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 2
+ },
+ {
+  "id": "X35",
+  "bloom": "فهم",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 3
+ },
+ {
+  "id": "X36",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 3
+ },
+ {
+  "id": "X37",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 2
+ },
+ {
+  "id": "X38",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 3
+ },
+ {
+  "id": "X39",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 3
+ },
+ {
+  "id": "X40",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [
+   3
+  ],
+  "flaw_notes": "٣: «الثبات وعدم التغير» و«لا دوري» قيدان مطلقان في مشتتين",
+  "plausibility": 2
+ },
+ {
+  "id": "X41",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [
+   3
+  ],
+  "flaw_notes": "٣: «لا تقيس» و«لا تحتاج» في مشتتين فقط",
+  "plausibility": 2
+ },
+ {
+  "id": "X42",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [
+   4
+  ],
+  "flaw_notes": "٤: «معرفة» في الجذع من جذر «التعرف» في الجواب",
+  "plausibility": 3
+ }
+]
