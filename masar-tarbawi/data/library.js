@@ -44,6 +44,9 @@ MASAR.library = {
     { id: 'muqaddima', status: 'ready', exercises: true, draft: 'مدقق: راجعه ثلاثة مراجعين مستقلين (نماذج ذكاء اصطناعي) على صور الصفحات، وطُبّقت تصحيحاتهم. الاعتماد النهائي بانتظار مراجعة صاحب الموقع. والمذكرة بلا أرقام صفحات مطبوعة، فالأرقام ترتيب ملف PDF.', dir: 'books/muqaddima/',
       title: 'مقدمة في التربية', author: 'أ.د. عادل عايض المغذوي', short: 'مقدمة في التربية · المغذوي', mark: 'ر',
       kind: 'مذكرة', year: '١٤٤٥هـ',
-      pages: 47, units: 10, questions: 50 }
+      pages: 47, units: 10, questions: 50 },
+    { id: 'qiyas', status: 'ready', exercises: true, anon: true, dir: 'books/qiyas/',
+      title: 'مبادئ في القياس والتقويم', author: 'المؤلف غير مذكور', short: 'القياس والتقويم', mark: 'و',
+      kind: 'مذكرة', pages: 10, units: 6, questions: 36 }
   ]
 };

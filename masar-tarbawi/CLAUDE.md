@@ -1,6 +1,6 @@
 # مسار — تعليمات العمل على المشروع
 
-موقع عربي (RTL) بلا إطار عمل لمذاكرة تسع مذكرات: harthi, zahrani, tadris, qiyada, taqniyat, manahij, madkhal, usul, muqaddima. الشرح العام في README.md، وحالة العمل والمهام المعلقة في HANDOFF.md (اقرأه في بداية كل جلسة).
+موقع عربي (RTL) بلا إطار عمل لمذاكرة عشر مذكرات: harthi, zahrani, tadris, qiyada, taqniyat, manahij, madkhal, usul, muqaddima, qiyas (العاشر: مسودة لم تُراجع بعد). الشرح العام في README.md، وحالة العمل والمهام المعلقة في HANDOFF.md (اقرأه في بداية كل جلسة).
 
 ## قواعد صاحب المشروع (ثابتة)
 - اسأل أسئلة توضيحية قبل البدء بأي عمل فعلي.
@@ -15,19 +15,19 @@
 - التحقق من البنية والأعداد: `node tools/validate.js`
 - مطابقة الاقتباسات: `python3 tools/check_quotes.py books/<id>` (يقارن بـ `reference/*.txt` و`reference/verified.txt`)
 - التغطية: داخل مجلد الكتاب `python3 ../../tools/coverage.py .` يولّد `COVERAGE.md` من `coverage_meta.py`
-- الأسئلة: عدّل `books/<id>/questions_src.py` ثم `python3 tools/build_questions.py books/<id>` فيولّد `data/questions.js` (لا تعدّله يدويًا). ارفع `BANK_VERSION` حين يتغير محتوى البدائل (يصفّر إجابات المتدربين المحفوظة لذلك الكتاب فقط). القيم الحالية: harthi 6, zahrani 3, manahij 4, madkhal 3, tadris 3, qiyada 3, taqniyat 5, usul 1, muqaddima 1.
+- الأسئلة: عدّل `books/<id>/questions_src.py` ثم `python3 tools/build_questions.py books/<id>` فيولّد `data/questions.js` (لا تعدّله يدويًا). ارفع `BANK_VERSION` حين يتغير محتوى البدائل (يصفّر إجابات المتدربين المحفوظة لذلك الكتاب فقط). القيم الحالية: harthi 6, zahrani 3, manahij 4, madkhal 3, tadris 3, qiyada 3, taqniyat 5, usul 1, muqaddima 1, qiyas 1.
 - قرينة الطول: لا يدل طول البديل على الجواب. الهدف في كل بنك: الجواب أطول البدائل في نحو ربع الأسئلة أو أقل، وأقصرها في نحو ربعها أو أقل، ونسبة طوله إلى متوسط المشتتات بين ٠٫٨ و١٫٢؛ ويُستثنى ما كانت بدائله أسماء ثابتة من المذكرة (مراحل، أنواع، كلمة واحدة). تُعدَّل المشتتات بألفاظ المذكرة وتبقى خاطئة بنصها.
 - قياس قرينة الطول: `python3 tools/lencue.py books/<id> -v`.
 - تشغيل الاختبارات دون خادم: `python3 tools/run_routed.py . tools/tests/<اسم>.py` (الإخفاق سطر يبدأ بـ`FAIL `). وللبحث عن «·» قبل رقم: `python3 tools/run_routed.py . tools/dotscan.py`.
 - الاختبارات (تحتاج خادم 8080 أو run_routed): `tools/tests/` فيها `e2e.py` و`e2e_all.py` و`step3.py` و`student.py` و`srs.py` و`drills.py` و`nav.py` و`map_filter.py` و`no_units.py` و`drills_all.py` و`book_<id>.py`، ويحتاج `a11y.py` (مسار axe-core) و`library.py` (نسخة اختبار على 8081) إعدادًا خاصًّا. مخرج «ERR []» يعني بلا أخطاء.
 
 ## مسار المحتوى لكل كتاب
-- qiyada, taqniyat, manahij, madkhal, usul, muqaddima: عدّل `_src/u0N.js` ثم من مجلد الكتاب `python3 _src/assemble.py` فيولّد `data/course.js`.
+- qiyada, taqniyat, manahij, madkhal, usul, muqaddima, qiyas: عدّل `_src/u0N.js` ثم من مجلد الكتاب `python3 _src/assemble.py` فيولّد `data/course.js`.
 - harthi, zahrani, tadris: عدّل `data/course.js` مباشرة.
 - المراجعة: يستعمل المراجعون `tools/audit_prompt.md` ويقرؤون صور الصفحات للقراءة فقط؛ تُتحقق ملاحظاتهم على الصورة قبل تطبيقها.
 
 ## التمارين
-- تمارين الترتيب والتوصيل في `books/<id>/data/exercises.js`، وتُفعَّل بـ`exercises: true` في `data/library.js`. مفعّلة لكل الكتب التسعة: harthi ٢٦، zahrani ٢٠، tadris ٢٣، qiyada ٢٣، taqniyat ١٤، manahij ٢٠، madkhal ١٢، usul ١٥، muqaddima ٢٠ (١٧٣ تمرينًا: ٤٣ ترتيب و١٣٠ توصيل). كُتبت مسودات الكتب الستة بوكلاء مستقلين ثم رُوجعت على نص المذكرة. قاعدة الترتيب: تتابع حقيقي فقط (مراحل، خطوات، تواريخ، هرم) مرقّم أو صريح في المذكرة، لا تعداد مرقّم. عناصرها من course.js المدقق أو نص المذكرة، ولا ترتيب إلا لتسلسل نصت عليه المذكرة.
+- تمارين الترتيب والتوصيل في `books/<id>/data/exercises.js`، وتُفعَّل بـ`exercises: true` في `data/library.js`. مفعّلة لكل الكتب العشرة: harthi ٢٦، zahrani ٢٠، tadris ٢٣، qiyada ٢٣، taqniyat ١٤، manahij ٢٠، madkhal ١٢، usul ١٥، muqaddima ٢٠، qiyas ١٨ (١٩١ تمرينًا: ٤٨ ترتيب و١٤٣ توصيل). و`drills_all.py` يشمل الكتب العشرة. كُتبت مسودات الكتب الستة بوكلاء مستقلين ثم رُوجعت على نص المذكرة. قاعدة الترتيب: تتابع حقيقي فقط (مراحل، خطوات، تواريخ، هرم) مرقّم أو صريح في المذكرة، لا تعداد مرقّم. عناصرها من course.js المدقق أو نص المذكرة، ولا ترتيب إلا لتسلسل نصت عليه المذكرة.
 
 ## النشر
 نُشر كل شيء حتى الإصدار v59 (v59: عبارة حالة «مدقق» في صفحة «عن المقرر» موجهة للطالب، وتصرّح بأن المراجعين نماذج ذكاء اصطناعي؛ v53: الكتابان الثامن usul والتاسع muqaddima؛ v54: إزالة قرينة طول الجواب من بنوك taqniyat وtadris وharthi؛ v55: بطاقة «ابدأ من هنا» في صفحة كل كتاب، وتبويب الوحدة صار «نظرة على الوحدة»؛ v56: رأس صفحة الكتاب بزر رئيسي وبنك الأسئلة فقط بلا تكرار للأنشطة، والخطوات عمودان؛ v57–v58: الفاصلة العربية «،» بدل النقطة الوسطى «·» قبل الأرقام لأنها تُقرأ صفرًا) عبر أداة Artifact على الرابط https://claude.ai/artifact/EFdXuQVaryPoarRMteexRC. من Claude Code يمكن رفع المجلد كما هو إلى أي استضافة ثابتة.

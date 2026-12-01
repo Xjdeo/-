@@ -1,7 +1,7 @@
 """تمارين الكتب السبعة: كل تمرين يُعرض ويُحل بالترتيب الصحيح أو الأزواج الصحيحة فيعطي العلامة الكاملة، دون أخطاء في الصفحة."""
 from playwright.sync_api import sync_playwright
 B = 'http://127.0.0.1:8080/'
-BOOKS = ['harthi', 'zahrani', 'tadris', 'qiyada', 'taqniyat', 'manahij', 'madkhal']
+BOOKS = ['harthi', 'zahrani', 'tadris', 'qiyada', 'taqniyat', 'manahij', 'madkhal', 'usul', 'muqaddima', 'qiyas']
 fails = []
 def ok(c, m):
     if not c: fails.append(m); print('FAIL ' + m)
