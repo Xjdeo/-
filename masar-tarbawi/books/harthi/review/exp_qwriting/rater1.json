@@ -1,0 +1,363 @@
+[
+ {
+  "id": "X01",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 2
+ },
+ {
+  "id": "X02",
+  "bloom": "تطبيق",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 3
+ },
+ {
+  "id": "X03",
+  "bloom": "فهم",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 3
+ },
+ {
+  "id": "X04",
+  "bloom": "تطبيق",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 3
+ },
+ {
+  "id": "X05",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 3
+ },
+ {
+  "id": "X06",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [
+   3
+  ],
+  "flaw_notes": "ج: «السلوك الظاهر فقط» قيد مطلق في مشتت فقط",
+  "plausibility": 2
+ },
+ {
+  "id": "X07",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [
+   5
+  ],
+  "flaw_notes": "د «البلوغ» مستبعد بوضوح لمرحلة الرضيع",
+  "plausibility": 1
+ },
+ {
+  "id": "X08",
+  "bloom": "فهم",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 2
+ },
+ {
+  "id": "X09",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 2
+ },
+ {
+  "id": "X10",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 2
+ },
+ {
+  "id": "X11",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 3
+ },
+ {
+  "id": "X12",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 2
+ },
+ {
+  "id": "X13",
+  "bloom": "فهم",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 3
+ },
+ {
+  "id": "X14",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 3
+ },
+ {
+  "id": "X15",
+  "bloom": "فهم",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 3
+ },
+ {
+  "id": "X16",
+  "bloom": "تحليل",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 3
+ },
+ {
+  "id": "X17",
+  "bloom": "فهم",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 3
+ },
+ {
+  "id": "X18",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [
+   5
+  ],
+  "flaw_notes": "أ «الشواذ» يستبعده الجذع نفسه (الأسوياء)",
+  "plausibility": 1
+ },
+ {
+  "id": "X19",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 3
+ },
+ {
+  "id": "X20",
+  "bloom": "تطبيق",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 3
+ },
+ {
+  "id": "X21",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 3
+ },
+ {
+  "id": "X22",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [
+   4,
+   5
+  ],
+  "flaw_notes": "4: الجذع «التكوين الجنيني» هو عين وصف المضغة في المذكرة؛ 5: أ «الرضاعة أو المهد» بعد الولادة ومستبعد لجنين",
+  "plausibility": 1
+ },
+ {
+  "id": "X23",
+  "bloom": "تطبيق",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 3
+ },
+ {
+  "id": "X24",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [
+   5
+  ],
+  "flaw_notes": "ب وج ود مزايا لا عيوب، وتناقض صيغة «من عيوب» (مثل «ترتفع درجة الصدق») فيُستبعد",
+  "plausibility": 1
+ },
+ {
+  "id": "X25",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [
+   2
+  ],
+  "flaw_notes": "الجواب أطول البدائل (نحو ١٠٥ حرف مقابل ٨٦–٨٩)",
+  "plausibility": 3
+ },
+ {
+  "id": "X26",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 2
+ },
+ {
+  "id": "X27",
+  "bloom": "فهم",
+  "key_ok": true,
+  "flaws": [
+   4
+  ],
+  "flaw_notes": "الجذع «جهدًا أكبر كلما قوي دافعه» يطابق الجواب «قوة الدافع... الجهد»",
+  "plausibility": 2
+ },
+ {
+  "id": "X28",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 2
+ },
+ {
+  "id": "X29",
+  "bloom": "فهم",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 3
+ },
+ {
+  "id": "X30",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [
+   2
+  ],
+  "flaw_notes": "الجواب أطول وأكثر تفصيلًا (شبه دائم + الخبرة والتدريب)",
+  "plausibility": 3
+ },
+ {
+  "id": "X31",
+  "bloom": "تطبيق",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 3
+ },
+ {
+  "id": "X32",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 3
+ },
+ {
+  "id": "X33",
+  "bloom": "فهم",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 3
+ },
+ {
+  "id": "X34",
+  "bloom": "تطبيق",
+  "key_ok": true,
+  "flaws": [
+   6
+  ],
+  "flaw_notes": "أ «تفسير معلومة وصلت إلى الدماغ» تعريف الإدراك لا نوع من الانتباه",
+  "plausibility": 2
+ },
+ {
+  "id": "X35",
+  "bloom": "فهم",
+  "key_ok": true,
+  "flaws": [
+   2
+  ],
+  "flaw_notes": "الجواب أطول البدائل، وهو الوحيد الذي يخص التعليم بينما الثلاثة الأخرى من خصائص التعلم",
+  "plausibility": 3
+ },
+ {
+  "id": "X36",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 3
+ },
+ {
+  "id": "X37",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [
+   5
+  ],
+  "flaw_notes": "أ (العمل في المهنة) مستبعد لمن يعرف أن الضمير والتمييز الخلقي ليس مهنيًّا",
+  "plausibility": 1
+ },
+ {
+  "id": "X38",
+  "bloom": "فهم",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 3
+ },
+ {
+  "id": "X39",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 3
+ },
+ {
+  "id": "X40",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [
+   3
+  ],
+  "flaw_notes": "ب «الثبات وعدم التغير» ود «مستمر لا دوري» قيود مطلقة في المشتتات فقط",
+  "plausibility": 2
+ },
+ {
+  "id": "X41",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 2
+ },
+ {
+  "id": "X42",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 3
+ }
+]
