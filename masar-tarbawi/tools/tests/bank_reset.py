@@ -4,7 +4,7 @@ from playwright.sync_api import sync_playwright
 import json
 with sync_playwright() as p:
     b = p.chromium.launch(); pg = b.new_page()
-    for bid, old in (('taqniyat', 4), ('tadris', 2), ('harthi', 6)):
+    for bid, old in (('taqniyat', 4), ('tadris', 2), ('harthi', 7)):
         pg.goto(f'http://127.0.0.1:8080/#b/{bid}/home'); pg.wait_for_timeout(1200)
         keys = pg.evaluate("Object.keys(localStorage)")
         qk = [k for k in keys if k == f'masar-tarbawi:v1:b:{bid}:qver'] or ([ 'masar-tarbawi:v1:qver'] if bid == 'harthi' else [])
