@@ -1,0 +1,394 @@
+[
+ {
+  "id": "Y01",
+  "bloom": "فهم",
+  "key_ok": true,
+  "flaws": [
+   4
+  ],
+  "flaw_notes": "4: الجذع يقول «معلم جديد» والجواب «عامل المعلم»، ووصف الحماس والوسائل هو نص المذكرة عن المعلم فيُحل بالتعرف",
+  "plausibility": 2
+ },
+ {
+  "id": "Y02",
+  "bloom": "فهم",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 3
+ },
+ {
+  "id": "Y03",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 3
+ },
+ {
+  "id": "Y04",
+  "bloom": "تطبيق",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 2
+ },
+ {
+  "id": "Y05",
+  "bloom": "تحليل",
+  "key_ok": true,
+  "flaws": [
+   3
+  ],
+  "flaw_notes": "3: «يصيب كبار السن وحدهم» في المشتت ب",
+  "plausibility": 3
+ },
+ {
+  "id": "Y06",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 3
+ },
+ {
+  "id": "Y07",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 3
+ },
+ {
+  "id": "Y08",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 3
+ },
+ {
+  "id": "Y09",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 3
+ },
+ {
+  "id": "Y10",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 3
+ },
+ {
+  "id": "Y11",
+  "bloom": "فهم",
+  "key_ok": true,
+  "flaws": [
+   3
+  ],
+  "flaw_notes": "3: «لا تنقل شيئًا… والبيئة وحدها» في ب و«لا بد» في د، والجواب نص المذكرة حرفيًا فيُحل بالتعرف",
+  "plausibility": 2
+ },
+ {
+  "id": "Y12",
+  "bloom": "تطبيق",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 2
+ },
+ {
+  "id": "Y13",
+  "bloom": "تطبيق",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 3
+ },
+ {
+  "id": "Y14",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 3
+ },
+ {
+  "id": "Y15",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 2
+ },
+ {
+  "id": "Y16",
+  "bloom": "فهم",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "الجذع يحمل قرينة ثانية («أهم الفروع جميعًا») تجعل الموقف زائدًا عن الحاجة",
+  "plausibility": 3
+ },
+ {
+  "id": "Y17",
+  "bloom": "فهم",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "الموقف إعادة صياغة لعبارة المذكرة «ملاحظات عن سلوك الأفراد الذين يتلقون مساعدات فردية بسبب الصعوبات الانفعالية»",
+  "plausibility": 2
+ },
+ {
+  "id": "Y18",
+  "bloom": "فهم",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "المثال هو مثال المذكرة نفسه (اللغوية/الموسيقية)",
+  "plausibility": 3
+ },
+ {
+  "id": "Y19",
+  "bloom": "تطبيق",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 2
+ },
+ {
+  "id": "Y20",
+  "bloom": "تطبيق",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 2
+ },
+ {
+  "id": "Y21",
+  "bloom": "تطبيق",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 2
+ },
+ {
+  "id": "Y22",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 2
+ },
+ {
+  "id": "Y23",
+  "bloom": "فهم",
+  "key_ok": true,
+  "flaws": [
+   1
+  ],
+  "flaw_notes": "1: أ يصل إلى النتيجة الصحيحة (تعلُّم) بتعليل مقبول ظاهريًا، فقارئ متمكن قد يختاره؛ والموقف صورة مثال المذكرة (كره القراءة)",
+  "plausibility": 3
+ },
+ {
+  "id": "Y24",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 3
+ },
+ {
+  "id": "Y25",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 3
+ },
+ {
+  "id": "Y26",
+  "bloom": "فهم",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 3
+ },
+ {
+  "id": "Y27",
+  "bloom": "فهم",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "الجذع يكرر لفظ المذكرة «التوتر» الذي علقته بالحاجات الفيزيولوجية",
+  "plausibility": 2
+ },
+ {
+  "id": "Y28",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 2
+ },
+ {
+  "id": "Y29",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "«اعتيادي» ليس من أنواع المذكرة الثلاثة لكنه ليس ساذجًا",
+  "plausibility": 2
+ },
+ {
+  "id": "Y30",
+  "bloom": "تطبيق",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 2
+ },
+ {
+  "id": "Y31",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 3
+ },
+ {
+  "id": "Y32",
+  "bloom": "تطبيق",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 3
+ },
+ {
+  "id": "Y33",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 3
+ },
+ {
+  "id": "Y34",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 3
+ },
+ {
+  "id": "Y35",
+  "bloom": "تطبيق",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 2
+ },
+ {
+  "id": "Y36",
+  "bloom": "فهم",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "الموقف هو عبارة المذكرة «المثيرات التي تسير حسب وتيرة ثابتة تؤدي إلى الملل»",
+  "plausibility": 2
+ },
+ {
+  "id": "Y37",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 3
+ },
+ {
+  "id": "Y38",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 3
+ },
+ {
+  "id": "Y39",
+  "bloom": "تطبيق",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 3
+ },
+ {
+  "id": "Y40",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 3
+ },
+ {
+  "id": "Y41",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 3
+ },
+ {
+  "id": "Y42",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 3
+ },
+ {
+  "id": "Y43",
+  "bloom": "فهم",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 3
+ },
+ {
+  "id": "Y44",
+  "bloom": "تطبيق",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 3
+ },
+ {
+  "id": "Y45",
+  "bloom": "فهم",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "الموقف والجواب إعادة صياغة شبه حرفية لعبارة المذكرة ص٢٦",
+  "plausibility": 2
+ },
+ {
+  "id": "Y46",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 3
+ },
+ {
+  "id": "Y47",
+  "bloom": "تطبيق",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 3
+ },
+ {
+  "id": "Y48",
+  "bloom": "تطبيق",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "ص٥١ تصف قصيرة المدى بأنها «ذاكرة فورية ومباشرة» لكن «الذاكرة الفورية» نوع مستقل في ص٥٠ (أقل من ثانية) فالمفتاح سليم",
+  "plausibility": 3
+ }
+]

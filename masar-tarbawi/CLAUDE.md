@@ -15,7 +15,7 @@
 - التحقق من البنية والأعداد: `node tools/validate.js`
 - مطابقة الاقتباسات: `python3 tools/check_quotes.py books/<id>` (يقارن بـ `reference/*.txt` و`reference/verified.txt`)
 - التغطية: داخل مجلد الكتاب `python3 ../../tools/coverage.py .` يولّد `COVERAGE.md` من `coverage_meta.py`
-- الأسئلة: عدّل `books/<id>/questions_src.py` ثم `python3 tools/build_questions.py books/<id>` فيولّد `data/questions.js` (لا تعدّله يدويًا). ارفع `BANK_VERSION` حين يتغير محتوى البدائل (يصفّر إجابات المتدربين المحفوظة لذلك الكتاب فقط). القيم الحالية: harthi 8, zahrani 3, manahij 4, madkhal 3, tadris 3, qiyada 3, taqniyat 5, usul 1, muqaddima 1, qiyas 2.
+- الأسئلة: عدّل `books/<id>/questions_src.py` ثم `python3 tools/build_questions.py books/<id>` فيولّد `data/questions.js` (لا تعدّله يدويًا). ارفع `BANK_VERSION` حين يتغير محتوى البدائل (يصفّر إجابات المتدربين المحفوظة لذلك الكتاب فقط). القيم الحالية: harthi 8, zahrani 4, manahij 4, madkhal 3, tadris 3, qiyada 3, taqniyat 5, usul 1, muqaddima 1, qiyas 2.
 - قرينة الطول: لا يدل طول البديل على الجواب. الهدف في كل بنك: الجواب أطول البدائل في نحو ربع الأسئلة أو أقل، وأقصرها في نحو ربعها أو أقل، ونسبة طوله إلى متوسط المشتتات بين ٠٫٨ و١٫٢؛ ويُستثنى ما كانت بدائله أسماء ثابتة من المذكرة (مراحل، أنواع، كلمة واحدة). تُعدَّل المشتتات بألفاظ المذكرة وتبقى خاطئة بنصها.
 - قياس قرينة الطول: `python3 tools/lencue.py books/<id> -v`.
 - تشغيل الاختبارات دون خادم: `python3 tools/run_routed.py . tools/tests/<اسم>.py` (الإخفاق سطر يبدأ بـ`FAIL `). وللبحث عن «·» قبل رقم: `python3 tools/run_routed.py . tools/dotscan.py`.

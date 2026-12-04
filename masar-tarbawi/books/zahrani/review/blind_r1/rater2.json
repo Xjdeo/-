@@ -1,0 +1,397 @@
+[
+ {
+  "id": "Z01",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 3
+ },
+ {
+  "id": "Z02",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 3
+ },
+ {
+  "id": "Z03",
+  "bloom": "فهم",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 3
+ },
+ {
+  "id": "Z04",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 2
+ },
+ {
+  "id": "Z05",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 2
+ },
+ {
+  "id": "Z06",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [
+   5
+  ],
+  "flaw_notes": "5: المشتت د (لا يفيدهم شيئًا لأن الممارسة لا تراعي الفروق) ساذج يستبعده من لم يذاكر",
+  "plausibility": 2
+ },
+ {
+  "id": "Z07",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 3
+ },
+ {
+  "id": "Z08",
+  "bloom": "فهم",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 3
+ },
+ {
+  "id": "Z09",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 2
+ },
+ {
+  "id": "Z10",
+  "bloom": "فهم",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 3
+ },
+ {
+  "id": "Z11",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 3
+ },
+ {
+  "id": "Z12",
+  "bloom": "فهم",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 3
+ },
+ {
+  "id": "Z13",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 2
+ },
+ {
+  "id": "Z14",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 3
+ },
+ {
+  "id": "Z15",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 3
+ },
+ {
+  "id": "Z16",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 3
+ },
+ {
+  "id": "Z17",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 3
+ },
+ {
+  "id": "Z18",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 2
+ },
+ {
+  "id": "Z19",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 3
+ },
+ {
+  "id": "Z20",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 2
+ },
+ {
+  "id": "Z21",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 3
+ },
+ {
+  "id": "Z22",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 3
+ },
+ {
+  "id": "Z23",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 3
+ },
+ {
+  "id": "Z24",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 3
+ },
+ {
+  "id": "Z25",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 3
+ },
+ {
+  "id": "Z26",
+  "bloom": "فهم",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 3
+ },
+ {
+  "id": "Z27",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 2
+ },
+ {
+  "id": "Z28",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 3
+ },
+ {
+  "id": "Z29",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [
+   2
+  ],
+  "flaw_notes": "2: الجواب ب أطول البدائل وأكثرها تفصيلًا (تكرار معزز + تحسن تدريجي + نتيجة التعزيز) مقابل مشتتات أقصر",
+  "plausibility": 3
+ },
+ {
+  "id": "Z30",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 3
+ },
+ {
+  "id": "Z31",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 3
+ },
+ {
+  "id": "Z32",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 3
+ },
+ {
+  "id": "Z33",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [
+   3
+  ],
+  "flaw_notes": "3: «تقتصر» في أ و«كلها... دون» في د قيود مطلقة في المشتتات وحدها",
+  "plausibility": 2
+ },
+ {
+  "id": "Z34",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 3
+ },
+ {
+  "id": "Z35",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 3
+ },
+ {
+  "id": "Z36",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 3
+ },
+ {
+  "id": "Z37",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 3
+ },
+ {
+  "id": "Z38",
+  "bloom": "فهم",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 3
+ },
+ {
+  "id": "Z39",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 2
+ },
+ {
+  "id": "Z40",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 3
+ },
+ {
+  "id": "Z41",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [
+   5,
+   6
+  ],
+  "flaw_notes": "5: المشتت د (خصائص الممارسة المجدية) غريب عن الموضوع ويُستبعد بلا مذاكرة؛ 6: ب ود ليسا من جنس الجواب (أنواع دوافع)، فالمشتت المتجانس الوحيد هو أ",
+  "plausibility": 1
+ },
+ {
+  "id": "Z42",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 3
+ },
+ {
+  "id": "Z43",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 3
+ },
+ {
+  "id": "Z44",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [
+   3
+  ],
+  "flaw_notes": "3: «يقتصر على» في ب و«ينحصر في» في د قيود حصر في المشتتين، تكشف الجواب الشامل ج لمن يعرف نمط الأسئلة",
+  "plausibility": 2
+ },
+ {
+  "id": "Z45",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 3
+ },
+ {
+  "id": "Z46",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 3
+ },
+ {
+  "id": "Z47",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 3
+ },
+ {
+  "id": "Z48",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 2
+ }
+]

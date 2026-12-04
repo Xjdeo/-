@@ -1,0 +1,402 @@
+[
+ {
+  "id": "Y01",
+  "bloom": "فهم",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 2
+ },
+ {
+  "id": "Y02",
+  "bloom": "فهم",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 3
+ },
+ {
+  "id": "Y03",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 3
+ },
+ {
+  "id": "Y04",
+  "bloom": "تطبيق",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 2
+ },
+ {
+  "id": "Y05",
+  "bloom": "تحليل",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 3
+ },
+ {
+  "id": "Y06",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 3
+ },
+ {
+  "id": "Y07",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 3
+ },
+ {
+  "id": "Y08",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [
+   1
+  ],
+  "flaw_notes": "1: الخيار ج (اختلاف مواقفه وسلوكه باختلاف الأشخاص) يصدق على الحديث أيضًا عند قارئ متمكن، وإن كانت المذكرة تورده تحت عنوان د",
+  "plausibility": 3
+ },
+ {
+  "id": "Y09",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 3
+ },
+ {
+  "id": "Y10",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 3
+ },
+ {
+  "id": "Y11",
+  "bloom": "فهم",
+  "key_ok": true,
+  "flaws": [
+   3
+  ],
+  "flaw_notes": "3: «وحدها» في ب و«لا بد» في د دون الجواب؛ والجواب نص المذكرة حرفيًا فلا يحتاج الموقف",
+  "plausibility": 2
+ },
+ {
+  "id": "Y12",
+  "bloom": "تطبيق",
+  "key_ok": true,
+  "flaws": [
+   6
+  ],
+  "flaw_notes": "6: تقسيم المذكرة فئتان فقط (فيزيولوجية/اجتماعية)، والمشتتان أ و د مترادفان (الأولية = الفيزيولوجية) وب من تقسيم آخر",
+  "plausibility": 2
+ },
+ {
+  "id": "Y13",
+  "bloom": "فهم",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 3
+ },
+ {
+  "id": "Y14",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 2
+ },
+ {
+  "id": "Y15",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 2
+ },
+ {
+  "id": "Y16",
+  "bloom": "فهم",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "قرينة «أهم الفروع جميعًا» في الجذع تكفي وحدها للحل دون الموقف",
+  "plausibility": 3
+ },
+ {
+  "id": "Y17",
+  "bloom": "فهم",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "الموقف إعادة صياغة قريبة لعبارة المذكرة (ملاحظات عن أفراد يتلقون مساعدات فردية بسبب صعوبات انفعالية)",
+  "plausibility": 3
+ },
+ {
+  "id": "Y18",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "المثال هو مثال المذكرة نفسه (اللغوية/الموسيقية)",
+  "plausibility": 2
+ },
+ {
+  "id": "Y19",
+  "bloom": "تطبيق",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 3
+ },
+ {
+  "id": "Y20",
+  "bloom": "فهم",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 3
+ },
+ {
+  "id": "Y21",
+  "bloom": "تطبيق",
+  "key_ok": true,
+  "flaws": [
+   3
+  ],
+  "flaw_notes": "3: «وحدها» في ج و«لا علاقة له» في د دون الجواب",
+  "plausibility": 2
+ },
+ {
+  "id": "Y22",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [
+   5
+  ],
+  "flaw_notes": "5: ج (أداء أي عمل يُطلب منه في المدرسة أو خارجها) ساذج يستبعده من لم يذاكر",
+  "plausibility": 2
+ },
+ {
+  "id": "Y23",
+  "bloom": "فهم",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "الموقف قريب من مثال المذكرة (كره القراءة)",
+  "plausibility": 3
+ },
+ {
+  "id": "Y24",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 3
+ },
+ {
+  "id": "Y25",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 3
+ },
+ {
+  "id": "Y26",
+  "bloom": "فهم",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "البدائل كلها أمثلة المذكرة نفسها (الرضاعة، التعب، العقاقير، انتظام حركة الطفل)",
+  "plausibility": 3
+ },
+ {
+  "id": "Y27",
+  "bloom": "فهم",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "الموقف صياغة لعبارة المذكرة (عدم إشباع الطعام يولد توترًا يعيق الاستقبال)",
+  "plausibility": 3
+ },
+ {
+  "id": "Y28",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 3
+ },
+ {
+  "id": "Y29",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [
+   6
+  ],
+  "flaw_notes": "6: «اعتيادي» ليس من أنواع الانتباه في المذكرة (تلقائي/إرادي/قسري)، والجذع هو مثال المذكرة بحروفه",
+  "plausibility": 2
+ },
+ {
+  "id": "Y30",
+  "bloom": "تطبيق",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 2
+ },
+ {
+  "id": "Y31",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 3
+ },
+ {
+  "id": "Y32",
+  "bloom": "تطبيق",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 3
+ },
+ {
+  "id": "Y33",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 2
+ },
+ {
+  "id": "Y34",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 3
+ },
+ {
+  "id": "Y35",
+  "bloom": "فهم",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "الموقف هو مثال المذكرة ص٢٦ (الكتابة عشر مرات دون تعليق/مع تعليق) بتغيير طفيف",
+  "plausibility": 2
+ },
+ {
+  "id": "Y36",
+  "bloom": "فهم",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 2
+ },
+ {
+  "id": "Y37",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 3
+ },
+ {
+  "id": "Y38",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 3
+ },
+ {
+  "id": "Y39",
+  "bloom": "تطبيق",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 3
+ },
+ {
+  "id": "Y40",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 3
+ },
+ {
+  "id": "Y41",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 3
+ },
+ {
+  "id": "Y42",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 3
+ },
+ {
+  "id": "Y43",
+  "bloom": "فهم",
+  "key_ok": true,
+  "flaws": [
+   2
+  ],
+  "flaw_notes": "2: الجواب وحده يحمل التفصيل التشبيهي «كالكهرباء» الذي يميزه أسلوبًا",
+  "plausibility": 2
+ },
+ {
+  "id": "Y44",
+  "bloom": "تطبيق",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 3
+ },
+ {
+  "id": "Y45",
+  "bloom": "فهم",
+  "key_ok": true,
+  "flaws": [
+   3
+  ],
+  "flaw_notes": "3: «بلا حد» في د دون الجواب؛ والموقف هو عبارة المذكرة ص٢٦ بعينها (مضاعفة ساعات الممارسة لا ترفع الذكاء المتوسط إلى العالي)",
+  "plausibility": 2
+ },
+ {
+  "id": "Y46",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 3
+ },
+ {
+  "id": "Y47",
+  "bloom": "تطبيق",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 2
+ },
+ {
+  "id": "Y48",
+  "bloom": "فهم",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "الموقف يطابق مثال المذكرة (رقم الهاتف، ٣٠ ثانية)",
+  "plausibility": 3
+ }
+]

@@ -1,0 +1,194 @@
+{
+ "Z01": {
+  "orig": "u3-q01",
+  "cat": "definitions"
+ },
+ "Z02": {
+  "orig": "u3-q03",
+  "cat": "distinctions"
+ },
+ "Z03": {
+  "orig": "u5-q05",
+  "cat": "applications"
+ },
+ "Z04": {
+  "orig": "u3-q04",
+  "cat": "definitions"
+ },
+ "Z05": {
+  "orig": "u6-q04",
+  "cat": "concepts"
+ },
+ "Z06": {
+  "orig": "u3-q07",
+  "cat": "applications"
+ },
+ "Z07": {
+  "orig": "u1-q06",
+  "cat": "distinctions"
+ },
+ "Z08": {
+  "orig": "u6-q03",
+  "cat": "applications"
+ },
+ "Z09": {
+  "orig": "u2-q01",
+  "cat": "concepts"
+ },
+ "Z10": {
+  "orig": "u3-q02",
+  "cat": "applications"
+ },
+ "Z11": {
+  "orig": "u4-q02",
+  "cat": "concepts"
+ },
+ "Z12": {
+  "orig": "u1-q08",
+  "cat": "applications"
+ },
+ "Z13": {
+  "orig": "u6-q01",
+  "cat": "distinctions"
+ },
+ "Z14": {
+  "orig": "u1-q05",
+  "cat": "distinctions"
+ },
+ "Z15": {
+  "orig": "u6-q05",
+  "cat": "concepts"
+ },
+ "Z16": {
+  "orig": "u1-q04",
+  "cat": "concepts"
+ },
+ "Z17": {
+  "orig": "u1-q07",
+  "cat": "figures"
+ },
+ "Z18": {
+  "orig": "u5-q07",
+  "cat": "concepts"
+ },
+ "Z19": {
+  "orig": "u5-q10",
+  "cat": "applications"
+ },
+ "Z20": {
+  "orig": "u2-q06",
+  "cat": "concepts"
+ },
+ "Z21": {
+  "orig": "u1-q09",
+  "cat": "distinctions"
+ },
+ "Z22": {
+  "orig": "u1-q03",
+  "cat": "distinctions"
+ },
+ "Z23": {
+  "orig": "u1-q01",
+  "cat": "concepts"
+ },
+ "Z24": {
+  "orig": "u4-q01",
+  "cat": "concepts"
+ },
+ "Z25": {
+  "orig": "u4-q04",
+  "cat": "applications"
+ },
+ "Z26": {
+  "orig": "u4-q03",
+  "cat": "applications"
+ },
+ "Z27": {
+  "orig": "u6-q07",
+  "cat": "applications"
+ },
+ "Z28": {
+  "orig": "u5-q03",
+  "cat": "applications"
+ },
+ "Z29": {
+  "orig": "u3-q06",
+  "cat": "distinctions"
+ },
+ "Z30": {
+  "orig": "u5-q06",
+  "cat": "concepts"
+ },
+ "Z31": {
+  "orig": "u5-q01",
+  "cat": "definitions"
+ },
+ "Z32": {
+  "orig": "u5-q09",
+  "cat": "concepts"
+ },
+ "Z33": {
+  "orig": "u5-q02",
+  "cat": "concepts"
+ },
+ "Z34": {
+  "orig": "u6-q08",
+  "cat": "concepts"
+ },
+ "Z35": {
+  "orig": "u6-q06",
+  "cat": "definitions"
+ },
+ "Z36": {
+  "orig": "u5-q04",
+  "cat": "distinctions"
+ },
+ "Z37": {
+  "orig": "u6-q02",
+  "cat": "definitions"
+ },
+ "Z38": {
+  "orig": "u2-q03",
+  "cat": "distinctions"
+ },
+ "Z39": {
+  "orig": "u1-q10",
+  "cat": "concepts"
+ },
+ "Z40": {
+  "orig": "u6-q09",
+  "cat": "distinctions"
+ },
+ "Z41": {
+  "orig": "u3-q05",
+  "cat": "concepts"
+ },
+ "Z42": {
+  "orig": "u4-q05",
+  "cat": "distinctions"
+ },
+ "Z43": {
+  "orig": "u5-q08",
+  "cat": "figures"
+ },
+ "Z44": {
+  "orig": "u2-q05",
+  "cat": "distinctions"
+ },
+ "Z45": {
+  "orig": "u2-q02",
+  "cat": "definitions"
+ },
+ "Z46": {
+  "orig": "u2-q04",
+  "cat": "concepts"
+ },
+ "Z47": {
+  "orig": "u1-q02",
+  "cat": "definitions"
+ },
+ "Z48": {
+  "orig": "u6-q10",
+  "cat": "distinctions"
+ }
+}
