@@ -1,0 +1,390 @@
+[
+ {
+  "id": "V01",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 3
+ },
+ {
+  "id": "V02",
+  "bloom": "تطبيق",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 2
+ },
+ {
+  "id": "V03",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 3
+ },
+ {
+  "id": "V04",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 3
+ },
+ {
+  "id": "V05",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 3
+ },
+ {
+  "id": "V06",
+  "bloom": "تطبيق",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 2
+ },
+ {
+  "id": "V07",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 3
+ },
+ {
+  "id": "V08",
+  "bloom": "تطبيق",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 3
+ },
+ {
+  "id": "V09",
+  "bloom": "فهم",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 3
+ },
+ {
+  "id": "V10",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 3
+ },
+ {
+  "id": "V11",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 3
+ },
+ {
+  "id": "V12",
+  "bloom": "تطبيق",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 3
+ },
+ {
+  "id": "V13",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 3
+ },
+ {
+  "id": "V14",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 3
+ },
+ {
+  "id": "V15",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 3
+ },
+ {
+  "id": "V16",
+  "bloom": "تطبيق",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 3
+ },
+ {
+  "id": "V17",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 3
+ },
+ {
+  "id": "V18",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 3
+ },
+ {
+  "id": "V19",
+  "bloom": "تطبيق",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 3
+ },
+ {
+  "id": "V20",
+  "bloom": "تطبيق",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 3
+ },
+ {
+  "id": "V21",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 3
+ },
+ {
+  "id": "V22",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 3
+ },
+ {
+  "id": "V23",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 3
+ },
+ {
+  "id": "V24",
+  "bloom": "تطبيق",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 3
+ },
+ {
+  "id": "V25",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 3
+ },
+ {
+  "id": "V26",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 3
+ },
+ {
+  "id": "V27",
+  "bloom": "تطبيق",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 3
+ },
+ {
+  "id": "V28",
+  "bloom": "تطبيق",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 3
+ },
+ {
+  "id": "V29",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 3
+ },
+ {
+  "id": "V30",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 3
+ },
+ {
+  "id": "V31",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 3
+ },
+ {
+  "id": "V32",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 3
+ },
+ {
+  "id": "V33",
+  "bloom": "تطبيق",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 3
+ },
+ {
+  "id": "V34",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 3
+ },
+ {
+  "id": "V35",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 3
+ },
+ {
+  "id": "V36",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 3
+ },
+ {
+  "id": "V37",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 3
+ },
+ {
+  "id": "V38",
+  "bloom": "تطبيق",
+  "key_ok": true,
+  "flaws": [
+   5
+  ],
+  "flaw_notes": "٥: «الخبرة السابقة وانتقال أثر التدريب» و«القدرات العقلية» بعيدان عن موقف اضطراب انفعالي صباح الاختبار؛ يستبعدهما من لم يذاكر",
+  "plausibility": 1
+ },
+ {
+  "id": "V39",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 3
+ },
+ {
+  "id": "V40",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 3
+ },
+ {
+  "id": "V41",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 3
+ },
+ {
+  "id": "V42",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 3
+ },
+ {
+  "id": "V43",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 3
+ },
+ {
+  "id": "V44",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 3
+ },
+ {
+  "id": "V45",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 3
+ },
+ {
+  "id": "V46",
+  "bloom": "تطبيق",
+  "key_ok": true,
+  "flaws": [
+   5
+  ],
+  "flaw_notes": "٥: «الحاجة البيولوجية» و«القدرات العقلية» لا صلة ظاهرة لهما بانتظار رنين الهاتف؛ يستبعدهما من لم يذاكر",
+  "plausibility": 1
+ },
+ {
+  "id": "V47",
+  "bloom": "تطبيق",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 3
+ },
+ {
+  "id": "V48",
+  "bloom": "تطبيق",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 3
+ }
+]

@@ -1,0 +1,394 @@
+[
+ {
+  "id": "V01",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 3
+ },
+ {
+  "id": "V02",
+  "bloom": "فهم",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "الجواب أ ينقل عبارة المذكرة «الناجمة عن التفاعل مع البيئة الاجتماعية» حرفيًا فيُعرف دون قراءة الموقف؛ والمشتتان ب وج (فيزيولوجية) ضعيفان لطلب الثناء",
+  "plausibility": 2
+ },
+ {
+  "id": "V03",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "الجذع هو مثال المذكرة حرفيًا (ص٤٢)",
+  "plausibility": 3
+ },
+ {
+  "id": "V04",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 3
+ },
+ {
+  "id": "V05",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 3
+ },
+ {
+  "id": "V06",
+  "bloom": "فهم",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "الموقف يكاد يطابق مثال المذكرة ص٢١ (معاملة الأرحام وعادات الاحتفال) فيُحل بالتعرف عليه؛ المشتت أ (الحركية) ضعيف",
+  "plausibility": 2
+ },
+ {
+  "id": "V07",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 3
+ },
+ {
+  "id": "V08",
+  "bloom": "تطبيق",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 3
+ },
+ {
+  "id": "V09",
+  "bloom": "فهم",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "البدائل كلها أمثلة المذكرة نفسها (ص١٩–٢٠) بألفاظها",
+  "plausibility": 3
+ },
+ {
+  "id": "V10",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 3
+ },
+ {
+  "id": "V11",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 3
+ },
+ {
+  "id": "V12",
+  "bloom": "تطبيق",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 3
+ },
+ {
+  "id": "V13",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "المثال هو مثال المذكرة حرفيًا (القدرة اللغوية مقابل الموسيقية ص٣٥)؛ المشتت ج (بين الجماعات) ضعيف لطالب واحد",
+  "plausibility": 2
+ },
+ {
+  "id": "V14",
+  "bloom": "فهم",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 3
+ },
+ {
+  "id": "V15",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 3
+ },
+ {
+  "id": "V16",
+  "bloom": "تطبيق",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "المشتت ب (نبات الأسنان تعلم لأن البيئة تحدد كل تغير) ضعيف",
+  "plausibility": 2
+ },
+ {
+  "id": "V17",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 3
+ },
+ {
+  "id": "V18",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 3
+ },
+ {
+  "id": "V19",
+  "bloom": "تطبيق",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 3
+ },
+ {
+  "id": "V20",
+  "bloom": "تطبيق",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "المشتت د (الوصف) ليس من أهداف المذكرة الثلاثة لكنه معقول لمن لم يذاكر",
+  "plausibility": 3
+ },
+ {
+  "id": "V21",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 3
+ },
+ {
+  "id": "V22",
+  "bloom": "فهم",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 3
+ },
+ {
+  "id": "V23",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 3
+ },
+ {
+  "id": "V24",
+  "bloom": "تطبيق",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "الموقف يستعمل ألفاظ المذكرة (ملاحظات غير دقيقة، البحث العلمي المنظم) فيقرّب الجواب",
+  "plausibility": 3
+ },
+ {
+  "id": "V25",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 3
+ },
+ {
+  "id": "V26",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "المشتت ب (اختلاف مواقفه باختلاف الأشخاص) التباس حقيقي لأن الحديث نفسه يُظهر اختلاف الجواب بين شاب وشيخ، لكن عنوان المذكرة ص٣٢ هو أ",
+  "plausibility": 3
+ },
+ {
+  "id": "V27",
+  "bloom": "تطبيق",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 3
+ },
+ {
+  "id": "V28",
+  "bloom": "تطبيق",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "المذكرة ص٥١ تصف قصيرة المدى بأنها «فورية ومباشرة» في أوجه الاختلاف، لكن ص٥٠ تجعل «الفورية» نوعًا مستقلًا (أقل من ثانية) فالمفتاح وحيد",
+  "plausibility": 3
+ },
+ {
+  "id": "V29",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 3
+ },
+ {
+  "id": "V30",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 3
+ },
+ {
+  "id": "V31",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 3
+ },
+ {
+  "id": "V32",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 3
+ },
+ {
+  "id": "V33",
+  "bloom": "تطبيق",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "المشتت ج (الاجتماعي) ضعيف لدراسة نمو الانتباه بالعمر",
+  "plausibility": 2
+ },
+ {
+  "id": "V34",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [
+   5
+  ],
+  "flaw_notes": "٥: وصف الجذع (منهج إكلينيكي، مساعدات فردية، صعوبات انفعالية) يقود من لم يذاكر إلى «العلاجي» ويستبعد الفيزيولوجي والاجتماعي والتجريبي",
+  "plausibility": 1
+ },
+ {
+  "id": "V35",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 3
+ },
+ {
+  "id": "V36",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 3
+ },
+ {
+  "id": "V37",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 3
+ },
+ {
+  "id": "V38",
+  "bloom": "تطبيق",
+  "key_ok": true,
+  "flaws": [
+   5
+  ],
+  "flaw_notes": "٥: المشتتان أ (الخبرة السابقة) ود (القدرات العقلية) يستبعدهما من لم يذاكر لأن الموقف صدمة انفعالية لطالبة ذاكرت جيدًا",
+  "plausibility": 1
+ },
+ {
+  "id": "V39",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 3
+ },
+ {
+  "id": "V40",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 3
+ },
+ {
+  "id": "V41",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 3
+ },
+ {
+  "id": "V42",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 3
+ },
+ {
+  "id": "V43",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 3
+ },
+ {
+  "id": "V44",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [
+   5
+  ],
+  "flaw_notes": "٥: المشتت د (الحاجات الفيزيولوجية) مستبعد بوضوح لمثال الحزن والفرح، والجواب يُستنتج من لفظ «الحزن/الفرح» ↔ «الانفعالية» دون مذاكرة",
+  "plausibility": 1
+ },
+ {
+  "id": "V45",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 3
+ },
+ {
+  "id": "V46",
+  "bloom": "تطبيق",
+  "key_ok": true,
+  "flaws": [
+   5
+  ],
+  "flaw_notes": "٥: المشتتان ب (الحاجة البيولوجية) ود (القدرات العقلية) مستبعدان بوضوح؛ ج (الانفعالية) وحده التباس حقيقي",
+  "plausibility": 1
+ },
+ {
+  "id": "V47",
+  "bloom": "فهم",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "الموقف يكاد يطابق مثال المذكرة ص٢٦ (كتابة الموضوع عشر مرات دون تعليق مقابل التعليق بعد كل مرة) فيُحل بالتعرف عليه",
+  "plausibility": 3
+ },
+ {
+  "id": "V48",
+  "bloom": "تطبيق",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 3
+ }
+]
