@@ -1,0 +1,514 @@
+[
+ {
+  "id": "W01",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 2
+ },
+ {
+  "id": "W02",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 3
+ },
+ {
+  "id": "W03",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 3
+ },
+ {
+  "id": "W04",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 3
+ },
+ {
+  "id": "W05",
+  "bloom": "تطبيق",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 2
+ },
+ {
+  "id": "W06",
+  "bloom": "فهم",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 2
+ },
+ {
+  "id": "W07",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 2
+ },
+ {
+  "id": "W08",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 3
+ },
+ {
+  "id": "W09",
+  "bloom": "فهم",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 3
+ },
+ {
+  "id": "W10",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [
+   5
+  ],
+  "flaw_notes": "البديل د «زيادة القوى العقلية والإدراك» عبارة عامة لا تمثل رأيًا معروفًا في الذكاء",
+  "plausibility": 2
+ },
+ {
+  "id": "W11",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 3
+ },
+ {
+  "id": "W12",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 3
+ },
+ {
+  "id": "W13",
+  "bloom": "فهم",
+  "key_ok": true,
+  "flaws": [
+   5
+  ],
+  "flaw_notes": "«الطفولة المبكرة» مستبعدة بداهة لطالب في الثالثة عشرة",
+  "plausibility": 1
+ },
+ {
+  "id": "W14",
+  "bloom": "تطبيق",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 3
+ },
+ {
+  "id": "W15",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [
+   7
+  ],
+  "flaw_notes": "الجذع يقول «الاستبصار» والمعروف أن السلوكية رد فعل على «الاستبطان»؛ اللفظ يربك ويوحي بالجشطالتية",
+  "plausibility": 3
+ },
+ {
+  "id": "W16",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [
+   1,
+   5
+  ],
+  "flaw_notes": "«الحضانة» اسم شائع لمرحلة الطفولة المبكرة (٣–٥) في كتب النمو؛ و«الطفولة المتأخرة» مستبعدة بالعمر المذكور",
+  "plausibility": 1
+ },
+ {
+  "id": "W17",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 2
+ },
+ {
+  "id": "W18",
+  "bloom": "فهم",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 3
+ },
+ {
+  "id": "W19",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [
+   4,
+   5
+  ],
+  "flaw_notes": "«اختلاف» في الجذع ↔ «اختلافاتهم» في الجواب؛ البديلان أ ود ساذجان تربويًا",
+  "plausibility": 1
+ },
+ {
+  "id": "W20",
+  "bloom": "فهم",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 3
+ },
+ {
+  "id": "W21",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 3
+ },
+ {
+  "id": "W22",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 3
+ },
+ {
+  "id": "W23",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 3
+ },
+ {
+  "id": "W24",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [
+   5
+  ],
+  "flaw_notes": "ذكر السبعين يستبعد كل مراحل الرشد وأواسط العمر بلا مذاكرة",
+  "plausibility": 1
+ },
+ {
+  "id": "W25",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 3
+ },
+ {
+  "id": "W26",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [
+   3,
+   5
+  ],
+  "flaw_notes": "أ «لا تحتاج ... إلى مجهود كبير» نفي في مشتت فقط، وهو غير معقول للمقالي",
+  "plausibility": 2
+ },
+ {
+  "id": "W27",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 2
+ },
+ {
+  "id": "W28",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 3
+ },
+ {
+  "id": "W29",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 3
+ },
+ {
+  "id": "W30",
+  "bloom": "تحليل",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 3
+ },
+ {
+  "id": "W31",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 3
+ },
+ {
+  "id": "W32",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 3
+ },
+ {
+  "id": "W33",
+  "bloom": "فهم",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "ملاحظة: ربط الشرطي بالمهارات العقلية يخالف الشائع (الاستبصار للمهارات العقلية)؛ يُقبل المفتاح إن نصت عليه المذكرة",
+  "plausibility": 3
+ },
+ {
+  "id": "W34",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 3
+ },
+ {
+  "id": "W35",
+  "bloom": "تطبيق",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 3
+ },
+ {
+  "id": "W36",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [
+   5
+  ],
+  "flaw_notes": "ب «الوراثة والخصائص الجسمية» يناقض معنى التعلم بداهة",
+  "plausibility": 2
+ },
+ {
+  "id": "W37",
+  "bloom": "فهم",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 2
+ },
+ {
+  "id": "W38",
+  "bloom": "تطبيق",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 3
+ },
+ {
+  "id": "W39",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [
+   3
+  ],
+  "flaw_notes": "د «دون الإنسان» قيد حصر في مشتت فقط",
+  "plausibility": 3
+ },
+ {
+  "id": "W40",
+  "bloom": "تطبيق",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 3
+ },
+ {
+  "id": "W41",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 3
+ },
+ {
+  "id": "W42",
+  "bloom": "تطبيق",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 3
+ },
+ {
+  "id": "W43",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 3
+ },
+ {
+  "id": "W44",
+  "bloom": "فهم",
+  "key_ok": true,
+  "flaws": [
+   5
+  ],
+  "flaw_notes": "«التحكم في التبول والإخراج» مستبعد بداهة لطفلة في الثامنة",
+  "plausibility": 1
+ },
+ {
+  "id": "W45",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 2
+ },
+ {
+  "id": "W46",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 3
+ },
+ {
+  "id": "W47",
+  "bloom": "فهم",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 3
+ },
+ {
+  "id": "W48",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 2
+ },
+ {
+  "id": "W49",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 3
+ },
+ {
+  "id": "W50",
+  "bloom": "تطبيق",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 3
+ },
+ {
+  "id": "W51",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 2
+ },
+ {
+  "id": "W52",
+  "bloom": "فهم",
+  "key_ok": true,
+  "flaws": [
+   4
+  ],
+  "flaw_notes": "«لا سبب عضوي ... سببهما نفسي» يكشف «الطب الجسمي النفسي» لفظًا",
+  "plausibility": 2
+ },
+ {
+  "id": "W53",
+  "bloom": "تطبيق",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 3
+ },
+ {
+  "id": "W54",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [
+   5,
+   6
+  ],
+  "flaw_notes": "أ وج استراتيجيات حفظ وتلخيص لا شروط إدراك، فيبرز ب بداهة",
+  "plausibility": 1
+ },
+ {
+  "id": "W55",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 3
+ },
+ {
+  "id": "W56",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [
+   1
+  ],
+  "flaw_notes": "تُنسب إلى ابن سينا أيضًا مراعاة طبع الصبي في اختيار الصناعة (أصل التوجيه المهني)، فقد يختاره قارئ متمكن",
+  "plausibility": 3
+ },
+ {
+  "id": "W57",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 3
+ },
+ {
+  "id": "W58",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 3
+ },
+ {
+  "id": "W59",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [
+   6
+  ],
+  "flaw_notes": "«الاستجابة» و«الاقتران الشرطي» ليسا من جنس المثيرات",
+  "plausibility": 2
+ },
+ {
+  "id": "W60",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 2
+ }
+]

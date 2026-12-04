@@ -1,0 +1,510 @@
+[
+ {
+  "id": "W01",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 3
+ },
+ {
+  "id": "W02",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 2
+ },
+ {
+  "id": "W03",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 3
+ },
+ {
+  "id": "W04",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 2
+ },
+ {
+  "id": "W05",
+  "bloom": "تطبيق",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 3
+ },
+ {
+  "id": "W06",
+  "bloom": "تطبيق",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 2
+ },
+ {
+  "id": "W07",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [
+   2
+  ],
+  "flaw_notes": "الجواب أطول البدائل وأكثرها تفصيلًا (غير المباشرة، فيزداد الوقت والجهد)",
+  "plausibility": 2
+ },
+ {
+  "id": "W08",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 3
+ },
+ {
+  "id": "W09",
+  "bloom": "فهم",
+  "key_ok": true,
+  "flaws": [
+   4
+  ],
+  "flaw_notes": "الجذع ينقل عبارة تعريف الموضوعية (دون معايير واضحة ومحددة في تفسير النتائج) فيكشف الجواب",
+  "plausibility": 2
+ },
+ {
+  "id": "W10",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 2
+ },
+ {
+  "id": "W11",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 3
+ },
+ {
+  "id": "W12",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 3
+ },
+ {
+  "id": "W13",
+  "bloom": "فهم",
+  "key_ok": true,
+  "flaws": [
+   5
+  ],
+  "flaw_notes": "الطفولة المبكرة مستبعدة بداهة لطالب في الثالثة عشرة؛ والسؤال ربط مباشر للمتوسطة بالمراهقة المبكرة",
+  "plausibility": 1
+ },
+ {
+  "id": "W14",
+  "bloom": "تطبيق",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 3
+ },
+ {
+  "id": "W15",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [
+   7
+  ],
+  "flaw_notes": "الجذع يقول «الاستبصار» والصواب تاريخيًّا أن السلوكية ردّ على «الاستبطان»؛ اللفظ مربك ويوحي بالجشطالت",
+  "plausibility": 3
+ },
+ {
+  "id": "W16",
+  "bloom": "فهم",
+  "key_ok": true,
+  "flaws": [
+   1
+  ],
+  "flaw_notes": "«الحضانة» تُطلق في بعض التقسيمات على مرحلة ٣–٦ نفسها، فقد تصح مع الطفولة المبكرة",
+  "plausibility": 3
+ },
+ {
+  "id": "W17",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 2
+ },
+ {
+  "id": "W18",
+  "bloom": "فهم",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 2
+ },
+ {
+  "id": "W19",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [
+   5
+  ],
+  "flaw_notes": "الجواب هو الممارسة التربوية البديهية؛ (أ) و(د) ساذجان يستبعدهما من لم يذاكر",
+  "plausibility": 1
+ },
+ {
+  "id": "W20",
+  "bloom": "فهم",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 3
+ },
+ {
+  "id": "W21",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 3
+ },
+ {
+  "id": "W22",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 3
+ },
+ {
+  "id": "W23",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 3
+ },
+ {
+  "id": "W24",
+  "bloom": "فهم",
+  "key_ok": true,
+  "flaws": [
+   5
+  ],
+  "flaw_notes": "ذكر السبعين يكفي لاستبعاد بدائل الرشد وأواسط العمر؛ (ب) و(ج) متداخلان (كلاهما رشد)",
+  "plausibility": 1
+ },
+ {
+  "id": "W25",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 3
+ },
+ {
+  "id": "W26",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [
+   3
+  ],
+  "flaw_notes": "المشتت (أ) «لا تحتاج… إلى مجهود» نفي في المشتت وحده",
+  "plausibility": 2
+ },
+ {
+  "id": "W27",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 3
+ },
+ {
+  "id": "W28",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 3
+ },
+ {
+  "id": "W29",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 3
+ },
+ {
+  "id": "W30",
+  "bloom": "تطبيق",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 3
+ },
+ {
+  "id": "W31",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 3
+ },
+ {
+  "id": "W32",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 3
+ },
+ {
+  "id": "W33",
+  "bloom": "فهم",
+  "key_ok": false,
+  "flaws": [
+   8
+  ],
+  "flaw_notes": "المعروف أن الإشراط أنسب للعادات والانفعالات والمحاولة والخطأ للمهارات الحركية والاستبصار للعقلية؛ نسبة المهارات العقلية للإشراط مشكوك فيها وتحتاج تحققًا من المذكرة",
+  "plausibility": 3
+ },
+ {
+  "id": "W34",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 3
+ },
+ {
+  "id": "W35",
+  "bloom": "تطبيق",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 3
+ },
+ {
+  "id": "W36",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [
+   5
+  ],
+  "flaw_notes": "«الوراثة والخصائص الجسمية» مستبعد بداهة في سؤال عن طريق التعلم",
+  "plausibility": 1
+ },
+ {
+  "id": "W37",
+  "bloom": "فهم",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 2
+ },
+ {
+  "id": "W38",
+  "bloom": "تطبيق",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 3
+ },
+ {
+  "id": "W39",
+  "bloom": "فهم",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 3
+ },
+ {
+  "id": "W40",
+  "bloom": "تطبيق",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 3
+ },
+ {
+  "id": "W41",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 2
+ },
+ {
+  "id": "W42",
+  "bloom": "تطبيق",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 3
+ },
+ {
+  "id": "W43",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 3
+ },
+ {
+  "id": "W44",
+  "bloom": "تطبيق",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 3
+ },
+ {
+  "id": "W45",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 2
+ },
+ {
+  "id": "W46",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 3
+ },
+ {
+  "id": "W47",
+  "bloom": "تطبيق",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 3
+ },
+ {
+  "id": "W48",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 2
+ },
+ {
+  "id": "W49",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 3
+ },
+ {
+  "id": "W50",
+  "bloom": "تطبيق",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 3
+ },
+ {
+  "id": "W51",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 2
+ },
+ {
+  "id": "W52",
+  "bloom": "فهم",
+  "key_ok": true,
+  "flaws": [
+   4
+  ],
+  "flaw_notes": "«سبب نفسي» لأعراض جسمية في الجذع يطابق «الطب الجسمي النفسي» فيكشفه",
+  "plausibility": 2
+ },
+ {
+  "id": "W53",
+  "bloom": "تطبيق",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 3
+ },
+ {
+  "id": "W54",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 2
+ },
+ {
+  "id": "W55",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 3
+ },
+ {
+  "id": "W56",
+  "bloom": "تذكّر",
+  "key_ok": false,
+  "flaws": [
+   1
+  ],
+  "flaw_notes": "المشهور أن ابن سينا (كتاب السياسة) ربط ملاءمة الصنعة لطبع الصبي، أي التوجيه المهني؛ فابن سينا مرشح قوي ونسبة ذلك لابن خلدون تحتاج تحققًا",
+  "plausibility": 3
+ },
+ {
+  "id": "W57",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 3
+ },
+ {
+  "id": "W58",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 3
+ },
+ {
+  "id": "W59",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [
+   6
+  ],
+  "flaw_notes": "(ب) الاستجابة و(د) الاقتران الشرطي ليسا من جنس «المثير»",
+  "plausibility": 2
+ },
+ {
+  "id": "W60",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [
+   5
+  ],
+  "flaw_notes": "الجذع يحدد المقارنة بين التعرف والاسترجاع، فيُستبعد (أ) و(د) فورًا لأنهما عن مرحلتين أخريين",
+  "plausibility": 1
+ }
+]
