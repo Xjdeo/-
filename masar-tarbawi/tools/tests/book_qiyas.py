@@ -46,7 +46,7 @@ with sync_playwright() as p:
     pg.goto(B+'#b/qiyas/unit-all-exam'); pg.wait_for_timeout(400); ok(len(pg.inner_text('main'))>150,'exam renders')
     pg.goto(B+'#b/qiyas/unit-all-summary'); pg.wait_for_timeout(300); ok(pg.locator('.sum-unit').count()==6,'6 summary units %d'%pg.locator('.sum-unit').count())
     pg.goto(B+'#b/qiyas/about'); pg.wait_for_timeout(300)
-    t=pg.inner_text('main'); ok('مسودة' in t,'about status'); ok('مراجع المذكرة' in t,'refs section'); ok('أبو شعبان' in t,'reference')
+    t=pg.inner_text('main'); ok('مدقق' in t,'about status'); ok('مراجع المذكرة' in t,'refs section'); ok('أبو شعبان' in t,'reference')
     ok(pg.locator('.issues li').count()>=10,'audit notes shown %d'%pg.locator('.issues li').count())
     pg.set_viewport_size({'width':390,'height':900})
     for r in ('unit-u1-compare','unit-u3-compare','unit-u5-compare','unit-u5-match'):
