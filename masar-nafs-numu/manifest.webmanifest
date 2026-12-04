@@ -1,0 +1,30 @@
+{
+ "name": "مسار — مذاكرة علم نفس النمو",
+ "short_name": "مسار",
+ "description": "خرائط مفاهيم وبنك أسئلة موضوعية ومحاكاة اختبار لمقرر علم نفس النمو.",
+ "lang": "ar",
+ "dir": "rtl",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#F9F7F1",
+ "theme_color": "#1B2A4A",
+ "icons": [
+  {
+   "src": "icons/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "icons/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "icons/maskable-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}
