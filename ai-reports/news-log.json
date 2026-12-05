@@ -1,15 +1,138 @@
 {
   "description": "سجل منع التكرار لتقارير الذكاء الاصطناعي اليومية. يُقرأ قبل كل تقرير ويُحدَّث بعده.",
   "last_report": {
-    "date": "2026-11-28",
-    "prepared_at": "2026-11-28T09:40:00+03:00",
-    "coverage_start": "2026-11-21T09:40:00+03:00",
-    "coverage_end": "2026-11-28T09:40:00+03:00",
-    "file": "ai-reports/reports/2026-11-28.md",
-    "doc_url": "https://claude.ai/artifact/ENWaiUSYSf9b3xsVv3CdjU",
+    "date": "2026-12-05",
+    "prepared_at": "2026-12-05T09:40:00+03:00",
+    "coverage_start": "2026-11-28T09:40:00+03:00",
+    "coverage_end": "2026-12-05T09:40:00+03:00",
+    "file": "ai-reports/reports/2026-12-05.md",
+    "doc_url": "https://claude.ai/artifact/H58HEvKeLPX3Cik9vogcy5",
     "cadence": "weekly (Saturday)"
   },
   "items": [
+    {
+      "id": "openai-api-health-alerts",
+      "title": "API health alerts",
+      "company": "OpenAI",
+      "url": "https://developers.openai.com/api/docs/changelog",
+      "announced": "2026-12-03",
+      "first_listed": "2026-12-05",
+      "availability": "available",
+      "verification": "official-search"
+    },
+    {
+      "id": "anthropic-claude-science-in-claude",
+      "title": "Claude Science moves into Claude",
+      "company": "Anthropic",
+      "url": "https://claude.com/changelog/claude-science-beta",
+      "announced": "2026-12-03",
+      "first_listed": "2026-12-05",
+      "availability": "beta Pro+",
+      "verification": "official-search"
+    },
+    {
+      "id": "google-gemini-4-live-translate",
+      "title": "Gemini 4 Live and Live Translate",
+      "company": "Google",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/",
+      "announced": "2026-12-02",
+      "first_listed": "2026-12-05",
+      "availability": "Translate app global; Gemini Live API; business 'coming soon'",
+      "verification": "official-search",
+      "notes": "70+ languages; Arabic unverified"
+    },
+    {
+      "id": "openai-dots-plus-global",
+      "title": "dots to Plus worldwide; Privacy Center",
+      "company": "OpenAI",
+      "url": "https://openai.com/index/bringing-dots-to-more-people-in-chatgpt/",
+      "announced": "2026-12-02",
+      "first_listed": "2026-12-05",
+      "availability": "rolling out",
+      "verification": "official-search"
+    },
+    {
+      "id": "openai-aws-salesforce-partnerships",
+      "title": "OpenAI expands AWS and Salesforce partnerships",
+      "company": "OpenAI",
+      "url": "https://openai.com/index/expanding-our-salesforce-partnership/",
+      "announced": "2026-12-02",
+      "first_listed": "2026-12-05",
+      "availability": "varies",
+      "verification": "official-search"
+    },
+    {
+      "id": "eu-nudifier-ban-effective",
+      "title": "EU AI Act ban on non-consensual sexual imagery / CSAM generators effective",
+      "company": "EU",
+      "url": "https://www.europarl.europa.eu/news/en/press-room/20260611IPR45207/ai-act-ep-approves-simplification-measures-and-nudifier-app-ban",
+      "announced": "2026-12-02",
+      "first_listed": "2026-12-05",
+      "availability": "in effect",
+      "verification": "secondary"
+    },
+    {
+      "id": "aws-agent-governance-reinvent",
+      "title": "AWS Greenlight, IAM for agents, Continuum (preview)",
+      "company": "AWS",
+      "url": "https://siliconangle.com/2026/12/04/aws-reinvents-the-cloud-for-its-newest-customers-ai-agents/",
+      "announced": "2026-12-02",
+      "first_listed": "2026-12-05",
+      "availability": "preview",
+      "verification": "secondary"
+    },
+    {
+      "id": "amazon-ergo-1-0",
+      "title": "Amazon Ergo 1.0 open-weight model",
+      "company": "Amazon",
+      "url": "https://www.aboutamazon.com/amazon-ergo",
+      "announced": "2026-12-01",
+      "first_listed": "2026-12-05",
+      "availability": "HF weights; Bedrock GA $1/$3",
+      "verification": "official-search",
+      "notes": "1.1T/55B active; custom license"
+    },
+    {
+      "id": "anthropic-managed-agents-bedrock",
+      "title": "Claude Managed Agents on Amazon Bedrock (beta)",
+      "company": "Anthropic",
+      "url": "https://platform.claude.com/docs/en/release-notes/overview",
+      "announced": "2026-12-01",
+      "first_listed": "2026-12-05",
+      "availability": "beta",
+      "verification": "official-search"
+    },
+    {
+      "id": "anthropic-amodei-pace-frontier-2",
+      "title": "Amodei essay 'We Must Pace the Frontier, Part 2'; next-model pretraining delay",
+      "company": "Anthropic",
+      "url": "https://darioamodei.com/post/we-must-pace-the-frontier-part-2",
+      "announced": "2026-11-30",
+      "first_listed": "2026-12-05",
+      "availability": "essay published",
+      "verification": "official-search",
+      "notes": "delay to Jan 2027 per secondary sources"
+    },
+    {
+      "id": "anthropic-sonnet-4-6-selector-removal",
+      "title": "Sonnet 4.6 leaves model selector Dec 8 (Claude Code Dec 17)",
+      "company": "Anthropic",
+      "url": "https://support.claude.com/en/articles/18537562-claude-sonnet-4-6-is-leaving-the-model-selector-and-model-list",
+      "announced": "2026-12",
+      "first_listed": "2026-12-05",
+      "availability": "dates set",
+      "verification": "official-search"
+    },
+    {
+      "id": "anthropic-claude-design-moved",
+      "title": "Claude Design moved into Claude; standalone closes Dec 14",
+      "company": "Anthropic",
+      "url": "https://claude.com/changelog/claude-design-has-moved-into-claude",
+      "announced": "2026-12",
+      "first_listed": "2026-12-05",
+      "availability": "closes 2026-12-14",
+      "verification": "official-search"
+    },
     {
       "id": "openai-healthcare-api-protein-research",
       "title": "OpenAI healthcare configurations in API; GPT-6 protein design research",
@@ -597,32 +720,68 @@
       "url": "https://note.com/right_crab9040/n/n1e8b2daeba30?hl=en",
       "first_listed": "2026-11-28",
       "status": "not found"
+    },
+    {
+      "id": "chatgpt-codex-shared-allowance",
+      "title": "ChatGPT and Codex shared token allowance from December",
+      "company": "OpenAI",
+      "url": "https://community.openai.com/t/everyone-s-debating-adult-content-who-s-going-to-pay-for-ai-mistakes-in-december/1417777",
+      "first_listed": "2026-12-05",
+      "status": "forum only"
+    },
+    {
+      "id": "misc-tracker-releases-dec-1-4",
+      "title": "MiniMax M4, Mistral Clipstral, Flux 3.1, Molmo 3, Olmicro, DeepSeek V4.1 Flash Ultra-fast",
+      "company": "various",
+      "url": "https://aiweekly.co/ai-news-today",
+      "first_listed": "2026-12-05",
+      "status": "trackers only"
+    },
+    {
+      "id": "zai-glm-5-4",
+      "title": "Z.ai GLM-5.4 (~Nov 23, closed)",
+      "company": "Z.ai",
+      "url": "https://simonwillison.net/tags/llm-release/",
+      "first_listed": "2026-12-05",
+      "status": "secondary"
+    },
+    {
+      "id": "anthropic-claude-duet-ship-watch",
+      "title": "Claude Duet (waitlist), Claude Ship, Claude on Apple Watch",
+      "company": "Anthropic",
+      "url": "https://claude.com/changelog",
+      "first_listed": "2026-12-05",
+      "status": "official pages, dates unverified"
     }
   ],
   "upcoming": [
     {
-      "date": "2026-11-30",
-      "event": "Claude Opus 4.8 fast mode removed"
+      "date": "2026-12-08",
+      "event": "Sonnet 4.6 leaves chat/Cowork model selector"
     },
     {
-      "date": "2026-12-01",
-      "event": "Gemini 4 Carbon price rises to $4/$20"
-    },
-    {
-      "date": "2026-12-02",
-      "event": "EU AI Act prohibition on certain content-generating/manipulating systems begins (details unverified)"
-    },
-    {
-      "date": "2026-12",
-      "event": "AWS re:Invent 2026 (dates unverified); Copilot Code GA (plan)"
+      "date": "2026-12-10",
+      "event": "Google intelligent eyewear arrives"
     },
     {
       "date": "2026-12-11",
-      "event": "ChatGPT legacy voice retirement (confirmed)"
+      "event": "ChatGPT legacy voice retirement"
+    },
+    {
+      "date": "2026-12-14",
+      "event": "claude.ai/design closes"
     },
     {
       "date": "2026-12-17",
-      "event": "Old Gemini Gems removed"
+      "event": "Sonnet 4.6 leaves Claude Code; old Gemini Gems removed"
+    },
+    {
+      "date": "2026-12",
+      "event": "Copilot Code GA (plan)"
+    },
+    {
+      "date": "2027-01",
+      "event": "Anthropic next frontier model pretraining start at earliest (secondary)"
     },
     {
       "date": "2027-01-15",
@@ -633,8 +792,16 @@
       "event": "Claude Meetings free docs/boards period ends"
     },
     {
+      "date": "2027-02-17",
+      "event": "Sonnet 4.6 API retirement not before"
+    },
+    {
+      "date": "2027-12-02",
+      "event": "EU standalone high-risk rules apply"
+    },
+    {
       "date": "TBD",
-      "event": "ERNIE 5.5 Flash Preview weights (promised by Nov 25, not confirmed)"
+      "event": "ERNIE 5.5 Flash Preview weights"
     }
   ],
   "unlogged_daily_reports_backfilled": [
