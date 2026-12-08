@@ -1,15 +1,67 @@
 {
   "description": "سجل منع التكرار لتقارير الذكاء الاصطناعي اليومية. يُقرأ قبل كل تقرير ويُحدَّث بعده.",
   "last_report": {
-    "date": "2026-12-05",
-    "prepared_at": "2026-12-05T09:40:00+03:00",
-    "coverage_start": "2026-11-28T09:40:00+03:00",
-    "coverage_end": "2026-12-05T09:40:00+03:00",
-    "file": "ai-reports/reports/2026-12-05.md",
-    "doc_url": "https://claude.ai/artifact/H58HEvKeLPX3Cik9vogcy5",
-    "cadence": "weekly (Saturday)"
+    "date": "2026-12-08",
+    "prepared_at": "2026-12-08T23:15:00+03:00",
+    "coverage_start": "2026-12-05T09:40:00+03:00",
+    "coverage_end": "2026-12-08T23:15:00+03:00",
+    "file": "ai-reports/reports/2026-12-08.md",
+    "doc_url": "https://claude.ai/artifact/47CjUNv3sBkcRbPbTMa13Y",
+    "cadence": "weekly (Saturday); this run was manual"
   },
   "items": [
+    {
+      "id": "google-nano-banana-3",
+      "title": "Nano Banana 3 image model",
+      "company": "Google",
+      "url": "https://blog.google/innovation-and-ai/products/gemini-app/nano-banana-3-gemini-app",
+      "announced": "2026-12-08",
+      "first_listed": "2026-12-08",
+      "availability": "Gemini users 18+; AI Studio, Adobe, Figma",
+      "verification": "official-search"
+    },
+    {
+      "id": "anthropic-intuit-quickbooks",
+      "title": "QuickBooks and Intuit Accountant Suite plugins for Claude",
+      "company": "Anthropic",
+      "url": "https://claude.com/resources/articles/intuit-quickbooks-in-claude",
+      "announced": "2026-12-08",
+      "first_listed": "2026-12-08",
+      "availability": "Accountant Suite beta US-only",
+      "verification": "official-search"
+    },
+    {
+      "id": "openai-millennium",
+      "title": "Millennium expands OpenAI access",
+      "company": "OpenAI",
+      "url": "https://openai.com/index/millennium-expands-openai-access/",
+      "announced": "2026-12-08",
+      "first_listed": "2026-12-08",
+      "availability": "multiyear deal",
+      "verification": "official-search"
+    },
+    {
+      "id": "openai-business-agent-links",
+      "title": "Businesses in ChatGPT: direct links to Business Agents",
+      "company": "OpenAI",
+      "url": "https://openai.com/index/introducing-businesses-chatgpt/",
+      "announced": "2026-12-07",
+      "first_listed": "2026-12-08",
+      "availability": "beta",
+      "verification": "official-search",
+      "notes": "update to openai-businesses-in-chatgpt"
+    },
+    {
+      "id": "openai-anthropic-crypto-flaws",
+      "title": "OpenAI/Anthropic joint statement: unreleased models found weaknesses in internet cryptography",
+      "company": "OpenAI; Anthropic",
+      "url": "https://www.cnbc.com/2026/12/06/openai-anthropic-accelerating-efforts-to-prevent-cryptography-attacks.html",
+      "announced": "2026-12-05",
+      "first_listed": "2026-12-08",
+      "availability": "statement",
+      "verification": "secondary",
+      "notes": "PQC migration H1 2027; algorithms undisclosed"
+    },
     {
       "id": "openai-api-health-alerts",
       "title": "API health alerts",
@@ -752,12 +804,28 @@
       "url": "https://claude.com/changelog",
       "first_listed": "2026-12-05",
       "status": "official pages, dates unverified"
+    },
+    {
+      "id": "qwen4-35b-happywan",
+      "title": "Qwen4-35B-A3B (Dec 4), HappyWan/HappyWan Prime (Dec 7)",
+      "company": "Alibaba",
+      "url": "https://llmgateway.io/timeline",
+      "first_listed": "2026-12-08",
+      "status": "trackers only"
+    },
+    {
+      "id": "apple-agent-app-store",
+      "title": "Apple planning app store for AI agents",
+      "company": "Apple",
+      "url": "https://ainews.q-sci.org/ai-news-this-week.html",
+      "first_listed": "2026-12-08",
+      "status": "digest headline only"
     }
   ],
   "upcoming": [
     {
-      "date": "2026-12-08",
-      "event": "Sonnet 4.6 leaves chat/Cowork model selector"
+      "date": "2026-12-09",
+      "event": "Claude enabled by default in M365 Copilot for EU tenants without a selection (secondary)"
     },
     {
       "date": "2026-12-10",
@@ -794,6 +862,10 @@
     {
       "date": "2027-02-17",
       "event": "Sonnet 4.6 API retirement not before"
+    },
+    {
+      "date": "2027-H1",
+      "event": "OpenAI/Anthropic migrate to post-quantum cryptography (secondary)"
     },
     {
       "date": "2027-12-02",
