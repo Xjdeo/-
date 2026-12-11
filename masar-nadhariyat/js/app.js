@@ -411,7 +411,7 @@
       (f.contribution ? '<p>' + h(f.contribution) + '</p>' : (f.explain ? '<p>' + h(f.explain) + '</p>' : '')) +
       '<div class="srcs">' + (showTheory ? '<span class="chip">' + h(t.short || t.title) + '</span> ' : '') + src(f.page) + '</div></article>';
   }
-  var FMODE = {};
+  var FMODE = {}, ASKRESET = false;
   function figuresTab(sc) {
     var list = figsOf(sc), canWho = list.some(function (o) { return o.f.clues && o.f.clues.length; });
     var mode = canWho && FMODE[sc] === 'who' ? 'who' : 'cards';
@@ -569,7 +569,8 @@
       '<p>«مدقق» تعني أن المحتوى قوبل بصور صفحات المذكرة على يد مراجعين مستقلين من نماذج الذكاء الاصطناعي، ولم يراجعه متخصص بشري بعد.</p>' +
       '<p>تقدّمك محفوظ على هذا الجهاز وحده' + (storageOk ? '' : '، والتخزين معطّل الآن في متصفحك، فلن يبقى التقدم بعد إغلاق الصفحة') + '.</p></div>' +
       (B ? '<div class="panel"><h2>' + h(B.title) + '</h2><p class="small">' + h(B.source.course) + '، ' + h(B.source.chapter) + '، ' + h(B.source.pagesLabel) + '. ' + h(B.source.note || '') + '</p>' +
-        '<button data-act="reset">امسح تقدّمي في هذا الكتاب</button></div>' : '');
+        (ASKRESET ? '<div class="explain no"><p class="verdict">سيُمسح تقدّمك كله في هذا الكتاب على هذا الجهاز. هل تريد المتابعة؟</p><div class="actions"><button class="primary" data-act="reset">نعم، امسح تقدّمي</button><button data-act="noreset">تراجع</button></div></div>'
+          : '<button data-act="askreset">امسح تقدّمي في هذا الكتاب</button>') + '</div>' : '');
   }
 
   /* ———— عارض الصفحات ———— */
@@ -591,7 +592,7 @@
   /* ———— الأحداث ———— */
   function rerender(keepFocusSel) {
     var y = window.scrollY;
-    main.innerHTML = route.page === 'bank' ? bankPage() : actPage();
+    main.innerHTML = route.page === 'bank' ? bankPage() : route.page === 'about' ? aboutPage() : actPage();
     if (route.page === 'act') side.innerHTML = sidePanel();
     afterRender();
     window.scrollTo(0, y);
@@ -629,7 +630,9 @@
     dcheck: function (el) { var x = findDrill(el.getAttribute('data-x')), s = drState(x); s.checked = true; if (x.id.indexOf('st-') !== 0) { var d = drills(); d[x.id] = { t: Date.now() }; bset('drills', d); } rerender(); },
     dreset: function (el) { drState(findDrill(el.getAttribute('data-x')), true); rerender(); },
     eopen: function (el) { var s = bget('essays', {}), id = el.getAttribute('data-e'); s[id] = s[id] || {}; s[id].open = !s[id].open; bset('essays', s); rerender(); },
-    reset: function () { if (!confirm('سيُمسح تقدّمك كله في هذا الكتاب على هذا الجهاز. هل تريد المتابعة؟')) return; ['answers', 'cases', 'drills', 'self', 'essays', 'who', 'last', 'selftest'].forEach(function (k) { store.set(bk(k), null); }); render(); }
+    askreset: function () { ASKRESET = true; rerender(); },
+    noreset: function () { ASKRESET = false; rerender(); },
+    reset: function () { ASKRESET = false; ['answers', 'cases', 'drills', 'self', 'essays', 'who', 'last', 'selftest'].forEach(function (k) { store.set(bk(k), null); }); render(); }
   };
   var CHG = {
     scope: function (el) { go(actHash(el.value, route.tab)); },
