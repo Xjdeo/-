@@ -260,7 +260,7 @@
   var OPENED = {};
   var FOLD = {};
   function fold(key) { return ' data-fold="' + key + '"' + (FOLD[key] ? ' open' : ''); }
-  function quote(o) { return o ? '<p class="q-text">' + h(o.text) + ' ' + src(o.page) + '</p>' : ''; }
+  function quote(o) { return o ? '<p class="q-text">' + h(o.text) + ' ' + (o.pages ? srcs(o.pages) : src(o.page)) + '</p>' : ''; }
   function cardOf(t) {
     var c = t.card || {};
     var out = '';
@@ -354,7 +354,7 @@
       var w = s.kind === 'hierarchy' ? ' style="--w:' + Math.round(58 + k * (42 / Math.max(1, it.length - 1))) + '%"' : '';
       rows += '<li class="lad-step"' + w + '><span class="lad-n">' + h(o.i + 1) + '</span><div class="lad-body"><strong>' + h(x.name) + '</strong>' +
         (x.age ? '<span class="chip">' + h(x.age) + '</span>' : '') + (x.virtue ? '<span class="chip gold">فضيلة ' + h(x.virtue) + '</span>' : '') +
-        '<p>' + h(x.text) + ' ' + src(x.page) + '</p></div></li>';
+        '<p>' + h(x.text) + ' ' + (x.pages ? srcs(x.pages) : src(x.page)) + '</p></div></li>';
     });
     return '<ol class="' + cls + '">' + rows + '</ol>' + (s.note ? '<p class="note">' + h(s.note) + '</p>' : '');
   }

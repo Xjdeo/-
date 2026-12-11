@@ -8,7 +8,7 @@ MT.library = [
     source: 'سيكولوجية النمو الإنساني، الفصل السابع',
     pages: 'ص ٢٢٨–٢٥٩',
     shelf: 'نظريات النمو',
-    status: 'قيد المراجعة',
+    status: 'مدقق',
     theories: [
       { id: 'psychoanalysis', key: 'psychoanalysis', title: 'نظرية التحليل النفسي' },
       { id: 'behaviorism', key: 'behaviorism', title: 'النظرية السلوكية' },
