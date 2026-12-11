@@ -1,0 +1,666 @@
+/* مسار النظريات — واجهة خفيفة بلا إطار عمل.
+   المسارات: #library، #about، #b/<كتاب>، #b/<كتاب>/bank، #b/<كتاب>/<نظرية|all>/<نشاط>
+   كل نص تعليمي في books/<id>/data/book.js، ولا يُكتب في هذا الملف. */
+(function () {
+  'use strict';
+  var MT = window.MT || { books: {}, library: [] };
+  var main = document.getElementById('main');
+  var side = document.getElementById('side');
+
+  /* ———— أدوات ———— */
+  var AR = '٠١٢٣٤٥٦٧٨٩';
+  function ar(x) { return String(x).replace(/[0-9]/g, function (d) { return AR[d]; }); }
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function h(s) { return esc(ar(s == null ? '' : s)); }
+  function pg(p) { return 'ص ' + ar(p); }
+  function range(a, b) { return a === b ? pg(a) : 'ص ' + ar(a) + '⁠–⁠' + ar(b); }
+  function pct(a, b) { return b ? Math.round((a / b) * 100) : 0; }
+  function icon(n) { return '<svg class="ic" aria-hidden="true"><use href="#i-' + n + '"/></svg>'; }
+  function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+  function src(p) { return p ? '<button class="sourcebtn" data-act="src" data-p="' + p + '" title="راجع الأصل">' + pg(p) + '</button>' : ''; }
+  function srcs(list) { var seen = {}; return list.filter(function (p) { if (!p || seen[p]) return false; seen[p] = 1; return true; }).map(src).join(' '); }
+  var LETTERS = ['أ', 'ب', 'ج', 'د', 'هـ', 'و', 'ز'];
+  function countWord(n, one, two, few, many) { return n === 1 ? one : n === 2 ? two : (n >= 3 && n <= 10 ? ar(n) + ' ' + few : ar(n) + ' ' + many); }
+
+  /* ———— التخزين (يعمل من الذاكرة إن عُطّل التخزين) ———— */
+  var mem = {}, storageOk = true;
+  try { localStorage.setItem('mt:test', '1'); localStorage.removeItem('mt:test'); } catch (e) { storageOk = false; }
+  var store = {
+    get: function (k, d) { try { var v = storageOk ? localStorage.getItem('mt:' + k) : mem[k]; return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
+    set: function (k, v) { var s = JSON.stringify(v); if (storageOk) { try { localStorage.setItem('mt:' + k, s); return; } catch (e) { storageOk = false; } } mem[k] = s; }
+  };
+
+  /* ———— حالة الكتاب ———— */
+  var B = null;            // بيانات الكتاب المفتوح
+  var TH = {};             // النظريات بالمعرّف
+  var route = { page: 'library' };
+
+  function bk(k) { return B.id + ':' + k; }
+  function bget(k, d) { return store.get(bk(k), d); }
+  function bset(k, v) { store.set(bk(k), v); }
+
+  function loadBook(id, cb) {
+    if (MT.books[id]) return cb(MT.books[id]);
+    var s = document.createElement('script');
+    s.src = 'books/' + id + '/data/book.js';
+    s.onload = function () { cb(MT.books[id] || null); };
+    s.onerror = function () { cb(null); };
+    document.head.appendChild(s);
+  }
+  function useBook(b) {
+    B = b; TH = {};
+    B.theories.forEach(function (t) { TH[t.id] = t; });
+    B.questions = B.questions || []; B.exercises = B.exercises || []; B.cases = B.cases || []; B.essays = B.essays || [];
+  }
+  function libEntry(id) { for (var i = 0; i < MT.library.length; i++) if (MT.library[i].id === id) return MT.library[i]; return null; }
+
+  /* ———— نطاق النشاط: نظرية واحدة أو كل النظريات ———— */
+  function scopeTheories(sc) { return sc === 'all' ? B.theories : (TH[sc] ? [TH[sc]] : []); }
+  function inScope(sc, tid) { return sc === 'all' || sc === tid; }
+  function qsOf(sc) { return B.questions.filter(function (q) { return inScope(sc, q.theory); }); }
+  function exOf(sc, type) { return B.exercises.filter(function (x) { return inScope(sc, x.theory) && (!type || x.type === type); }); }
+  function casesOf(sc) { return B.cases.filter(function (x) { return inScope(sc, x.theory); }); }
+  function essaysOf(sc) { return B.essays.filter(function (x) { return inScope(sc, x.theory); }); }
+  function figsOf(sc) { var a = []; scopeTheories(sc).forEach(function (t) { (t.figures || []).forEach(function (f) { a.push({ f: f, t: t }); }); }); return a; }
+  function hasStages(sc) { return scopeTheories(sc).some(function (t) { return t.stages && t.stages.items && t.stages.items.length; }); }
+
+  var TABS = [
+    { id: 'card', label: 'بطاقة النظرية', group: 'learn' },
+    { id: 'map', label: 'خريطة المفاهيم', group: 'learn' },
+    { id: 'stages', label: 'سلّم المراحل', group: 'learn', when: hasStages },
+    { id: 'figures', label: 'الأعلام', group: 'learn', when: function (sc) { return figsOf(sc).length > 0; } },
+    { id: 'cases', label: 'المواقف التطبيقية', group: 'train', when: function (sc) { return casesOf(sc).length > 0; } },
+    { id: 'practice', label: 'التدريب والتمارين', group: 'train', when: function (sc) { return qsOf(sc).length + exOf(sc).length > 0; } },
+    { id: 'essays', label: 'الأسئلة المقالية', group: 'train', when: function (sc) { return essaysOf(sc).length > 0; } }
+  ];
+  var GROUPS = [{ id: 'learn', label: 'تعلّم' }, { id: 'train', label: 'تدرّب' }];
+  function tabOk(sc, id) { for (var i = 0; i < TABS.length; i++) if (TABS[i].id === id) return !TABS[i].when || TABS[i].when(sc); return false; }
+  function tabLabel(id) { for (var i = 0; i < TABS.length; i++) if (TABS[i].id === id) return TABS[i].label; return ''; }
+  function draftNote(kind) {
+    var d = B.review && B.review[kind];
+    return d ? '<p class="draft-note">' + h(d) + '</p>' : '';
+  }
+
+  /* ———— التقدم ———— */
+  function answers() { return bget('answers', {}); }
+  function caseAns() { return bget('cases', {}); }
+  function drills() { return bget('drills', {}); }
+  function progressOf(sc) {
+    var a = answers(), c = caseAns(), d = drills();
+    var qs = qsOf(sc), cs = casesOf(sc), xs = exOf(sc);
+    var done = 0, ok = 0, tried = 0;
+    qs.forEach(function (q) { if (a[q.id]) { done++; tried++; if (a[q.id].ok) ok++; } });
+    cs.forEach(function (x) { if (c[x.id]) { done++; tried++; if (c[x.id].ok) ok++; } });
+    xs.forEach(function (x) { if (d[x.id]) { done++; } });
+    return { done: done, total: qs.length + cs.length + xs.length, ok: ok, tried: tried };
+  }
+  function bar(v, label) { return '<div class="bar" role="img" aria-label="' + esc(label) + '"><span style="width:' + v + '%"></span></div>'; }
+
+  /* ———— التوجيه ———— */
+  function parseHash() {
+    var p = (location.hash || '#library').replace(/^#/, '').split('/');
+    if (p[0] === 'about') return { page: 'about' };
+    if (p[0] === 'b' && p[1]) {
+      if (!p[2]) return { page: 'book', book: p[1] };
+      if (p[2] === 'bank') return { page: 'bank', book: p[1] };
+      return { page: 'act', book: p[1], scope: p[2], tab: p[3] || 'card' };
+    }
+    return { page: 'library' };
+  }
+  function go(hash) { if (location.hash === hash) render(); else location.hash = hash; }
+  function actHash(sc, tab) { return '#b/' + B.id + '/' + sc + '/' + tab; }
+
+  function render() {
+    route = parseHash();
+    if (route.book && (!B || B.id !== route.book)) {
+      main.innerHTML = '<p class="muted">جارٍ تحميل الكتاب…</p>';
+      loadBook(route.book, function (b) {
+        if (!b) { main.innerHTML = '<div class="panel"><h2>تعذّر فتح الكتاب</h2><p>لم يُعثر على بيانات هذا الكتاب.</p><button data-act="go" data-h="#library">عودة إلى الكتب</button></div>'; side.innerHTML = ''; return; }
+        useBook(b); render();
+      });
+      return;
+    }
+    if (route.page === 'act') {
+      if (route.scope !== 'all' && !TH[route.scope]) { go('#b/' + B.id); return; }
+      if (!tabOk(route.scope, route.tab)) { route.tab = 'card'; history.replaceState(null, '', actHash(route.scope, 'card')); }
+      bset('last', { scope: route.scope, tab: route.tab });
+    }
+    document.body.classList.toggle('in-book', !!route.book);
+    document.body.classList.toggle('with-side', route.page === 'act');
+    var html = '';
+    if (route.page === 'library') html = libraryPage();
+    else if (route.page === 'about') html = aboutPage();
+    else if (route.page === 'book') html = bookPage();
+    else if (route.page === 'bank') html = bankPage();
+    else html = actPage();
+    main.innerHTML = html;
+    side.innerHTML = route.page === 'act' ? sidePanel() : '';
+    updateNav();
+    afterRender();
+    window.scrollTo(0, 0);
+    var act = side.querySelector('.acts button.active');
+    if (act && act.scrollIntoView && window.innerWidth <= 1000) { var nav = act.parentNode; nav.scrollLeft = act.offsetLeft - (nav.clientWidth - act.offsetWidth) / 2; }
+    document.title = titleFor();
+  }
+  function titleFor() {
+    if (route.page === 'act') return tabLabel(route.tab) + ' — ' + (route.scope === 'all' ? 'كل النظريات' : TH[route.scope].title) + ' — مسار النظريات';
+    if (route.page === 'book') return B.title + ' — مسار النظريات';
+    if (route.page === 'bank') return 'بنك الأسئلة — ' + B.title + ' — مسار النظريات';
+    if (route.page === 'about') return 'عن الموقع — مسار النظريات';
+    return 'مسار النظريات';
+  }
+  function updateNav() {
+    var cur = route.page === 'bank' ? 'bank' : route.page === 'library' ? 'library' : route.page === 'about' ? 'about' : '';
+    document.querySelectorAll('[data-nav]').forEach(function (b) { b.classList.toggle('active', b.getAttribute('data-nav') === cur); });
+  }
+  var afterFns = [];
+  function after(fn) { afterFns.push(fn); }
+  function afterRender() { var f = afterFns; afterFns = []; f.forEach(function (fn) { fn(); }); }
+
+  /* ———— المكتبة ———— */
+  function libraryPage() {
+    var shelves = {}, order = [];
+    MT.library.forEach(function (b) { if (!shelves[b.shelf]) { shelves[b.shelf] = []; order.push(b.shelf); } shelves[b.shelf].push(b); });
+    var last = store.get('lastBook', null);
+    var out = '<section class="hero lib-hero"><svg class="hero-branch" aria-hidden="true"><use href="#i-branch"/></svg>' +
+      '<p class="eyebrow">مسار النظريات</p><h1>النظريات وأعلامها، كتابًا كتابًا</h1>' +
+      '<p>كل كتاب هنا مجموعة نظريات من مذكرة مقرر، ولكل نظرية أنشطتها: بطاقتها، وخريطة مفاهيمها، ومراحلها، وأعلامها، ومواقفها التطبيقية، وتدريبها.</p></section>';
+    order.forEach(function (s) {
+      out += '<h2 class="shelf-title">' + h(s) + '</h2><div class="books">';
+      shelves[s].forEach(function (b) {
+        var cont = last === b.id ? '<span class="book-badge">آخر ما فتحت</span>' : '';
+        out += '<article class="bookcard"><div class="bookcard-body">' + cont +
+          '<h3>' + h(b.title) + '</h3><p class="small">' + h(b.source) + '، ' + h(b.pages) + '</p>' +
+          '<p class="book-facts">' + countWord(b.theories.length, 'نظرية واحدة', 'نظريتان', 'نظريات', 'نظرية') + '، الحالة: ' + h(b.status) + '</p>' +
+          '<div class="actions"><button class="primary" data-act="go" data-h="#b/' + b.id + '">افتح الكتاب</button></div></div></article>';
+      });
+      out += '</div>';
+    });
+    return out;
+  }
+
+  /* ———— صفحة الكتاب ———— */
+  function bookPage() {
+    store.set('lastBook', B.id);
+    var last = bget('last', null);
+    var nQ = B.questions.length, nT = B.theories.length;
+    var resume = last && (last.scope === 'all' || TH[last.scope]) ? '<button class="primary" data-act="go" data-h="' + actHash(last.scope, last.tab) + '">تابع من حيث توقفت</button>' : '<button class="primary" data-act="go" data-h="' + actHash(B.theories[0].id, 'card') + '">ابدأ بالنظرية الأولى</button>';
+    var out = '<section class="hero"><p class="eyebrow">' + h(B.source.course) + '، ' + h(B.source.chapter) + '</p><h1>' + h(B.title) + '</h1>' +
+      '<p>' + h(B.intro) + '</p>' +
+      '<div class="actions">' + resume + '<button data-act="go" data-h="' + actHash('all', 'card') + '">كل النظريات معًا</button></div>' +
+      '<div class="stats"><span><strong>' + h(nT) + '</strong>نظرية</span><span><strong>' + h(nQ) + '</strong>سؤالًا</span><span><strong>' + h(B.exercises.length) + '</strong>تمرينًا</span><span><strong>' + h(B.cases.length) + '</strong>موقفًا</span><span>' + h(B.source.pagesLabel) + '</span></div></section>';
+    out += '<div class="sectionhead"><h2>النظريات</h2><span class="small">اختر نظرية لتفتح أنشطتها</span></div><ol class="theory-list">';
+    B.theories.forEach(function (t) {
+      var p = progressOf(t.id);
+      var founders = (t.card && t.card.founders || []).map(function (f) { return f.name; }).join('، ');
+      out += '<li><button class="theory-row" data-act="go" data-h="' + actHash(t.id, 'card') + '">' +
+        '<span class="t-num">' + h(t.n) + '</span>' +
+        '<span class="t-main"><strong>' + h(t.title) + '</strong><span class="small">' + h(founders) + (founders ? '، ' : '') + h(range(t.from, t.to)) + '</span></span>' +
+        '<span class="t-prog">' + bar(pct(p.done, p.total), 'أنجزت ' + p.done + ' من ' + p.total) + '<span class="small">' + h(p.done) + ' من ' + h(p.total) + '</span></span>' +
+        '</button></li>';
+    });
+    out += '</ol>';
+    out += '<p class="small foot-note">الحالة: ' + h(B.status) + '. المحتوى من نص المذكرة وحده، ولكل عنصر زر يفتح صفحته في الأصل.</p>';
+    return out;
+  }
+
+  /* ———— الشريط الجانبي ———— */
+  function sidePanel() {
+    var sc = route.scope, t = TH[sc];
+    var head = '<div class="ctx"><button class="back-link" data-act="go" data-h="#b/' + B.id + '">' + h(B.title) + '</button>' +
+      (t ? '<span class="ctx-num">' + h(t.n) + '</span><span class="ctx-name">' + h(t.ordinal) + '</span><strong>' + h(t.title) + '</strong>'
+         : '<span class="ctx-num all">ك</span><span class="ctx-name">النطاق</span><strong>كل النظريات</strong>') + '</div>';
+    var nav = '<nav class="acts" aria-label="الأنشطة">';
+    GROUPS.forEach(function (g) {
+      nav += '<p class="nav-group">' + h(g.label) + '</p>';
+      TABS.forEach(function (x) {
+        if (x.group !== g.id || (x.when && !x.when(sc))) return;
+        nav += '<button data-act="go" data-h="' + actHash(sc, x.id) + '"' + (x.id === route.tab ? ' class="active" aria-current="page"' : '') + '>' + h(x.label) + '</button>';
+      });
+    });
+    nav += '</nav>';
+    var p = progressOf(sc);
+    var prog = '<div class="progressbox"><strong class="small">تقدّمك في ' + (t ? 'هذه النظرية' : 'الكتاب') + '</strong>' + bar(pct(p.done, p.total), '') +
+      '<p>' + h(p.done) + ' من ' + h(p.total) + ' عنصرًا تدريبيًا' + (p.tried ? '، والدقة ' + h(pct(p.ok, p.tried)) + '٪' : '') + '</p></div>';
+    return head + nav + prog;
+  }
+  function scopeBar() {
+    var opts = '<option value="all"' + (route.scope === 'all' ? ' selected' : '') + '>كل النظريات</option>';
+    B.theories.forEach(function (t) {
+      var ok = tabOk(t.id, route.tab);
+      opts += '<option value="' + t.id + '"' + (route.scope === t.id ? ' selected' : '') + (ok ? '' : ' disabled') + '>' + h(t.n) + '. ' + h(t.title) + (ok ? '' : ' (لا يوجد فيها هذا النشاط)') + '</option>';
+    });
+    return '<div class="scopebar"><label for="scopeSel">النظرية</label><select id="scopeSel" data-chg="scope">' + opts + '</select></div>';
+  }
+  function alsoIn(t) {
+    var other = MT.library.filter(function (b) { return b.id !== B.id && b.theories.some(function (x) { return x.key === t.key; }); });
+    if (!other.length) return '';
+    return '<p class="also">ترد هذه النظرية أيضًا في: ' + other.map(function (b) { var x = b.theories.filter(function (y) { return y.key === t.key; })[0]; return '<button class="row-link" data-act="go" data-h="#b/' + b.id + '/' + x.id + '/card">' + h(b.title) + '</button>'; }).join('، ') + '</p>';
+  }
+
+  /* ———— صفحة النشاط ———— */
+  function actPage() {
+    var sc = route.scope, t = TH[sc];
+    var head = '<p class="eyebrow">' + h(tabLabel(route.tab)) + '</p><h1>' + h(t ? t.title : 'كل النظريات') + '</h1>' + (t ? alsoIn(t) : '') + scopeBar();
+    var body = ({ card: cardTab, map: mapTab, stages: stagesTab, figures: figuresTab, cases: casesTab, practice: practiceTab, essays: essaysTab })[route.tab](sc);
+    return head + body;
+  }
+
+  /* —— ١. بطاقة النظرية —— */
+  function selfState() { return bget('self', {}); }
+  function selfBlock(key, inner) {
+    var test = bget('selftest', false);
+    if (!test) return inner;
+    var st = selfState()[key];
+    var open = OPENED[key];
+    if (!open) return '<div class="reveal"><button data-act="reveal" data-k="' + esc(key) + '">اكشف</button></div>';
+    var rate = ['known', 'partial', 'unknown'].map(function (r, i) { var lbl = ['أعرفه', 'جزئيًا', 'لم أعرفه'][i]; return '<button class="rate' + (st === r ? ' on' : '') + '" data-act="rate" data-k="' + esc(key) + '" data-r="' + r + '">' + lbl + '</button>'; }).join('');
+    return inner + '<div class="rates" role="group" aria-label="قيّم معرفتك">' + rate + '</div>';
+  }
+  var OPENED = {};
+  var FOLD = {};
+  function fold(key) { return ' data-fold="' + key + '"' + (FOLD[key] ? ' open' : ''); }
+  function quote(o) { return o ? '<p class="q-text">' + h(o.text) + ' ' + src(o.page) + '</p>' : ''; }
+  function cardOf(t) {
+    var c = t.card || {};
+    var out = '';
+    if (c.definition || c.focus) {
+      out += '<section class="card-sec"><h3>التعريف</h3>' + selfBlock(t.id + ':def', quote(c.definition) + (c.focus ? '<p class="label">ما تركز عليه</p>' + quote(c.focus) : '')) + '</section>';
+    }
+    if (c.founders && c.founders.length) {
+      out += '<section class="card-sec"><h3>' + (c.founders.length > 1 ? 'الرواد' : 'الرائد') + '</h3><ul class="founders">' + c.founders.map(function (f) {
+        var fig = (t.figures || []).filter(function (x) { return x.name === f.name; })[0];
+        return '<li><strong>' + h(f.name) + '</strong>' + (f.latin ? ' <span class="latin" dir="ltr">' + esc(f.latin) + '</span>' : '') + (fig && fig.dates ? ' <span class="small">(' + h(fig.dates) + ')</span>' : '') + (f.role ? '<span class="small"> ' + h(f.role) + '</span>' : '') + ' ' + src(f.page) + '</li>';
+      }).join('') + '</ul></section>';
+    }
+    if (c.concepts && c.concepts.length) {
+      out += '<section class="card-sec"><h3>المفاهيم الأساسية</h3><dl class="concepts">' + c.concepts.map(function (x, i) {
+        return '<div class="concept"><dt>' + h(x.term) + '</dt><dd>' + selfBlock(t.id + ':c' + i, '<p class="q-text">' + h(x.text) + ' ' + src(x.page) + '</p>') + '</dd></div>';
+      }).join('') + '</dl></section>';
+    }
+    if (t.stages && t.stages.items && t.stages.items.length) {
+      out += '<section class="card-sec"><h3>' + h(t.stages.title) + '</h3><ol class="stage-names">' + t.stages.items.map(function (s) { return '<li>' + h(s.name) + (s.age ? ' <span class="small">(' + h(s.age) + ')</span>' : '') + '</li>'; }).join('') +
+        '</ol><button class="row-link" data-act="go" data-h="' + actHash(t.id, 'stages') + '">افتح سلّم المراحل</button></section>';
+    }
+    if (c.applications && c.applications.length) {
+      out += '<section class="card-sec"><h3>التطبيقات التربوية</h3><ol class="apps">' + c.applications.map(function (x, i) {
+        return '<li><strong>' + h(x.title) + '</strong>' + selfBlock(t.id + ':a' + i, '<p class="q-text">' + h(x.text) + ' ' + src(x.page) + '</p>') + '</li>';
+      }).join('') + '</ol></section>';
+    }
+    return out || '<p class="muted">لم تُجهَّز بطاقة هذه النظرية بعد.</p>';
+  }
+  function selfCount(sc) {
+    var s = selfState(), n = 0, k = 0;
+    Object.keys(s).forEach(function (key) { var tid = key.split(':')[0]; if (inScope(sc, tid)) { n++; if (s[key] === 'known') k++; } });
+    return { n: n, k: k };
+  }
+  function cardTab(sc) {
+    var test = bget('selftest', false);
+    var sc2 = selfCount(sc);
+    var tools = '<div class="toolbar"><label class="switch"><input type="checkbox" data-chg="selftest"' + (test ? ' checked' : '') + '> <span>اختبر نفسك: أخفِ الشروح، وتذكّرها، ثم اكشفها وقيّم نفسك</span></label>' +
+      (sc2.n ? '<span class="small">قيّمت ' + h(sc2.n) + '، منها ' + h(sc2.k) + ' «أعرفه»</span>' : '') + '</div>';
+    if (sc !== 'all') return draftNote('card') + tools + '<div class="panel studycard">' + cardOf(TH[sc]) + '</div>';
+    return draftNote('card') + tools + B.theories.map(function (t) {
+      return '<details class="panel theory-fold"' + fold('card:' + t.id) + '><summary><span class="t-num sm">' + h(t.n) + '</span> ' + h(t.title) + ' <span class="small">' + h(range(t.from, t.to)) + '</span></summary>' + cardOf(t) + '</details>';
+    }).join('');
+  }
+
+  /* —— ٢. خريطة المفاهيم —— */
+  var MAPSEL = {};
+  function mapOf(t) {
+    var out = '';
+    (t.topics || []).forEach(function (tp, ti) {
+      var key = t.id + ':' + ti, sel = MAPSEL[key];
+      out += '<section class="panel map-topic"><div class="map-head"><h3>' + h(tp.title) + '</h3><span class="small">' + h(range(tp.from, tp.to)) + '</span></div>' +
+        (tp.intro ? '<p class="map-intro">' + h(tp.intro) + '</p>' : '') + '<div class="nodes">' +
+        tp.nodes.map(function (n, ni) { return '<button class="node' + (sel === ni ? ' on' : '') + '" data-act="node" data-k="' + key + '" data-i="' + ni + '" aria-expanded="' + (sel === ni) + '">' + h(n[0]) + '</button>'; }).join('') + '</div>';
+      if (sel != null && tp.nodes[sel]) { var n = tp.nodes[sel]; out += '<div class="node-detail"><strong>' + h(n[0]) + '</strong><p>' + h(n[1]) + '</p><div class="srcs">' + srcs(n.slice(2)) + '</div></div>'; }
+      out += '</section>';
+    });
+    (t.comparisons || []).forEach(function (c) {
+      out += '<details class="panel table-fold"' + fold('tbl:' + c.id) + '><summary>جدول: ' + h(c.title) + ' <span class="small">' + h(c.ref || '') + '</span></summary>' + (c.desc ? '<p class="small">' + h(c.desc) + '</p>' : '') +
+        '<div class="scroll"><table><thead><tr>' + c.headings.map(function (x) { return '<th>' + h(x) + '</th>'; }).join('') + '</tr></thead><tbody>' +
+        c.rows.map(function (r) { return '<tr>' + r.map(function (x) { return '<td>' + h(x) + '</td>'; }).join('') + '</tr>'; }).join('') + '</tbody></table></div>' +
+        (c.note ? '<p class="small">' + h(c.note) + '</p>' : '') + '<div class="srcs">' + src(c.page) + '</div></details>';
+    });
+    return out;
+  }
+  function mapTab(sc) {
+    var intro = '<p class="small lead">اضغط أي مفهوم لترى شرحه من المذكرة وصفحته.</p>';
+    if (sc !== 'all') return intro + mapOf(TH[sc]);
+    return intro + B.theories.map(function (t) { return '<details class="theory-fold plain"' + fold('map:' + t.id) + '><summary><span class="t-num sm">' + h(t.n) + '</span> ' + h(t.title) + '</summary>' + mapOf(t) + '</details>'; }).join('');
+  }
+
+  /* —— ٣. سلّم المراحل —— */
+  var STMODE = {};
+  function stageDrills(t) {
+    var s = t.stages, it = s.items, d = [];
+    d.push({ id: 'st-' + t.id + '-order', type: 'order', theory: t.id, page: s.page, title: 'رتّب: ' + s.title, prompt: s.kind === 'hierarchy' ? 'رتّب المستويات من القاعدة إلى القمة.' : 'رتّب العناصر كما وردت في المذكرة.', items: it.map(function (x) { return x.name; }) });
+    var withAge = it.filter(function (x) { return x.age; });
+    if (withAge.length >= 3) d.push({ id: 'st-' + t.id + '-age', type: 'match', theory: t.id, page: s.page, title: 'وصّل كل مرحلة بعمرها', prompt: 'اختر لكل مرحلة المدى العمري الذي حددته المذكرة.', left: 'المرحلة', right: 'العمر', pairs: withAge.map(function (x) { return [x.name, x.age]; }) });
+    var withV = it.filter(function (x) { return x.virtue; });
+    if (withV.length >= 3) d.push({ id: 'st-' + t.id + '-virtue', type: 'match', theory: t.id, page: s.page, title: 'وصّل كل أزمة بفضيلتها', prompt: 'اختر لكل أزمة الفضيلة التي نصت عليها المذكرة.', left: 'الأزمة', right: 'الفضيلة', pairs: withV.map(function (x) { return [x.name, x.virtue]; }) });
+    if (s.groups && s.groups.length) d.push({ id: 'st-' + t.id + '-group', type: 'match', theory: t.id, page: s.page, title: 'وصّل كل مرحلة بمستواها', prompt: 'اختر لكل مرحلة المستوى الذي تندرج تحته.', left: 'المرحلة', right: 'المستوى', pairs: it.map(function (x) { return [x.name, s.groups[x.group].name]; }) });
+    return d;
+  }
+  function ladderOf(t) {
+    var s = t.stages, it = s.items.map(function (x, i) { return { x: x, i: i }; });
+    var cls = 'ladder k-' + s.kind;
+    var rows = '', lastG = null;
+    var list = s.kind === 'hierarchy' ? it.slice().reverse() : it;
+    list.forEach(function (o, k) {
+      var x = o.x;
+      if (s.groups && s.groups.length && x.group !== lastG) { lastG = x.group; var g = s.groups[x.group]; rows += '<li class="lad-group"><strong>' + h(g.name) + '</strong>' + (g.text ? '<span class="small"> ' + h(g.text) + '</span>' : '') + ' ' + src(g.page) + '</li>'; }
+      var w = s.kind === 'hierarchy' ? ' style="--w:' + Math.round(58 + k * (42 / Math.max(1, it.length - 1))) + '%"' : '';
+      rows += '<li class="lad-step"' + w + '><span class="lad-n">' + h(o.i + 1) + '</span><div class="lad-body"><strong>' + h(x.name) + '</strong>' +
+        (x.age ? '<span class="chip">' + h(x.age) + '</span>' : '') + (x.virtue ? '<span class="chip gold">فضيلة ' + h(x.virtue) + '</span>' : '') +
+        '<p>' + h(x.text) + ' ' + src(x.page) + '</p></div></li>';
+    });
+    return '<ol class="' + cls + '">' + rows + '</ol>' + (s.note ? '<p class="note">' + h(s.note) + '</p>' : '');
+  }
+  function stagesOne(t) {
+    var mode = STMODE[t.id] || 'view';
+    var ds = stageDrills(t);
+    var seg = '<div class="seg" role="tablist"><button role="tab" class="' + (mode === 'view' ? 'on' : '') + '" data-act="stmode" data-t="' + t.id + '" data-m="view">اعرض</button>' +
+      ds.map(function (d, i) { return '<button role="tab" class="' + (mode === String(i) ? 'on' : '') + '" data-act="stmode" data-t="' + t.id + '" data-m="' + i + '">' + h(d.title.replace(/^رتّب: .*/, 'رتّب')) + '</button>'; }).join('') + '</div>';
+    var body = mode === 'view' ? ladderOf(t) : drillView(ds[+mode], true);
+    return '<section class="panel stage-panel"><div class="map-head"><h3>' + h(t.stages.title) + '</h3>' + src(t.stages.page) + '</div>' + seg + body + '</section>';
+  }
+  function stagesTab(sc) {
+    var ts = scopeTheories(sc).filter(function (t) { return t.stages && t.stages.items && t.stages.items.length; });
+    return draftNote('stages') + ts.map(function (t) { return (sc === 'all' ? '<h2 class="fold-title"><span class="t-num sm">' + h(t.n) + '</span> ' + h(t.title) + '</h2>' : '') + stagesOne(t); }).join('');
+  }
+
+  /* —— ٤. الأعلام و«من أنا؟» —— */
+  var WHO = null;
+  function allClueFigs() { var a = []; B.theories.forEach(function (t) { (t.figures || []).forEach(function (f) { if (f.clues && f.clues.length) a.push({ f: f, t: t }); }); }); return a; }
+  function newWho(sc) {
+    var pool = figsOf(sc).filter(function (o) { return o.f.clues && o.f.clues.length; });
+    if (!pool.length) return null;
+    var prev = WHO && WHO.name;
+    var cand = pool.length > 1 ? pool.filter(function (o) { return o.f.name !== prev; }) : pool;
+    var target = cand[Math.floor(Math.random() * cand.length)];
+    var others = shuffle(allClueFigs().filter(function (o) { return o.f.name !== target.f.name; })).slice(0, 3);
+    return { sc: sc, name: target.f.name, t: target.t.id, shown: 1, pick: null, options: shuffle([target].concat(others)).map(function (o) { return o.f.name; }) };
+  }
+  function whoView(sc) {
+    if (!WHO || WHO.sc !== sc) WHO = newWho(sc);
+    if (!WHO) return '';
+    var fig = null; figsOf(sc).forEach(function (o) { if (o.f.name === WHO.name) fig = o.f; });
+    if (!fig) { WHO = newWho(sc); return whoView(sc); }
+    var done = WHO.pick != null, ok = WHO.pick === WHO.name;
+    var clues = fig.clues.slice(0, done ? fig.clues.length : WHO.shown).map(function (c, i) { return '<li><span class="small">القرينة ' + h(i + 1) + '</span> ' + h(c.text) + '</li>'; }).join('');
+    var opts = WHO.options.map(function (n) {
+      var c = done ? (n === WHO.name ? ' right' : (n === WHO.pick ? ' wrong' : '')) : '';
+      return '<button class="opt' + c + '" data-act="whopick" data-n="' + esc(n) + '"' + (done ? ' disabled' : '') + '>' + h(n) + '</button>';
+    }).join('');
+    var res = '';
+    if (done) {
+      var best = bget('who', {});
+      res = '<p class="verdict ' + (ok ? 'ok' : 'no') + '">' + (ok ? 'أصبت، بعد ' + countWord(WHO.shown, 'قرينة واحدة', 'قرينتين', 'قرائن', 'قرينة') + '.' : 'الجواب: ' + h(WHO.name) + '.') + ' ' + src(fig.page) + '</p>';
+    }
+    return '<section class="panel who"><div class="map-head"><h3>من أنا؟</h3><span class="small">تظهر القرائن واحدة بعد أخرى؛ حاول أن تعرف العلم بأقل عدد منها.</span></div>' +
+      '<ol class="clues">' + clues + '</ol>' +
+      (!done && WHO.shown < fig.clues.length ? '<button data-act="whomore">قرينة أخرى</button>' : '') +
+      '<div class="opts">' + opts + '</div>' + res +
+      (done ? '<div class="actions"><button class="primary" data-act="whonext">علم آخر</button></div>' : '') + '</section>';
+  }
+  function figureCard(f, t, showTheory) {
+    return '<article class="fig"><h3>' + h(f.name) + '</h3>' + (f.latin ? '<p class="latin" dir="ltr">' + esc(f.latin) + '</p>' : '') +
+      '<p class="small">' + [f.dates, f.origin, f.institution, f.field].filter(Boolean).map(h).join('، ') + '</p>' +
+      (f.contribution ? '<p>' + h(f.contribution) + '</p>' : (f.explain ? '<p>' + h(f.explain) + '</p>' : '')) +
+      '<div class="srcs">' + (showTheory ? '<span class="chip">' + h(t.short || t.title) + '</span> ' : '') + src(f.page) + '</div></article>';
+  }
+  function figuresTab(sc) {
+    var list = figsOf(sc);
+    return draftNote('figures') + whoView(sc) + '<div class="sectionhead"><h2>بطاقات الأعلام</h2><span class="small">من حواشي الفصل ومتنه</span></div><div class="figs">' +
+      list.map(function (o) { return figureCard(o.f, o.t, sc === 'all'); }).join('') + '</div>';
+  }
+
+  /* —— محرك سؤال الاختيار (التدريب والمواقف والبنك) —— */
+  var QS = {}; // حالة كل جلسة: {i, pick}
+  function qState(key, n) { var s = QS[key]; if (!s || s.n !== n) s = QS[key] = { i: 0, pick: null, n: n }; return s; }
+  function choiceCard(o) {
+    // o: {key, kind, item, idx, total, stem, options, correct, saved, explain, extraHead}
+    var picked = o.saved ? o.saved.c : null, done = picked != null;
+    var opts = o.options.map(function (op, i) {
+      var cls = '';
+      if (done) cls = i === o.correct ? ' right' : (i === picked ? ' wrong' : ' dim');
+      else if (QS[o.key].pick === i) cls = ' sel';
+      return '<button class="opt' + cls + '" data-act="pick" data-k="' + o.key + '" data-i="' + i + '"' + (done ? ' disabled' : '') + ' aria-pressed="' + (QS[o.key].pick === i) + '"><span class="letter">' + LETTERS[i] + '</span><span>' + h(op) + '</span></button>';
+    }).join('');
+    var grid = '<div class="numgrid" aria-label="الانتقال إلى سؤال">' + o.list.map(function (x, i) {
+      var s = o.savedAll[x.id], c = s ? (s.ok ? ' ok' : ' no') : '';
+      return '<button class="num' + c + (i === o.idx ? ' cur' : '') + '" data-act="qjump" data-k="' + o.key + '" data-i="' + i + '" aria-label="السؤال ' + (i + 1) + '">' + ar(i + 1) + '</button>';
+    }).join('') + '</div>';
+    var foot = done ? '<div class="explain' + (o.saved.ok ? ' ok' : ' no') + '"><p class="verdict">' + (o.saved.ok ? 'إجابة صحيحة.' : 'إجابة غير صحيحة.') + '</p>' + o.explain + '</div>'
+      : '<div class="actions"><button class="primary" data-act="check" data-k="' + o.key + '"' + (QS[o.key].pick == null ? ' disabled' : '') + '>تحقق</button></div>';
+    var nav = '<div class="actions qnav"><button data-act="qstep" data-k="' + o.key + '" data-d="-1"' + (o.idx === 0 ? ' disabled' : '') + '>السابق</button><button data-act="qstep" data-k="' + o.key + '" data-d="1"' + (o.idx === o.total - 1 ? ' disabled' : '') + '>التالي</button>' +
+      (done ? '<button class="row-link" data-act="retry" data-k="' + o.key + '">أعد هذا السؤال</button>' : '') + '</div>';
+    return '<section class="panel qcard"><div class="qhead"><span class="counter">' + h(o.idx + 1) + ' من ' + h(o.total) + '</span>' + (o.extraHead || '') + '</div>' + (o.pre || '') +
+      '<p class="qtext" tabindex="-1">' + h(o.stem) + '</p><div class="opts">' + opts + '</div>' + foot + nav + grid + '</section>';
+  }
+
+  /* —— ٥. المواقف التطبيقية —— */
+  function casesTab(sc) {
+    var list = casesOf(sc), key = 'cases:' + sc, st = qState(key, list.length);
+    if (st.i >= list.length) st.i = 0;
+    var x = list[st.i], all = caseAns();
+    var th = TH[x.theory];
+    var explain = '<p>' + h(x.why) + ' ' + src(x.page) + '</p>';
+    var head = (sc === 'all' ? '<span class="chip">' + h(th.short || th.title) + '</span>' : '');
+    var done = list.filter(function (y) { return all[y.id]; }).length, ok = list.filter(function (y) { return all[y.id] && all[y.id].ok; }).length;
+    return draftNote('cases') + '<p class="small lead">اقرأ الموقف، ثم اختر التطبيق التربوي الذي يظهر فيه من تطبيقات النظرية كما وردت في المذكرة. أجبت عن ' + h(done) + ' من ' + h(list.length) + (done ? '، صحيحها ' + h(ok) : '') + '.</p>' +
+      choiceCard({ key: key, list: list, savedAll: all, idx: st.i, total: list.length, stem: x.ask, options: x.options, correct: x.correct, saved: all[x.id], explain: explain, extraHead: head,
+        pre: '<div class="situation"><span class="label">الموقف (صياغة تعليمية من الموقع)</span><p>' + h(x.situation) + '</p></div>' });
+  }
+
+  /* —— ٦. التدريب والتمارين —— */
+  var PMODE = {};
+  function practiceTab(sc) {
+    var qs = qsOf(sc), os = exOf(sc, 'order'), ms = exOf(sc, 'match');
+    var avail = { mcq: qs.length, order: os.length, match: ms.length };
+    var mode = PMODE[sc] && avail[PMODE[sc]] ? PMODE[sc] : (qs.length ? 'mcq' : os.length ? 'order' : 'match');
+    var a = answers(), d = drills();
+    var segs = [['mcq', 'اختيار من متعدد', qs.length, qs.filter(function (q) { return a[q.id]; }).length], ['order', 'ترتيب', os.length, os.filter(function (x) { return d[x.id]; }).length], ['match', 'توصيل', ms.length, ms.filter(function (x) { return d[x.id]; }).length]]
+      .filter(function (s) { return s[2]; });
+    var seg = '<div class="seg" role="tablist">' + segs.map(function (s) { return '<button role="tab" class="' + (mode === s[0] ? 'on' : '') + '" data-act="pmode" data-m="' + s[0] + '">' + h(s[1]) + ' <span class="small">' + h(s[3]) + '/' + h(s[2]) + '</span></button>'; }).join('') + '</div>';
+    var body = '';
+    if (mode === 'mcq') {
+      var key = 'q:' + sc, st = qState(key, qs.length); if (st.i >= qs.length) st.i = 0;
+      var q = qs[st.i], th = TH[q.theory];
+      var cat = B.categories && B.categories[q.cat] ? '<span class="chip">' + h(B.categories[q.cat]) + '</span>' : '';
+      var expl = '<p>' + h(q.why) + '</p>' + (a[q.id] && !a[q.id].ok && a[q.id].c === q.near && q.nearWhy ? '<p class="small">عن البديل الذي اخترته: ' + h(q.nearWhy) + '</p>' : '') + '<div class="srcs">' + src(q.page) + '</div>';
+      body = choiceCard({ key: key, list: qs, savedAll: a, idx: st.i, total: qs.length, stem: q.q, options: q.options, correct: q.correct, saved: a[q.id], explain: expl, extraHead: (sc === 'all' ? '<span class="chip">' + h(th.short || th.title) + '</span>' : '') + cat });
+    } else {
+      body = (mode === 'order' ? os : ms).map(function (x) { return drillView(x, false); }).join('');
+    }
+    return seg + body;
+  }
+
+  /* —— محرك تمارين الترتيب والتوصيل —— */
+  var DR = {};
+  function drState(x, fresh) {
+    var s = DR[x.id];
+    if (!s || fresh) {
+      if (x.type === 'order') { var o = x.items.map(function (_, i) { return i; }); var sh = shuffle(o); var guard = 0; while (sh.join() === o.join() && guard++ < 10) sh = shuffle(o); s = { order: sh, checked: false }; }
+      else s = { picks: {}, opts: shuffle(x.pairs.map(function (p) { return p[1]; }).filter(function (v, i, arr) { return arr.indexOf(v) === i; })), checked: false };
+      DR[x.id] = s;
+    }
+    return s;
+  }
+  function drillView(x, inline) {
+    var s = drState(x), body = '', score = 0, total = x.type === 'order' ? x.items.length : x.pairs.length;
+    if (x.type === 'order') {
+      body = '<ol class="order">' + s.order.map(function (idx, pos) {
+        var c = s.checked ? (idx === pos ? ' right' : ' wrong') : ''; if (s.checked && idx === pos) score++;
+        return '<li class="ord' + c + '"><span class="ord-n">' + ar(pos + 1) + '</span><span class="ord-t">' + h(x.items[idx]) + '</span>' +
+          '<span class="ord-btns"><button data-act="omove" data-x="' + x.id + '" data-p="' + pos + '" data-d="-1" aria-label="أعلى"' + (pos === 0 || s.checked ? ' disabled' : '') + '>' + icon('up') + '</button>' +
+          '<button data-act="omove" data-x="' + x.id + '" data-p="' + pos + '" data-d="1" aria-label="أسفل"' + (pos === s.order.length - 1 || s.checked ? ' disabled' : '') + '>' + icon('down') + '</button></span></li>';
+      }).join('') + '</ol>';
+    } else {
+      body = '<div class="match"><div class="match-head"><span>' + h(x.left || '') + '</span><span>' + h(x.right || '') + '</span></div>' + x.pairs.map(function (p, i) {
+        var v = s.picks[i], c = s.checked ? (v === p[1] ? ' right' : ' wrong') : ''; if (s.checked && v === p[1]) score++;
+        return '<div class="mrow' + c + '"><span>' + h(p[0]) + '</span><select data-chg="mpick" data-x="' + x.id + '" data-i="' + i + '"' + (s.checked ? ' disabled' : '') + ' aria-label="مقابل ' + esc(p[0]) + '"><option value="">اختر…</option>' +
+          s.opts.map(function (op) { return '<option' + (v === op ? ' selected' : '') + '>' + h(op) + '</option>'; }).join('') + '</select>' + (s.checked && v !== p[1] ? '<span class="fix small">الصواب: ' + h(p[1]) + '</span>' : '') + '</div>';
+      }).join('') + '</div>';
+    }
+    var ready = x.type === 'order' || Object.keys(s.picks).length === x.pairs.length;
+    var foot = s.checked ? '<p class="verdict ' + (score === total ? 'ok' : 'no') + '">' + h(score) + ' من ' + h(total) + ' في موضعها الصحيح.</p><div class="actions"><button data-act="dreset" data-x="' + x.id + '">أعد المحاولة</button>' + srcs(x.pages || [x.page]) + '</div>'
+      : '<div class="actions"><button class="primary" data-act="dcheck" data-x="' + x.id + '"' + (ready ? '' : ' disabled') + '>تحقق</button>' + srcs(x.pages || [x.page]) + '</div>';
+    var th = TH[x.theory];
+    return '<section class="' + (inline ? 'drill inline' : 'panel drill') + '" data-drill="' + x.id + '">' + (inline ? '' : '<div class="map-head"><h3>' + h(x.title) + '</h3>' + (route.scope === 'all' ? '<span class="chip">' + h(th.short || th.title) + '</span>' : '') + '</div>') +
+      '<p class="small">' + h(x.prompt) + '</p>' + body + foot + '</section>';
+  }
+  var DRILLIDX = {};
+  function findDrill(id) {
+    if (DRILLIDX[id]) return DRILLIDX[id];
+    var x = B.exercises.filter(function (e) { return e.id === id; })[0];
+    if (!x) B.theories.forEach(function (t) { if (t.stages && t.stages.items) stageDrills(t).forEach(function (d) { if (d.id === id) x = d; }); });
+    return (DRILLIDX[id] = x);
+  }
+
+  /* —— ٧. الأسئلة المقالية —— */
+  function essaysTab(sc) {
+    var list = essaysOf(sc), saved = bget('essays', {});
+    return draftNote('essays') + '<p class="small lead">من «أسئلة الفصل» في المذكرة. اكتب إجابتك أو استحضرها، ثم اعرض عناصر الإجابة من نص المذكرة وعلّم ما غطّيته.</p>' + list.map(function (e) {
+      var s = saved[e.id] || {}, open = !!s.open, got = (s.got || []).length;
+      var th = TH[e.theory];
+      var els = open ? '<ol class="elements">' + e.elements.map(function (el, i) {
+        var on = (s.got || []).indexOf(i) >= 0;
+        return '<li><label><input type="checkbox" data-chg="egot" data-e="' + e.id + '" data-i="' + i + '"' + (on ? ' checked' : '') + '> <span>' + h(el.text) + '</span></label> ' + src(el.page) + '</li>';
+      }).join('') + '</ol><p class="small">غطّيت ' + h(got) + ' من ' + h(e.elements.length) + '.</p>' + (e.note ? '<p class="note">' + h(e.note) + '</p>' : '') : '';
+      return '<section class="panel essay"><div class="qhead"><span class="counter">السؤال ' + h(e.n) + '</span>' + (sc === 'all' ? '<span class="chip">' + h(th.short || th.title) + '</span>' : '') + src(e.page) + '</div>' +
+        '<p class="qtext">' + h(e.q) + '</p><textarea data-chg="etext" data-e="' + e.id + '" placeholder="اكتب إجابتك هنا (تُحفظ على جهازك)">' + esc(s.text || '') + '</textarea>' +
+        '<div class="actions"><button class="' + (open ? '' : 'primary') + '" data-act="eopen" data-e="' + e.id + '">' + (open ? 'أخفِ عناصر الإجابة' : 'اعرض عناصر الإجابة') + '</button></div>' + els + '</section>';
+    }).join('');
+  }
+
+  /* ———— بنك الأسئلة ———— */
+  var BANK = { t: '', cat: '', show: false };
+  function bankPage() {
+    var qs = B.questions.filter(function (q) { return (!BANK.t || q.theory === BANK.t) && (!BANK.cat || q.cat === BANK.cat); });
+    var a = answers();
+    var tOpts = '<option value="">كل النظريات</option>' + B.theories.map(function (t) { return '<option value="' + t.id + '"' + (BANK.t === t.id ? ' selected' : '') + '>' + h(t.n) + '. ' + h(t.title) + '</option>'; }).join('');
+    var cOpts = '<option value="">كل الفئات</option>' + Object.keys(B.categories || {}).map(function (k) { return '<option value="' + k + '"' + (BANK.cat === k ? ' selected' : '') + '>' + h(B.categories[k]) + '</option>'; }).join('');
+    var out = '<p class="eyebrow">' + h(B.title) + '</p><h1>بنك الأسئلة</h1><p class="small lead">أسئلة التدريب نفسها، تُصفّى بالنظرية والفئة، وتُعرض بإجاباتها دفعة واحدة للمراجعة السريعة. للتدرّب سؤالًا سؤالًا افتح «التدريب والتمارين» في أي نظرية.</p>' +
+      '<div class="toolbar"><select data-chg="bankt" aria-label="النظرية">' + tOpts + '</select><select data-chg="bankc" aria-label="الفئة">' + cOpts + '</select>' +
+      '<label class="switch"><input type="checkbox" data-chg="banks"' + (BANK.show ? ' checked' : '') + '> <span>اعرض الإجابات</span></label></div>' +
+      '<p class="small">' + h(qs.length) + ' سؤالًا</p>';
+    out += qs.map(function (q, n) {
+      var th = TH[q.theory], s = a[q.id];
+      return '<article class="panel bank-q"><div class="qhead"><span class="counter">' + h(n + 1) + '</span><span class="chip">' + h(th.short || th.title) + '</span>' + (B.categories[q.cat] ? '<span class="chip">' + h(B.categories[q.cat]) + '</span>' : '') + (s ? '<span class="small ' + (s.ok ? 'ok-t' : 'no-t') + '">' + (s.ok ? 'أجبته صحيحًا' : 'أخطأت فيه') + '</span>' : '') + '</div>' +
+        '<p class="qtext">' + h(q.q) + '</p><ol class="bank-opts">' + q.options.map(function (op, i) { return '<li class="' + (BANK.show && i === q.correct ? 'right' : '') + '"><span class="letter">' + LETTERS[i] + '</span> ' + h(op) + '</li>'; }).join('') + '</ol>' +
+        (BANK.show ? '<p class="small">' + h(q.why) + ' ' + src(q.page) + '</p>' : '') + '</article>';
+    }).join('');
+    return out;
+  }
+
+  /* ———— عن الموقع ———— */
+  function aboutPage() {
+    return '<p class="eyebrow">عن الموقع</p><h1>مسار النظريات</h1>' +
+      '<div class="panel"><p>موقع للمذاكرة الذاتية، يجمع النظريات وأعلامها من مذكرات المقررات. كل كتاب فيه مجموعة نظريات من مذكرة مقرر واحد، ولكل نظرية أنشطتها.</p>' +
+      '<p>المحتوى منقول من نص المذكرة وحده، ولكل عنصر رقم صفحته وزر يفتح صورتها. الأخطاء الطباعية تُنقل كما وردت وتُسجَّل. والمواقف التطبيقية صياغات تعليمية من الموقع، وجوابها نص المذكرة.</p>' +
+      '<p>إذا تكررت نظرية في أكثر من مقرر عُرضت في كل كتاب بنص مذكرته، مع رابط بين الموضعين.</p>' +
+      '<p>«مدقق» تعني أن المحتوى قوبل بصور صفحات المذكرة على يد مراجعين مستقلين من نماذج الذكاء الاصطناعي، ولم يراجعه متخصص بشري بعد.</p>' +
+      '<p>تقدّمك محفوظ على هذا الجهاز وحده' + (storageOk ? '' : '، والتخزين معطّل الآن في متصفحك، فلن يبقى التقدم بعد إغلاق الصفحة') + '.</p></div>' +
+      (B ? '<div class="panel"><h2>' + h(B.title) + '</h2><p class="small">' + h(B.source.course) + '، ' + h(B.source.chapter) + '، ' + h(B.source.pagesLabel) + '. ' + h(B.source.note || '') + '</p>' +
+        '<button data-act="reset">امسح تقدّمي في هذا الكتاب</button></div>' : '');
+  }
+
+  /* ———— عارض الصفحات ———— */
+  var dlg = document.getElementById('pageDlg'), curPage = null;
+  function showPage(p) {
+    curPage = p;
+    document.getElementById('pageTitle').textContent = 'المذكرة، ' + pg(p);
+    var img = document.getElementById('pageImg');
+    img.src = 'books/' + B.id + '/pages/p-' + p + '.webp';
+    img.alt = 'صورة الصفحة ' + ar(p) + ' من المذكرة';
+  }
+  function openPage(p) {
+    if (!B || B.pages.indexOf(p) < 0) return;
+    showPage(p);
+    if (typeof dlg.showModal === 'function') { if (!dlg.open) dlg.showModal(); } else dlg.setAttribute('open', '');
+  }
+  function stepPage(d) { var i = B.pages.indexOf(curPage) + d; if (i >= 0 && i < B.pages.length) showPage(B.pages[i]); }
+
+  /* ———— الأحداث ———— */
+  function rerender(keepFocusSel) {
+    var y = window.scrollY;
+    main.innerHTML = route.page === 'bank' ? bankPage() : actPage();
+    if (route.page === 'act') side.innerHTML = sidePanel();
+    afterRender();
+    window.scrollTo(0, y);
+    if (keepFocusSel) { var el = main.querySelector(keepFocusSel); if (el) el.focus({ preventScroll: true }); }
+  }
+  function curItemFor(key) {
+    if (key.indexOf('cases:') === 0) { var l = casesOf(key.slice(6)); return { list: l, store: 'cases' }; }
+    return { list: qsOf(key.slice(2)), store: 'answers' };
+  }
+  var ACT = {
+    go: function (el) { go(el.getAttribute('data-h')); },
+    bank: function () { if (B) go('#b/' + B.id + '/bank'); },
+    src: function (el) { openPage(+el.getAttribute('data-p')); },
+    pgstep: function (el) { stepPage(+el.getAttribute('data-d')); },
+    pgclose: function () { if (dlg.close) dlg.close(); else dlg.removeAttribute('open'); },
+    reveal: function (el) { OPENED[el.getAttribute('data-k')] = 1; rerender(); },
+    rate: function (el) { var s = selfState(); s[el.getAttribute('data-k')] = el.getAttribute('data-r'); bset('self', s); rerender(); },
+    node: function (el) { var k = el.getAttribute('data-k'), i = +el.getAttribute('data-i'); MAPSEL[k] = MAPSEL[k] === i ? null : i; rerender(); },
+    stmode: function (el) { STMODE[el.getAttribute('data-t')] = el.getAttribute('data-m'); rerender(); },
+    whomore: function () { WHO.shown++; rerender(); },
+    whopick: function (el) { WHO.pick = el.getAttribute('data-n'); if (WHO.pick === WHO.name) { var b = bget('who', {}); if (!b[WHO.name] || WHO.shown < b[WHO.name]) b[WHO.name] = WHO.shown; bset('who', b); } rerender(); },
+    whonext: function () { WHO = newWho(route.scope); rerender(); },
+    pmode: function (el) { PMODE[route.scope] = el.getAttribute('data-m'); rerender(); },
+    pick: function (el) { QS[el.getAttribute('data-k')].pick = +el.getAttribute('data-i'); rerender(); },
+    check: function (el) {
+      var key = el.getAttribute('data-k'), st = QS[key], c = curItemFor(key), x = c.list[st.i];
+      if (st.pick == null) return;
+      var all = bget(c.store, {}); all[x.id] = { c: st.pick, ok: st.pick === x.correct, t: Date.now() }; bset(c.store, all); st.pick = null; rerender();
+    },
+    retry: function (el) { var key = el.getAttribute('data-k'), st = QS[key], c = curItemFor(key), x = c.list[st.i]; var all = bget(c.store, {}); delete all[x.id]; bset(c.store, all); rerender(); },
+    qstep: function (el) { var key = el.getAttribute('data-k'), st = QS[key]; st.i = Math.max(0, Math.min(st.n - 1, st.i + (+el.getAttribute('data-d')))); st.pick = null; rerender('.qtext'); },
+    qjump: function (el) { var st = QS[el.getAttribute('data-k')]; st.i = +el.getAttribute('data-i'); st.pick = null; rerender('.qtext'); },
+    omove: function (el) { var x = findDrill(el.getAttribute('data-x')), s = drState(x), p = +el.getAttribute('data-p'), q = p + (+el.getAttribute('data-d')); var t = s.order[p]; s.order[p] = s.order[q]; s.order[q] = t; rerender('[data-drill="' + x.id + '"] [data-p="' + q + '"][data-d="' + el.getAttribute('data-d') + '"]'); },
+    dcheck: function (el) { var x = findDrill(el.getAttribute('data-x')), s = drState(x); s.checked = true; if (x.id.indexOf('st-') !== 0) { var d = drills(); d[x.id] = { t: Date.now() }; bset('drills', d); } rerender(); },
+    dreset: function (el) { drState(findDrill(el.getAttribute('data-x')), true); rerender(); },
+    eopen: function (el) { var s = bget('essays', {}), id = el.getAttribute('data-e'); s[id] = s[id] || {}; s[id].open = !s[id].open; bset('essays', s); rerender(); },
+    reset: function () { if (!confirm('سيُمسح تقدّمك كله في هذا الكتاب على هذا الجهاز. هل تريد المتابعة؟')) return; ['answers', 'cases', 'drills', 'self', 'essays', 'who', 'last', 'selftest'].forEach(function (k) { store.set(bk(k), null); }); render(); }
+  };
+  var CHG = {
+    scope: function (el) { go(actHash(el.value, route.tab)); },
+    selftest: function (el) { bset('selftest', el.checked); OPENED = {}; rerender(); },
+    mpick: function (el) { var x = findDrill(el.getAttribute('data-x')), s = drState(x); if (el.value) s.picks[+el.getAttribute('data-i')] = el.value; else delete s.picks[+el.getAttribute('data-i')]; rerender('[data-drill="' + x.id + '"] select[data-i="' + el.getAttribute('data-i') + '"]'); },
+    egot: function (el) { var s = bget('essays', {}), id = el.getAttribute('data-e'), i = +el.getAttribute('data-i'); s[id] = s[id] || {}; var g = s[id].got || []; var k = g.indexOf(i); if (el.checked && k < 0) g.push(i); if (!el.checked && k >= 0) g.splice(k, 1); s[id].got = g; bset('essays', s); rerender(); },
+    bankt: function (el) { BANK.t = el.value; rerender(); },
+    bankc: function (el) { BANK.cat = el.value; rerender(); },
+    banks: function (el) { BANK.show = el.checked; rerender(); }
+  };
+  document.addEventListener('click', function (e) {
+    var el = e.target.closest('[data-act]');
+    if (!el || el.disabled) return;
+    var f = ACT[el.getAttribute('data-act')];
+    if (f) { e.preventDefault(); f(el); }
+  });
+  document.addEventListener('change', function (e) {
+    var el = e.target.closest('[data-chg]');
+    if (!el) return;
+    var k = el.getAttribute('data-chg');
+    if (k === 'etext') return;
+    if (CHG[k]) CHG[k](el);
+  });
+  var etTimer = null;
+  document.addEventListener('input', function (e) {
+    var el = e.target;
+    if (el.getAttribute && el.getAttribute('data-chg') === 'etext') {
+      clearTimeout(etTimer);
+      etTimer = setTimeout(function () { var s = bget('essays', {}), id = el.getAttribute('data-e'); s[id] = s[id] || {}; s[id].text = el.value; bset('essays', s); }, 300);
+    }
+  });
+  document.addEventListener('toggle', function (e) { var el = e.target; if (el.getAttribute && el.getAttribute('data-fold')) FOLD[el.getAttribute('data-fold')] = el.open; }, true);
+  dlg.addEventListener('click', function (e) { if (e.target === dlg) ACT.pgclose(); });
+  document.addEventListener('keydown', function (e) {
+    if (dlg.open && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) { stepPage(e.key === 'ArrowLeft' ? 1 : -1); e.preventDefault(); }
+  });
+  window.addEventListener('hashchange', render);
+  render();
+})();
