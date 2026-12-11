@@ -3,7 +3,7 @@
 
 الاستعمال: python3 tools/assemble.py books/nomow
 يقرأ الملف النظيف إن وجد (theories_clean.json …) وإلا المنقول (migrated_*.json)،
-ثم يدمج المحتوى الجديد (new_part*.json وcases.json) ومعلومات الكتاب (meta.json).
+ثم يدمج المحتوى الجديد (new_part*.json وcases.json وwhich.json) ومعلومات الكتاب (meta.json).
 """
 import json
 import os
@@ -33,7 +33,8 @@ def main():
     audit = load(src, 'audit_clean.json', 'migrated_audit.json', default=[])
     cats = load(src, 'migrated_categories.json', default={})
     cases = load(src, 'cases_clean.json', 'cases.json', default=[])
-    essays, typos = [], []
+    which = load(src, 'which.json', default=[])
+    typos = []
     by_id = {t['id']: t for t in theories}
     for part in ('new_part1', 'new_part2'):
         d = load(src, part + '_clean.json', part + '.json')
@@ -51,12 +52,10 @@ def main():
                 new_names = {base_name(f['name']) for f in nt['figures']}
                 keep = [f for f in t.get('figures', []) if base_name(f['name']) not in new_names]
                 t['figures'] = nt['figures'] + keep
-        essays += d.get('essays', [])
         typos += d.get('typos', [])
     for t in theories:
         for f in t.get('figures', []):
             f.pop('compare', None)
-    essays.sort(key=lambda e: e['n'])
     for q in questions:
         q.pop('oldId', None)
     for x in exercises:
@@ -64,7 +63,7 @@ def main():
     pages = sorted(int(f[2:-5]) for f in os.listdir(os.path.join(book, 'pages')) if f.endswith('.webp'))
     out = dict(meta)
     out.update({'pages': pages, 'categories': cats, 'theories': theories, 'questions': questions,
-                'exercises': exercises, 'cases': cases, 'essays': essays, 'audit': audit, 'typos': typos})
+                'exercises': exercises, 'cases': cases, 'which': which, 'audit': audit, 'typos': typos})
     js = ('/* مُولَّد بـ tools/assemble.py من books/%s/_src — لا تعدّله يدويًا */\n'
           'window.MT = window.MT || { books: {} };\nMT.books[%s] = %s;\n') % (
         meta['id'], json.dumps(meta['id']), json.dumps(out, ensure_ascii=False, indent=1))
@@ -72,7 +71,7 @@ def main():
     with open(os.path.join(book, 'data', 'book.js'), 'w', encoding='utf8') as f:
         f.write(js)
     print('theories', len(theories), 'questions', len(questions), 'exercises', len(exercises),
-          'cases', len(cases), 'essays', len(essays), 'typos', len(typos), 'pages', len(pages))
+          'cases', len(cases), 'which', len(which), 'typos', len(typos), 'pages', len(pages))
     for t in theories:
         c = t.get('card') or {}
         print(' ', t['id'], 'card' if c else '-', 'stages' if t.get('stages') else '-',

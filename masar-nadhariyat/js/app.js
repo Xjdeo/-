@@ -50,7 +50,7 @@
   function useBook(b) {
     B = b; TH = {};
     B.theories.forEach(function (t) { TH[t.id] = t; });
-    B.questions = B.questions || []; B.exercises = B.exercises || []; B.cases = B.cases || []; B.essays = B.essays || [];
+    B.questions = B.questions || []; B.exercises = B.exercises || []; B.cases = B.cases || []; B.which = B.which || [];
   }
   function libEntry(id) { for (var i = 0; i < MT.library.length; i++) if (MT.library[i].id === id) return MT.library[i]; return null; }
 
@@ -60,7 +60,6 @@
   function qsOf(sc) { return B.questions.filter(function (q) { return inScope(sc, q.theory); }); }
   function exOf(sc, type) { return B.exercises.filter(function (x) { return inScope(sc, x.theory) && (!type || x.type === type); }); }
   function casesOf(sc) { return B.cases.filter(function (x) { return inScope(sc, x.theory); }); }
-  function essaysOf(sc) { return B.essays.filter(function (x) { return inScope(sc, x.theory); }); }
   function figsOf(sc) { var a = []; scopeTheories(sc).forEach(function (t) { (t.figures || []).forEach(function (f) { a.push({ f: f, t: t }); }); }); return a; }
   function hasStages(sc) { return scopeTheories(sc).some(function (t) { return t.stages && t.stages.items && t.stages.items.length; }); }
 
@@ -71,7 +70,7 @@
     { id: 'figures', label: 'الأعلام', group: 'learn', when: function (sc) { return figsOf(sc).length > 0; } },
     { id: 'cases', label: 'المواقف التطبيقية', group: 'train', when: function (sc) { return casesOf(sc).length > 0; } },
     { id: 'practice', label: 'التدريب والتمارين', group: 'train', when: function (sc) { return qsOf(sc).length + exOf(sc).length > 0; } },
-    { id: 'essays', label: 'الأسئلة المقالية', group: 'train', when: function (sc) { return essaysOf(sc).length > 0; } }
+    { id: 'which', label: 'أي نظرية؟', group: 'train', when: function (sc) { return sc === 'all' && B.which.length > 0; } }
   ];
   var GROUPS = [{ id: 'learn', label: 'تعلّم' }, { id: 'train', label: 'تدرّب' }];
   function tabOk(sc, id) { for (var i = 0; i < TABS.length; i++) if (TABS[i].id === id) return !TABS[i].when || TABS[i].when(sc); return false; }
@@ -242,7 +241,7 @@
   function actPage() {
     var sc = route.scope, t = TH[sc];
     var head = '<p class="eyebrow">' + h(tabLabel(route.tab)) + '</p><h1>' + h(t ? t.title : 'كل النظريات') + '</h1>' + (t ? alsoIn(t) : '') + scopeBar();
-    var body = ({ card: cardTab, map: mapTab, stages: stagesTab, figures: figuresTab, cases: casesTab, practice: practiceTab, essays: essaysTab })[route.tab](sc);
+    var body = ({ card: cardTab, map: mapTab, stages: stagesTab, figures: figuresTab, cases: casesTab, practice: practiceTab, which: whichTab })[route.tab](sc);
     return head + body;
   }
 
@@ -524,33 +523,47 @@
     return (DRILLIDX[id] = x);
   }
 
-  /* —— ٧. الأسئلة المقالية —— */
-  function essaysTab(sc) {
-    var list = essaysOf(sc), saved = bget('essays', {});
-    return draftNote('essays') + '<p class="small lead">من «أسئلة الفصل» في المذكرة. اكتب إجابتك أو استحضرها، ثم اعرض عناصر الإجابة من نص المذكرة وعلّم ما غطّيته.</p>' + list.map(function (e) {
-      var s = saved[e.id] || {}, open = !!s.open, got = (s.got || []).length;
-      var th = TH[e.theory];
-      var els = open ? '<ol class="elements">' + e.elements.map(function (el, i) {
-        var on = (s.got || []).indexOf(i) >= 0;
-        return '<li><label><input type="checkbox" data-chg="egot" data-e="' + e.id + '" data-i="' + i + '"' + (on ? ' checked' : '') + '> <span>' + h(el.text) + '</span></label> ' + src(el.page) + '</li>';
-      }).join('') + '</ol><p class="small">غطّيت ' + h(got) + ' من ' + h(e.elements.length) + '.</p>' + (e.note ? '<p class="note">' + h(e.note) + '</p>' : '') : '';
-      return '<section class="panel essay"><div class="qhead"><span class="counter">السؤال ' + h(e.n) + '</span>' + (sc === 'all' ? '<span class="chip">' + h(th.short || th.title) + '</span>' : '') + src(e.page) + '</div>' +
-        '<p class="qtext">' + h(e.q) + '</p><textarea data-chg="etext" data-e="' + e.id + '" placeholder="اكتب إجابتك هنا (تُحفظ على جهازك)">' + esc(s.text || '') + '</textarea>' +
-        '<div class="actions"><button class="' + (open ? '' : 'primary') + '" data-act="eopen" data-e="' + e.id + '">' + (open ? 'أخفِ عناصر الإجابة' : 'اعرض عناصر الإجابة') + '</button></div>' + els + '</section>';
+  /* —— ٧. أي نظرية؟ (في نطاق كل النظريات) —— */
+  var WH = { i: null }, WHORD = null;
+  function whichList() {
+    if (WHORD) return WHORD;
+    var a = B.which.slice(), seed = 7;
+    function rnd() { seed = (seed * 9301 + 49297) % 233280; return seed / 233280; }
+    for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(rnd() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; }
+    for (var k = 1; k < a.length; k++) if (a[k].theory === a[k - 1].theory) for (var m = k + 1; m < a.length; m++) if (a[m].theory !== a[k - 1].theory) { var u = a[k]; a[k] = a[m]; a[m] = u; break; }
+    return (WHORD = a);
+  }
+  function whichTab() {
+    var list = whichList(), ans = bget('which', {}), n = list.length;
+    var answered = list.filter(function (x) { return ans[x.id]; }), right = answered.filter(function (x) { return ans[x.id].ok; }).length;
+    if (WH.i == null || WH.i >= n) { WH.i = 0; for (var i = 0; i < n; i++) if (!ans[list[i].id]) { WH.i = i; break; } }
+    var x = list[WH.i], a = ans[x.id], done = !!a, t = TH[x.theory];
+    var opts = B.theories.map(function (o) {
+      var c = done ? (o.id === x.theory ? ' right' : (o.id === a.pick ? ' wrong' : ' dim')) : '';
+      return '<button class="opt' + c + '" data-act="whpick" data-t="' + o.id + '"' + (done ? ' disabled' : '') + '><span class="t-num sm">' + h(o.n) + '</span> <span>' + h(o.short || o.title) + '</span></button>';
     }).join('');
+    var res = done ? '<p class="verdict ' + (a.ok ? 'ok' : 'no') + '">' + (a.ok ? 'أصبت: ' : 'الصواب: ') + h(t.title) + '. ' + (x.pages ? srcs(x.pages) : src(x.page)) + '</p>' + (x.note ? '<p class="note">' + h(x.note) + '</p>' : '') : '';
+    var acts = '<div class="actions">' + (done ? '<button class="primary" data-act="whnav" data-d="1">العبارة التالية</button>' : '') +
+      '<button data-act="whnav" data-d="-1">السابقة</button>' + (done ? '' : '<button data-act="whnav" data-d="1">تخطَّها</button>') +
+      (done && !a.ok ? '<button data-act="whretry">أعد المحاولة</button>' : '') + '</div>';
+    return '<p class="small lead">تظهر عبارة من المذكرة، فاختر النظرية التي وردت في قسمها. أجبت عن ' + h(answered.length) + ' من ' + h(n) + (answered.length ? '، صحيحها ' + h(right) : '') + '.' +
+      (answered.length === n ? ' <button class="row-link" data-act="whreset">ابدأ جولة جديدة</button>' : '') + '</p>' +
+      '<section class="panel which"><div class="qhead"><span class="counter">العبارة ' + h(WH.i + 1) + ' من ' + h(n) + '</span></div>' +
+      '<p class="qtext">' + h(x.text) + '</p><div class="opts">' + opts + '</div>' + res + acts + '</section>';
   }
 
   /* ———— بنك الأسئلة ———— */
-  var BANK = { t: '', cat: '', show: false };
+  var BANK = { t: '', cat: '', show: false, wrong: false };
   function bankPage() {
-    var qs = B.questions.filter(function (q) { return (!BANK.t || q.theory === BANK.t) && (!BANK.cat || q.cat === BANK.cat); });
     var a = answers();
+    var qs = B.questions.filter(function (q) { return (!BANK.t || q.theory === BANK.t) && (!BANK.cat || q.cat === BANK.cat) && (!BANK.wrong || (a[q.id] && !a[q.id].ok)); });
     var tOpts = '<option value="">كل النظريات</option>' + B.theories.map(function (t) { return '<option value="' + t.id + '"' + (BANK.t === t.id ? ' selected' : '') + '>' + h(t.n) + '. ' + h(t.title) + '</option>'; }).join('');
     var cOpts = '<option value="">كل الفئات</option>' + Object.keys(B.categories || {}).map(function (k) { return '<option value="' + k + '"' + (BANK.cat === k ? ' selected' : '') + '>' + h(B.categories[k]) + '</option>'; }).join('');
     var out = '<p class="eyebrow">' + h(B.title) + '</p><h1>بنك الأسئلة</h1><p class="small lead">أسئلة التدريب نفسها، تُصفّى بالنظرية والفئة، وتُعرض بإجاباتها دفعة واحدة للمراجعة السريعة. للتدرّب سؤالًا سؤالًا افتح «التدريب والتمارين» في أي نظرية.</p>' +
       '<div class="toolbar"><select data-chg="bankt" aria-label="النظرية">' + tOpts + '</select><select data-chg="bankc" aria-label="الفئة">' + cOpts + '</select>' +
+      '<label class="switch"><input type="checkbox" data-chg="bankw"' + (BANK.wrong ? ' checked' : '') + '> <span>ما أخطأت فيه فقط</span></label>' +
       '<label class="switch"><input type="checkbox" data-chg="banks"' + (BANK.show ? ' checked' : '') + '> <span>اعرض الإجابات</span></label></div>' +
-      '<p class="small">' + h(qs.length) + ' سؤالًا</p>';
+      '<p class="small">' + (qs.length ? countWord(qs.length, 'سؤال واحد', 'سؤالان', 'أسئلة', 'سؤالًا') : (BANK.wrong ? 'لا أسئلة أخطأت فيها في هذا الاختيار. والمعتبر آخر إجابة لك عن السؤال في «التدريب والتمارين».' : 'لا أسئلة في هذا الاختيار.')) + '</p>';
     out += qs.map(function (q, n) {
       var th = TH[q.theory], s = a[q.id];
       return '<article class="panel bank-q"><div class="qhead"><span class="counter">' + h(n + 1) + '</span><span class="chip">' + h(th.short || th.title) + '</span>' + (B.categories[q.cat] ? '<span class="chip">' + h(B.categories[q.cat]) + '</span>' : '') + (s ? '<span class="small ' + (s.ok ? 'ok-t' : 'no-t') + '">' + (s.ok ? 'أجبته صحيحًا' : 'أخطأت فيه') + '</span>' : '') + '</div>' +
@@ -615,6 +628,10 @@
     whomore: function () { WHO.shown++; rerender(); },
     whopick: function (el) { WHO.pick = el.getAttribute('data-n'); if (WHO.pick === WHO.name) { var b = bget('who', {}); if (!b[WHO.name] || WHO.shown < b[WHO.name]) b[WHO.name] = WHO.shown; bset('who', b); } rerender(); },
     whonext: function () { WHO = newWho(route.scope); rerender(); },
+    whpick: function (el) { var x = whichList()[WH.i], all = bget('which', {}), p = el.getAttribute('data-t'); all[x.id] = { pick: p, ok: p === x.theory, t: Date.now() }; bset('which', all); rerender(); },
+    whnav: function (el) { var n = whichList().length; WH.i = (WH.i + (+el.getAttribute('data-d')) + n) % n; rerender(); },
+    whretry: function () { var all = bget('which', {}); delete all[whichList()[WH.i].id]; bset('which', all); rerender(); },
+    whreset: function () { bset('which', {}); WH.i = null; rerender(); },
     pmode: function (el) { PMODE[route.scope] = el.getAttribute('data-m'); rerender(); },
     fmode: function (el) { FMODE[route.scope] = el.getAttribute('data-m'); rerender(); },
     pick: function (el) { QS[el.getAttribute('data-k')].pick = +el.getAttribute('data-i'); rerender(); },
@@ -629,18 +646,17 @@
     omove: function (el) { var x = findDrill(el.getAttribute('data-x')), s = drState(x), p = +el.getAttribute('data-p'), q = p + (+el.getAttribute('data-d')); var t = s.order[p]; s.order[p] = s.order[q]; s.order[q] = t; rerender('[data-drill="' + x.id + '"] [data-p="' + q + '"][data-d="' + el.getAttribute('data-d') + '"]'); },
     dcheck: function (el) { var x = findDrill(el.getAttribute('data-x')), s = drState(x); s.checked = true; if (x.id.indexOf('st-') !== 0) { var d = drills(); d[x.id] = { t: Date.now() }; bset('drills', d); } rerender(); },
     dreset: function (el) { drState(findDrill(el.getAttribute('data-x')), true); rerender(); },
-    eopen: function (el) { var s = bget('essays', {}), id = el.getAttribute('data-e'); s[id] = s[id] || {}; s[id].open = !s[id].open; bset('essays', s); rerender(); },
     askreset: function () { ASKRESET = true; rerender(); },
     noreset: function () { ASKRESET = false; rerender(); },
-    reset: function () { ASKRESET = false; ['answers', 'cases', 'drills', 'self', 'essays', 'who', 'last', 'selftest'].forEach(function (k) { store.set(bk(k), null); }); render(); }
+    reset: function () { ASKRESET = false; ['answers', 'cases', 'drills', 'self', 'who', 'which', 'last', 'selftest'].forEach(function (k) { store.set(bk(k), null); }); render(); }
   };
   var CHG = {
     scope: function (el) { go(actHash(el.value, route.tab)); },
     selftest: function (el) { bset('selftest', el.checked); OPENED = {}; rerender(); },
     mpick: function (el) { var x = findDrill(el.getAttribute('data-x')), s = drState(x); if (el.value) s.picks[+el.getAttribute('data-i')] = el.value; else delete s.picks[+el.getAttribute('data-i')]; rerender('[data-drill="' + x.id + '"] select[data-i="' + el.getAttribute('data-i') + '"]'); },
-    egot: function (el) { var s = bget('essays', {}), id = el.getAttribute('data-e'), i = +el.getAttribute('data-i'); s[id] = s[id] || {}; var g = s[id].got || []; var k = g.indexOf(i); if (el.checked && k < 0) g.push(i); if (!el.checked && k >= 0) g.splice(k, 1); s[id].got = g; bset('essays', s); rerender(); },
     bankt: function (el) { BANK.t = el.value; rerender(); },
     bankc: function (el) { BANK.cat = el.value; rerender(); },
+    bankw: function (el) { BANK.wrong = el.checked; rerender(); },
     banks: function (el) { BANK.show = el.checked; rerender(); }
   };
   document.addEventListener('click', function (e) {
@@ -653,16 +669,7 @@
     var el = e.target.closest('[data-chg]');
     if (!el) return;
     var k = el.getAttribute('data-chg');
-    if (k === 'etext') return;
     if (CHG[k]) CHG[k](el);
-  });
-  var etTimer = null;
-  document.addEventListener('input', function (e) {
-    var el = e.target;
-    if (el.getAttribute && el.getAttribute('data-chg') === 'etext') {
-      clearTimeout(etTimer);
-      etTimer = setTimeout(function () { var s = bget('essays', {}), id = el.getAttribute('data-e'); s[id] = s[id] || {}; s[id].text = el.value; bset('essays', s); }, 300);
-    }
   });
   document.addEventListener('toggle', function (e) { var el = e.target; if (el.getAttribute && el.getAttribute('data-fold')) FOLD[el.getAttribute('data-fold')] = el.open; }, true);
   dlg.addEventListener('click', function (e) { if (e.target === dlg) ACT.pgclose(); });

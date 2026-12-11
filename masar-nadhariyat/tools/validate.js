@@ -10,12 +10,12 @@ let errs = [], warns = [];
 const E = (m) => errs.push(m), W = (m) => warns.push(m);
 const pages = new Set(B.pages);
 const TH = {}; B.theories.forEach(t => TH[t.id] = t);
-const EXCL = (p) => (p >= 225 && p <= 227) || (p >= 260 && p <= 265);
+const EXCL = (p) => (p >= 225 && p <= 227) || (p >= 260 && p <= 266);
 function chkPage(p, where, tid) {
   if (p == null) return;
   if (!pages.has(p)) E(`${where}: صفحة غير متاحة ${p}`);
   if (EXCL(p)) E(`${where}: صفحة من قسم مستبعد ${p}`);
-  if (tid && TH[tid] && p !== 266 && (p < TH[tid].from - 1 || p > TH[tid].to + 1)) W(`${where}: الصفحة ${p} خارج نطاق ${tid} (${TH[tid].from}–${TH[tid].to})`);
+  if (tid && TH[tid] && (p < TH[tid].from - 1 || p > TH[tid].to + 1)) W(`${where}: الصفحة ${p} خارج نطاق ${tid} (${TH[tid].from}–${TH[tid].to})`);
 }
 function chkText(s, where) {
   if (s == null) return;
@@ -53,8 +53,20 @@ B.questions.forEach(q => {
 const pos = [0, 0, 0, 0]; B.questions.forEach(q => pos[q.correct]++);
 B.exercises.forEach(x => { if (!TH[x.theory]) E(`${x.id}: نظرية غير معروفة`); (x.pages || [x.page]).forEach(p => chkPage(p, x.id, x.theory)); walk(x, x.id); if (x.type === 'match') { const r = x.pairs.map(p => p[1]); if (new Set(r).size !== r.length) W(`${x.id}: مقابل مكرر`); } });
 const cpos = {}; B.cases.forEach(c => { if (!TH[c.theory]) E(`${c.id}: نظرية غير معروفة`); if (!c.options || c.correct == null || c.correct >= c.options.length) E(`${c.id}: خيارات أو جواب غير صالح`); const ap = (TH[c.theory].card && TH[c.theory].card.applications || []).map(a => a.title); if (ap.length && c.options.join('|') !== ap.join('|')) W(`${c.id}: خيارات الموقف لا تطابق عناوين التطبيقات في البطاقة`); chkPage(c.page, c.id, c.theory); walk(c, c.id); cpos[c.correct] = (cpos[c.correct] || 0) + 1; });
-B.essays.forEach(e => { if (!TH[e.theory]) E(`${e.id}: نظرية غير معروفة`); if (!e.elements || e.elements.length < 2) E(`${e.id}: عناصر أقل من اثنين`); walk(e, e.id, e.theory); });
-console.log(`كتاب ${id}: ${B.theories.length} نظرية، ${B.questions.length} سؤالًا (مواضع الإجابة ${pos.join('/')})، ${B.exercises.length} تمرينًا، ${B.cases.length} موقفًا (مواضع ${JSON.stringify(cpos)})، ${B.essays.length} مقالية`);
+const KINDS = ['concept', 'application', 'stage', 'claim'], wcount = {};
+(B.which || []).forEach(x => {
+  const w = x.id; if (ids.has(w)) E(`${w}: معرّف مكرر`); ids.add(w);
+  const t = TH[x.theory]; if (!t) { E(`${w}: نظرية غير معروفة`); return; }
+  wcount[x.theory] = (wcount[x.theory] || 0) + 1;
+  if (KINDS.indexOf(x.kind) < 0) E(`${w}: نوع غير معروف ${x.kind}`);
+  if (!/^«[\s\S]+»$/.test(x.text || '')) E(`${w}: النص ليس اقتباسًا بين «»`);
+  (x.pages || [x.page]).forEach(p => { chkPage(p, w, x.theory); if (p < t.from || p > t.to) E(`${w}: الصفحة ${p} خارج قسم النظرية`); });
+  const giveaways = [t.title.replace(/^(نظرية|النظرية|نموذج|النظريات) /, '')].concat((t.figures || []).map(f => f.name.split(' (')[0].split(' ').slice(-1)[0]));
+  giveaways.forEach(g => { if (g && g.length > 2 && x.text.includes(g)) E(`${w}: العبارة تكشف الجواب (${g})`); });
+  walk(x, w);
+});
+B.theories.forEach(t => { if ((B.which || []).length && (wcount[t.id] || 0) < 3) W(`${t.id}: عبارات «أي نظرية؟» أقل من ثلاث`); });
+console.log(`كتاب ${id}: ${B.theories.length} نظرية، ${B.questions.length} سؤالًا (مواضع الإجابة ${pos.join('/')})، ${B.exercises.length} تمرينًا، ${B.cases.length} موقفًا (مواضع ${JSON.stringify(cpos)})، ${(B.which || []).length} عبارة في «أي نظرية؟»`);
 warns.forEach(w => console.log('WARN ' + w));
 errs.forEach(e => console.log('ERR ' + e));
 console.log(errs.length ? `ERR ${errs.length}` : 'ERR []');

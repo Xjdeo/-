@@ -30,17 +30,16 @@ h1{font-size:clamp(1.8rem,4.4vw,2.4rem)}h2{font-size:1.45rem}h3{font-size:1.2rem
 p{margin:0 0 .8em;max-width:70ch}
 .small{font-size:.86rem;color:var(--muted);line-height:1.6}
 .muted{color:var(--muted)}
-button,select,input,textarea{font:inherit;color:inherit}
+button,select,input{font:inherit;color:inherit}
 button{font-family:var(--ui);background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:.55em 1em;cursor:pointer;color:var(--ink);font-size:.95rem;line-height:1.4;transition:background .15s,border-color .15s;-webkit-tap-highlight-color:transparent}
 button:hover:not(:disabled){border-color:var(--accent);background:var(--tint)}
 button:disabled{opacity:.5;cursor:not-allowed}
-button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible,.qtext:focus-visible{outline:3px solid rgba(166,115,43,.45);outline-offset:2px}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible,.qtext:focus-visible{outline:3px solid rgba(166,115,43,.45);outline-offset:2px}
 .primary,button.primary{background:var(--navy);border-color:var(--navy);color:var(--ivory);font-weight:700}
 button.primary:hover:not(:disabled){background:#2C3E63;border-color:#2C3E63}
 .row-link{background:none;border:0;padding:.2em 0;text-decoration:underline;text-underline-offset:3px;color:var(--navy);font-weight:600}
 .row-link:hover:not(:disabled){background:none;color:var(--brass-ink)}
 select{-webkit-appearance:none;appearance:none;background:var(--surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23A6732B' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat left 14px center;border:1px solid var(--line);border-radius:var(--r);padding:.6em 1em .6em 2.6em;max-width:100%;font-size:.95rem;cursor:pointer}
-textarea{width:100%;min-height:110px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:.8em 1em;margin:.4em 0 .6em;resize:vertical;line-height:1.8}
 input[type=checkbox]{accent-color:var(--brass);width:1.1em;height:1.1em;vertical-align:-.15em}
 .ic{width:18px;height:18px;vertical-align:-4px}
 
@@ -223,6 +222,11 @@ details>summary{cursor:pointer;font-weight:600;list-style-position:inside}
 .opt.dim:disabled{opacity:.6}
 .who .opts{flex-direction:row;flex-wrap:wrap}
 .who .opt{flex:1 1 200px}
+/* أي نظرية؟ */
+.which{border-top:4px solid var(--navy)}
+.which .opts{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.which .opt{align-items:center;padding:.55em .8em;line-height:1.5}
+.which .opt .t-num{flex:none}
 .explain{border-radius:var(--r);padding:12px 16px;margin:10px 0;background:var(--paper);border:1px solid var(--line)}
 .explain.ok{border-inline-start:3px solid var(--good)}.explain.no{border-inline-start:3px solid var(--bad)}
 .verdict{font-weight:700;margin:0 0 .3em}
@@ -248,10 +252,6 @@ details>summary{cursor:pointer;font-weight:600;list-style-position:inside}
 .mrow select{width:100%}
 .mrow .fix{grid-column:1/-1}
 .mrow.right{background:var(--good-bg);border-color:#BFD8B6}.mrow.wrong{background:var(--bad-bg);border-color:#E6C2B8}
-
-/* المقالية */
-.elements{margin:8px 0;padding-inline-start:1.3em;display:flex;flex-direction:column;gap:8px}
-.elements label{cursor:pointer;line-height:1.85}
 
 /* البنك */
 .bank-opts{list-style:none;padding:0;margin:4px 0 8px;display:flex;flex-direction:column;gap:4px}
