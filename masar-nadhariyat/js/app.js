@@ -411,10 +411,14 @@
       (f.contribution ? '<p>' + h(f.contribution) + '</p>' : (f.explain ? '<p>' + h(f.explain) + '</p>' : '')) +
       '<div class="srcs">' + (showTheory ? '<span class="chip">' + h(t.short || t.title) + '</span> ' : '') + src(f.page) + '</div></article>';
   }
+  var FMODE = {};
   function figuresTab(sc) {
-    var list = figsOf(sc);
-    return draftNote('figures') + whoView(sc) + '<div class="sectionhead"><h2>بطاقات الأعلام</h2><span class="small">من حواشي الفصل ومتنه</span></div><div class="figs">' +
-      list.map(function (o) { return figureCard(o.f, o.t, sc === 'all'); }).join('') + '</div>';
+    var list = figsOf(sc), canWho = list.some(function (o) { return o.f.clues && o.f.clues.length; });
+    var mode = canWho && FMODE[sc] === 'who' ? 'who' : 'cards';
+    var seg = canWho ? '<div class="seg" role="tablist"><button role="tab" class="' + (mode === 'cards' ? 'on' : '') + '" data-act="fmode" data-m="cards">بطاقات الأعلام</button><button role="tab" class="' + (mode === 'who' ? 'on' : '') + '" data-act="fmode" data-m="who">من أنا؟</button></div>' : '';
+    var body = mode === 'who' ? whoView(sc)
+      : '<p class="small lead">من حواشي الفصل ومتنه.' + (canWho ? ' وفي «من أنا؟» تتعرف العلم من قرائن تظهر تباعًا.' : '') + '</p><div class="figs">' + list.map(function (o) { return figureCard(o.f, o.t, sc === 'all'); }).join('') + '</div>';
+    return draftNote('figures') + seg + body;
   }
 
   /* —— محرك سؤال الاختيار (التدريب والمواقف والبنك) —— */
@@ -611,6 +615,7 @@
     whopick: function (el) { WHO.pick = el.getAttribute('data-n'); if (WHO.pick === WHO.name) { var b = bget('who', {}); if (!b[WHO.name] || WHO.shown < b[WHO.name]) b[WHO.name] = WHO.shown; bset('who', b); } rerender(); },
     whonext: function () { WHO = newWho(route.scope); rerender(); },
     pmode: function (el) { PMODE[route.scope] = el.getAttribute('data-m'); rerender(); },
+    fmode: function (el) { FMODE[route.scope] = el.getAttribute('data-m'); rerender(); },
     pick: function (el) { QS[el.getAttribute('data-k')].pick = +el.getAttribute('data-i'); rerender(); },
     check: function (el) {
       var key = el.getAttribute('data-k'), st = QS[key], c = curItemFor(key), x = c.list[st.i];

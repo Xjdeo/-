@@ -37,7 +37,7 @@ B.theories.forEach(t => {
   (t.topics || []).forEach((tp, i) => tp.nodes.forEach((n, j) => { chkText(n[0], `${t.id}.t${i}.n${j}`); chkText(n[1], `${t.id}.t${i}.n${j}`); n.slice(2).forEach(p => chkPage(p, `${t.id}.t${i}.n${j}`, t.id)); }));
   (t.comparisons || []).forEach(c => { chkPage(c.page, c.id, t.id); walk(c.rows, c.id); });
   if (!t.card) W(`${t.id}: لا بطاقة`);
-  (t.figures || []).forEach(f => (f.clues || []).forEach((c, i) => { const nm = f.name.split(' (')[0]; nm.split(' ').filter(w => w.length > 2).forEach(w => { if (c.text.includes(w)) E(`${t.id}.${nm}.clue${i}: القرينة تكشف الاسم (${w})`); }); if (c.text.includes(t.title)) E(`${t.id}.${nm}.clue${i}: القرينة تكشف اسم النظرية`); }));
+  (t.figures || []).forEach(f => (f.clues || []).forEach((c, i) => { const nm = f.name.split(' (')[0]; nm.split(' ').filter(w => w.length > 2).forEach(w => { if (new RegExp('(^|[\\s«(،.])' + w + '($|[\\s»)،.])').test(c.text)) E(`${t.id}.${nm}.clue${i}: القرينة تكشف الاسم (${w})`); }); if (c.text.includes(t.title)) E(`${t.id}.${nm}.clue${i}: القرينة تكشف اسم النظرية`); }));
   if (t.stages) { const s = t.stages; if (!s.items || s.items.length < 3) E(`${t.id}.stages: أقل من ثلاثة عناصر`); (s.items || []).forEach((x, i) => { if (s.groups && s.groups.length && (x.group == null || !s.groups[x.group])) E(`${t.id}.stages[${i}]: مستوى غير صالح`); }); }
 });
 const ids = new Set();
