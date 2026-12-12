@@ -208,7 +208,7 @@
     B.theories.forEach(function (t) {
       var p = progressOf(t.id);
       var founders = (t.card && t.card.founders || []).map(function (f) { return f.name; }).join('، ');
-      out += '<li><button class="theory-row" data-act="go" data-h="' + actHash(t.id, 'card') + '">' +
+      out += '<li><button class="theory-row' + hue(t) + '" data-act="go" data-h="' + actHash(t.id, 'card') + '">' +
         '<span class="t-num">' + h(t.n) + '</span>' +
         '<span class="t-main"><strong>' + h(t.title) + '</strong><span class="small">' + h(founders) + (founders ? '، ' : '') + h(range(t.from, t.to)) + '</span></span>' +
         '<span class="t-prog">' + bar(pct(p.done, p.total), 'أنجزت ' + p.done + ' من ' + p.total) + '<span class="small">' + h(p.done) + ' من ' + h(p.total) + '</span></span>' +
@@ -257,7 +257,7 @@
   function sidePanel(prev) {
     var sc = route.scope, t = TH[sc];
     var head = '<div class="ctx"><button class="back-link" data-act="go" data-h="#b/' + B.id + '">' + h(B.title) + '</button>' +
-      (t ? '<span class="ctx-num">' + h(t.n) + '</span><span class="ctx-name">' + h(t.ordinal) + '</span><strong>' + h(t.title) + '</strong>'
+      (t ? '<span class="ctx-num' + hue(t) + '">' + h(t.n) + '</span><span class="ctx-name">' + h(t.ordinal) + '</span><strong>' + h(t.title) + '</strong>'
          : '<span class="ctx-num all">ك</span><span class="ctx-name">النطاق</span><strong>كل النظريات</strong>') + '</div>';
     // prev: حال القائمة قبل الانتقال (النشاط الذي كان مفتوحًا، وهل كانت القائمة مفتوحة) ليتحرك اللون منه إلى الجديد ثم تنغلق
     var open = prev ? prev.open : ACTS.open;
@@ -320,30 +320,41 @@
   var FOLD = {};
   function fold(key) { return ' data-fold="' + key + '"' + (FOLD[key] ? ' open' : ''); }
   function quote(o) { return o ? '<p class="q-text">' + h(o.text) + ' ' + (o.pages ? srcs(o.pages) : src(o.page)) + '</p>' : ''; }
+  // لكل نظرية لون (th-1 … th-11) يميزها أينما ظهرت: رقمها وحدّها ورأسها؛ أما أقسام البطاقة فبألوان الموقع
+  function hue(t) { return ' th-' + t.n; }
+  // رمز لكل قسم من أقسام البطاقة
+  var SECIC = {
+    def: '<path d="M3 5.5c2.5-1 6-1 9 .5 3-1.5 6.5-1.5 9-.5V19c-2.5-1-6-1-9 .5-3-1.5-6.5-1.5-9-.5z M12 6v13.5"/>',
+    who: '<circle cx="12" cy="8" r="3.6"/><path d="M5 20c.8-3.6 3.6-5.6 7-5.6s6.2 2 7 5.6"/>',
+    key: '<circle cx="8" cy="15.5" r="3.8"/><path d="m10.8 12.7 8.2-8.2 M16 7.5l2.2 2.2 M13.6 9.9l2 2"/>',
+    stages: TICON.stages,
+    apps: '<path d="M2.5 9.5 12 5l9.5 4.5L12 14z M6.5 11.6v4c1.5 1.5 3.5 2.2 5.5 2.2s4-.7 5.5-2.2v-4 M21.5 9.5v5"/>'
+  };
+  function secH(ic, title) { return '<h3 class="sec-h"><span class="sec-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">' + SECIC[ic] + '</svg></span>' + h(title) + '</h3>'; }
   function cardOf(t) {
     var c = t.card || {};
     var out = '';
     if (c.definition || c.focus) {
-      out += '<section class="card-sec"><h3>التعريف</h3>' + selfBlock(t.id + ':def', quote(c.definition) + (c.focus ? '<p class="label">ما تركز عليه</p>' + quote(c.focus) : '')) + '</section>';
+      out += '<section class="card-sec">' + secH('def', 'التعريف') + '<div class="def-box">' + selfBlock(t.id + ':def', quote(c.definition) + (c.focus ? '<div class="def-focus"><p class="label">ما تركز عليه</p>' + quote(c.focus) + '</div>' : '')) + '</div></section>';
     }
     if (c.founders && c.founders.length) {
-      out += '<section class="card-sec"><h3>' + (c.founders.length > 1 ? 'الرواد' : 'الرائد') + '</h3><ul class="founders">' + c.founders.map(function (f) {
+      out += '<section class="card-sec">' + secH('who', c.founders.length > 1 ? 'الرواد' : 'الرائد') + '<ul class="founders">' + c.founders.map(function (f) {
         var fig = (t.figures || []).filter(function (x) { return x.name === f.name; })[0];
-        return '<li><strong>' + h(f.name) + '</strong>' + (f.latin ? ' <span class="latin" dir="ltr">' + esc(f.latin) + '</span>' : '') + (fig && fig.dates ? ' <span class="small">(' + h(fig.dates) + ')</span>' : '') + (f.role ? '<span class="small"> ' + h(f.role) + '</span>' : '') + ' ' + src(f.page) + '</li>';
+        return '<li class="founder"><strong class="f-name">' + h(f.name) + '</strong>' + (f.latin ? '<span class="latin" dir="ltr">' + esc(f.latin) + '</span>' : '') + (fig && fig.dates ? '<span class="f-dates">' + h(fig.dates) + '</span>' : '') + (f.role ? '<span class="small f-role">' + h(f.role) + '</span>' : '') + '<span class="f-src">' + src(f.page) + '</span></li>';
       }).join('') + '</ul></section>';
     }
     if (c.concepts && c.concepts.length) {
-      out += '<section class="card-sec"><h3>المفاهيم الأساسية</h3><dl class="concepts">' + c.concepts.map(function (x, i) {
-        return '<div class="concept"><dt>' + h(x.term) + '</dt><dd>' + selfBlock(t.id + ':c' + i, '<p class="q-text">' + h(x.text) + ' ' + src(x.page) + '</p>') + '</dd></div>';
+      out += '<section class="card-sec">' + secH('key', 'المفاهيم الأساسية') + '<dl class="concepts">' + c.concepts.map(function (x, i) {
+        return '<div class="concept"><dt>' + ltrParen(h(x.term)) + '</dt><dd>' + selfBlock(t.id + ':c' + i, '<p class="q-text">' + h(x.text) + ' ' + src(x.page) + '</p>') + '</dd></div>';
       }).join('') + '</dl></section>';
     }
     if (t.stages && t.stages.items && t.stages.items.length) {
-      out += '<section class="card-sec"><h3>' + h(t.stages.title) + '</h3><ol class="stage-names">' + t.stages.items.map(function (s) { return '<li>' + h(s.name) + (s.age ? ' <span class="small">(' + h(s.age) + ')</span>' : '') + '</li>'; }).join('') +
+      out += '<section class="card-sec">' + secH('stages', t.stages.title) + '<ol class="stage-names">' + t.stages.items.map(function (s) { return '<li>' + h(s.name) + (s.age ? ' <span class="small">(' + h(s.age) + ')</span>' : '') + '</li>'; }).join('') +
         '</ol><button class="row-link" data-act="go" data-h="' + actHash(t.id, 'stages') + '">افتح سلّم المراحل</button></section>';
     }
     if (c.applications && c.applications.length) {
-      out += '<section class="card-sec"><h3>التطبيقات التربوية</h3><ol class="apps">' + c.applications.map(function (x, i) {
-        return '<li><strong>' + h(x.title) + '</strong>' + selfBlock(t.id + ':a' + i, '<p class="q-text">' + h(x.text) + ' ' + src(x.page) + '</p>') + '</li>';
+      out += '<section class="card-sec">' + secH('apps', 'التطبيقات التربوية') + '<ol class="apps">' + c.applications.map(function (x, i) {
+        return '<li class="app"><span class="app-n" aria-hidden="true">' + h(i + 1) + '</span><div class="app-b"><strong>' + h(x.title) + '</strong>' + selfBlock(t.id + ':a' + i, '<p class="q-text">' + h(x.text) + ' ' + src(x.page) + '</p>') + '</div></li>';
       }).join('') + '</ol></section>';
     }
     return out || '<p class="muted">لم تُجهَّز بطاقة هذه النظرية بعد.</p>';
@@ -353,14 +364,30 @@
     Object.keys(s).forEach(function (key) { var tid = key.split(':')[0]; if (inScope(sc, tid)) { n++; if (s[key] === 'known') k++; } });
     return { n: n, k: k };
   }
+  // زر «افتح الكل / اطوِ الكل» لطيّات النظريات في نطاق «كل النظريات»
+  function foldAllBtn(p) {
+    var all = B.theories.every(function (t) { return FOLD[p + ':' + t.id]; });
+    return '<button class="foldall" data-act="foldall" data-p="' + p + '" aria-expanded="' + all + '"><svg class="tic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 9 5 5 5-5 M7 4.5l5 5 5-5"/></svg><span class="fa-l">' + (all ? 'اطوِ الكل' : 'افتح الكل') + '</span></button>';
+  }
+  function syncFoldAll() {
+    var b = main.querySelector('[data-act="foldall"]');
+    if (!b) return;
+    var ds = main.querySelectorAll('details[data-fold^="' + b.getAttribute('data-p') + ':"]');
+    var all = ds.length > 0 && [].every.call(ds, function (d) { return d.open; });
+    b.setAttribute('aria-expanded', String(all));
+    b.querySelector('.fa-l').textContent = all ? 'اطوِ الكل' : 'افتح الكل';
+  }
+  function theoryHead(t, withRange) {
+    return '<summary><span class="t-num sm">' + h(t.n) + '</span><span class="fold-t">' + h(t.title) + '</span>' + (withRange ? '<span class="small fold-pg">' + h(range(t.from, t.to)) + '</span>' : '') + '</summary>';
+  }
   function cardTab(sc) {
     var test = bget('selftest', false);
     var sc2 = selfCount(sc);
     var tools = '<div class="toolbar"><label class="switch"><input type="checkbox" data-chg="selftest"' + (test ? ' checked' : '') + '> <span>اختبر نفسك: أخفِ الشروح، وتذكّرها، ثم اكشفها وقيّم نفسك</span></label>' +
-      (sc2.n ? '<span class="small">قيّمت ' + h(sc2.n) + '، منها ' + h(sc2.k) + ' «أعرفه»</span>' : '') + '</div>';
-    if (sc !== 'all') return draftNote('card') + tools + '<div class="panel studycard">' + cardOf(TH[sc]) + '</div>';
+      (sc2.n ? '<span class="small">قيّمت ' + h(sc2.n) + '، منها ' + h(sc2.k) + ' «أعرفه»</span>' : '') + (sc === 'all' ? foldAllBtn('card') : '') + '</div>';
+    if (sc !== 'all') return draftNote('card') + tools + '<div class="panel studycard' + hue(TH[sc]) + '">' + cardOf(TH[sc]) + '</div>';
     return draftNote('card') + tools + B.theories.map(function (t) {
-      return '<details class="panel theory-fold"' + fold('card:' + t.id) + '><summary><span class="t-num sm">' + h(t.n) + '</span> ' + h(t.title) + ' <span class="small">' + h(range(t.from, t.to)) + '</span></summary>' + cardOf(t) + '</details>';
+      return '<details class="panel theory-fold' + hue(t) + '"' + fold('card:' + t.id) + '>' + theoryHead(t, true) + '<div class="fold-body">' + cardOf(t) + '</div></details>';
     }).join('');
   }
 
@@ -386,8 +413,8 @@
   }
   function mapTab(sc) {
     var intro = '<p class="small lead">اضغط أي مفهوم لترى شرحه من المذكرة وصفحته.</p>';
-    if (sc !== 'all') return intro + mapOf(TH[sc]);
-    return intro + B.theories.map(function (t) { return '<details class="theory-fold plain"' + fold('map:' + t.id) + '><summary><span class="t-num sm">' + h(t.n) + '</span> ' + h(t.title) + '</summary>' + mapOf(t) + '</details>'; }).join('');
+    if (sc !== 'all') return intro + '<div class="th-block' + hue(TH[sc]) + '">' + mapOf(TH[sc]) + '</div>';
+    return '<div class="toolbar">' + intro + foldAllBtn('map') + '</div>' + B.theories.map(function (t) { return '<details class="theory-fold plain' + hue(t) + '"' + fold('map:' + t.id) + '>' + theoryHead(t, false) + '<div class="fold-body">' + mapOf(t) + '</div></details>'; }).join('');
   }
 
   /* —— ٣. سلّم المراحل —— */
@@ -427,7 +454,7 @@
   }
   function stagesTab(sc) {
     var ts = scopeTheories(sc).filter(function (t) { return t.stages && t.stages.items && t.stages.items.length; });
-    return draftNote('stages') + ts.map(function (t) { return (sc === 'all' ? '<h2 class="fold-title"><span class="t-num sm">' + h(t.n) + '</span> ' + h(t.title) + '</h2>' : '') + stagesOne(t); }).join('');
+    return draftNote('stages') + ts.map(function (t) { return '<div class="th-block' + hue(t) + '">' + (sc === 'all' ? '<h2 class="fold-title"><span class="t-num sm">' + h(t.n) + '</span> ' + h(t.title) + '</h2>' : '') + stagesOne(t) + '</div>'; }).join('');
   }
 
   /* —— ٤. الأعلام و«من أنا؟» —— */
@@ -473,7 +500,7 @@
       (f.latin ? '<span class="latin" dir="ltr">' + esc(f.latin) + '</span>' : '') +
       (f.dates ? '<span class="fig-dates">' + h(f.dates) + '</span>' : '') +
       (who ? '<span class="small fig-who">' + h(who) + '</span>' : '') + '</td>' +
-      '<td data-label="النظرية"><span class="th-main">' + h(t.title) + '</span>' + (f.idea ? '<span class="small">' + h(f.idea) + '</span>' : '') + '</td>' +
+      '<td data-label="النظرية"><span class="th-main' + hue(t) + '">' + h(t.title) + '</span>' + (f.idea ? '<span class="small">' + h(f.idea) + '</span>' : '') + '</td>' +
       '<td data-label="ما يميزه">' + ltrParen(h(f.contribution || f.explain || '')) + '</td>' +
       '<td data-label="الصفحة" class="fig-pg">' + src(f.page) + '</td></tr>';
   }
@@ -811,6 +838,13 @@
     src: function (el) { openPage(+el.getAttribute('data-p')); },
     pgstep: function (el) { stepPage(+el.getAttribute('data-d')); },
     pgclose: function () { if (dlg.close) dlg.close(); else dlg.removeAttribute('open'); },
+    foldall: function (el) {
+      var p = el.getAttribute('data-p');
+      var ds = main.querySelectorAll('details[data-fold^="' + p + ':"]');
+      var open = ![].every.call(ds, function (d) { return d.open; });
+      [].forEach.call(ds, function (d) { d.open = open; FOLD[d.getAttribute('data-fold')] = open; });
+      syncFoldAll();
+    },
     reveal: function (el) { OPENED[el.getAttribute('data-k')] = 1; rerender(); },
     rate: function (el) { var s = selfState(); s[el.getAttribute('data-k')] = el.getAttribute('data-r'); bset('self', s); rerender(); },
     node: function (el) { var k = el.getAttribute('data-k'), i = +el.getAttribute('data-i'); MAPSEL[k] = MAPSEL[k] === i ? null : i; rerender(); },
@@ -876,7 +910,7 @@
     var k = el.getAttribute('data-chg');
     if (CHG[k]) CHG[k](el);
   });
-  document.addEventListener('toggle', function (e) { var el = e.target; if (el.getAttribute && el.getAttribute('data-fold')) FOLD[el.getAttribute('data-fold')] = el.open; }, true);
+  document.addEventListener('toggle', function (e) { var el = e.target; if (el.getAttribute && el.getAttribute('data-fold')) { FOLD[el.getAttribute('data-fold')] = el.open; syncFoldAll(); } }, true);
   dlg.addEventListener('click', function (e) { if (e.target === dlg) ACT.pgclose(); });
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape' && ACTS.open && !dlg.open) { setActs(false, true); return; }

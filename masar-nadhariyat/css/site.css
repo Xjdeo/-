@@ -68,7 +68,7 @@ body.with-side aside{display:flex;flex-direction:column;gap:16px;position:sticky
 .ctx .back-link{grid-column:1/-1;justify-self:start;border:0;background:none;padding:0 0 10px;color:var(--muted);font-size:.86rem;text-align:start}
 .ctx .back-link:hover:not(:disabled){background:none;color:var(--brass-ink)}
 .ctx .back-link:before{content:"‹ "}
-.ctx-num,.t-num{width:42px;height:42px;border-radius:50%;display:inline-grid;place-items:center;background:var(--navy);color:var(--ivory);font-family:var(--head);font-weight:700;font-size:1.25rem;box-shadow:0 0 0 2px var(--surface),0 0 0 3px var(--brass);flex:none}
+.ctx-num,.t-num{width:42px;height:42px;border-radius:50%;display:inline-grid;place-items:center;background:var(--th,var(--navy));color:var(--ivory);font-family:var(--head);font-weight:700;font-size:1.25rem;box-shadow:0 0 0 2px var(--surface),0 0 0 3px var(--brass);flex:none}
 .ctx-num{grid-row:span 2}
 .t-num.sm{width:30px;height:30px;font-size:1rem;margin-inline-end:6px;box-shadow:none}
 .ctx-name{font-size:.82rem;color:var(--muted)}
@@ -154,28 +154,86 @@ details>summary{cursor:pointer;font-weight:600;list-style-position:inside}
 .also{font-size:.88rem;color:var(--muted)}
 .switch{display:flex;gap:8px;align-items:flex-start;cursor:pointer;font-size:.92rem}
 
+/* لون لكل نظرية: يميز النظرية أينما ظهرت (رقمها وحدّها ورأسها). الألوان داكنة هادئة، وتباينها مع النص الفاتح فوق ٥٫٥:١،
+   ورُتبت بحيث تتباعد ألوان النظريات المتجاورة. أما أقسام البطاقة فبألوان الموقع (الكحلي والنحاسي) */
+.th-1{--th:#8C2F4D}.th-2{--th:#1D6470}.th-3{--th:#94491A}.th-4{--th:#44488F}.th-5{--th:#556B1F}.th-6{--th:#7A3A72}
+.th-7{--th:#2C5A8C}.th-8{--th:#7A5C12}.th-9{--th:#5E4596}.th-10{--th:#5F5148}.th-11{--th:#1F6B52}
+[class^="th-"],[class*=" th-"]{--th-bg:#F7F2EC;--th-bg:color-mix(in srgb,var(--th) 8%,#fff);--th-line:var(--line);--th-line:color-mix(in srgb,var(--th) 30%,#fff)}
+
 /* ١. البطاقة */
-.card-sec{padding:14px 0;border-bottom:1px solid var(--line)}
-.card-sec:first-child{padding-top:0}.card-sec:last-child{border-bottom:0;padding-bottom:0}
-.card-sec h3{font-size:1.12rem;margin-bottom:.35em}
+.card-sec{padding:20px 0 4px}
+.card-sec:first-child{padding-top:2px}
+.sec-h{display:flex;align-items:center;gap:10px;font-size:1.22rem;margin:0 0 12px;padding-bottom:8px;background:linear-gradient(to left,var(--brass) 0,var(--brass-soft) 30%,rgba(217,180,122,0) 100%) no-repeat right bottom/100% 1.5px}
+.sec-ic{display:grid;place-items:center;flex:none;width:32px;height:32px;border-radius:8px;background:var(--sunken);color:var(--brass)}
+.sec-ic svg{width:20px;height:20px}
 .q-text{margin:0 0 .4em;line-height:1.9}
-.founders{margin:0;padding-inline-start:1.1em}
-.founders li{margin:.25em 0}
-.concepts{margin:0;display:flex;flex-direction:column;gap:10px}
-.concept dt{font-weight:700;color:var(--navy)}
-.concept dd{margin:0}
-.apps,.stage-names{margin:0;padding-inline-start:1.3em}
-.apps li{margin:.5em 0}
+/* التعريف في إطار اقتباس */
+.def-box{background:var(--sunken);border-inline-start:4px solid var(--brass);border-start-end-radius:10px;border-end-end-radius:10px;padding:14px 18px 10px}
+.def-box>.q-text,.def-box .def-focus>.q-text{font-size:1.04rem}
+.def-focus{margin-top:10px;padding-top:10px;border-top:1px dashed var(--brass-soft)}
+/* الرواد: بطاقة لكل رائد */
+.founders{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px}
+.founder{display:flex;flex-direction:column;gap:2px;background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.f-name{font-family:var(--head);font-size:1.15rem;color:var(--navy);line-height:1.5}
+.founder .latin{text-align:right}
+.f-dates{font-size:.86rem;color:var(--brass-ink);font-weight:600}
+.f-role{margin-top:2px}
+.f-src{margin-top:6px}
+/* المفاهيم: المصطلح في عمود والشرح في عمود، بخلفيات متناوبة */
+.concepts{margin:0;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.concept{display:grid;grid-template-columns:minmax(150px,27%) minmax(0,1fr)}
+.concept+.concept{border-top:1px solid var(--line)}
+.concept:nth-child(even){background:var(--tint)}
+.concept dt{font-weight:700;color:var(--navy);padding:12px 14px;border-inline-end:1px solid var(--line);line-height:1.7}
+.concept dd{margin:0;padding:12px 16px 6px}
+/* التطبيقات: رقم في دائرة نحاسية */
+.apps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:14px}
+.app{display:grid;grid-template-columns:32px minmax(0,1fr);gap:12px;align-items:start}
+.app-n{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--hint-bg);border:1.5px solid var(--brass);color:var(--brass-ink);font-weight:700;font-size:.95rem}
+.app-b>strong{display:block;color:var(--navy);font-size:1.02rem;line-height:1.6;margin:3px 0 2px}
+.stage-names{margin:0;padding-inline-start:1.3em}
 .stage-names li{margin:.15em 0}
+@media (max-width:640px){
+  .concept{grid-template-columns:1fr}
+  .concept dt{border-inline-end:0;padding:10px 14px 0}
+  .concept dd{padding:4px 14px 6px}
+  .def-box{padding:12px 14px 8px}
+}
 .reveal button{font-size:.86rem;padding:.3em .9em;border-style:dashed;color:var(--brass-ink)}
 .rates{display:flex;gap:6px;flex-wrap:wrap;margin:.2em 0 .4em}
 .rates .rate{font-size:.82rem;padding:.25em .8em;border-radius:99px}
 .rates .rate.on{background:var(--navy);border-color:var(--navy);color:var(--ivory)}
-.theory-fold>summary,.theory-fold.plain>summary{display:flex;align-items:center;gap:6px;font-family:var(--head);font-size:1.12rem;color:var(--navy)}
-.theory-fold[open]>summary{margin-bottom:12px}
-.theory-fold.plain{margin:10px 0}
-.theory-fold.plain>summary{padding:8px 0}
-.fold-title{display:flex;align-items:center;gap:6px;font-size:1.2rem;margin-top:22px}
+/* طيّات النظريات في «كل النظريات»: حدّ بلون النظرية، ورأس يأخذ لونها حين تُفتح */
+.panel.theory-fold,.theory-fold{padding:0;overflow:hidden;border-inline-start:5px solid var(--th,var(--navy))}
+.theory-fold>summary{display:flex;align-items:center;gap:6px;padding:14px 18px;font-family:var(--head);font-size:1.15rem;color:var(--th,var(--navy));list-style:none;transition:background-color .2s}
+.theory-fold>summary::-webkit-details-marker{display:none}
+.theory-fold>summary:hover{background:var(--th-bg)}
+.fold-t{min-width:0}
+.fold-pg{margin-inline-start:auto;font-family:var(--ui);white-space:nowrap}
+.theory-fold>summary:after{content:"";flex:none;width:9px;height:9px;margin-inline-start:12px;border:solid var(--th,var(--navy));border-width:0 0 2px 2px;transform:translateY(-2px) rotate(-45deg);transition:transform .2s}
+.theory-fold.plain>summary .fold-t{margin-inline-end:auto}
+.theory-fold[open]>summary{background:var(--th-bg);border-bottom:1px solid var(--th-line)}
+.theory-fold[open]>summary:after{transform:translateY(2px) rotate(135deg)}
+.theory-fold>.fold-body{padding:18px 22px 20px}
+.theory-fold.plain{margin:12px 0;background:none;border:1px solid var(--line);border-inline-start:5px solid var(--th,var(--navy));border-radius:var(--r);overflow:visible}
+.theory-fold.plain>summary{background:var(--surface);border-radius:var(--r)}
+.theory-fold.plain[open]>summary{background:var(--th-bg);border-end-start-radius:0;border-end-end-radius:0}
+.theory-fold.plain>.fold-body{padding:4px 14px 6px;background:var(--paper);border-end-start-radius:var(--r);border-end-end-radius:var(--r)}
+.foldall{display:inline-flex;align-items:center;gap:6px;margin-inline-start:auto;color:var(--navy);font-weight:600}
+.foldall .tic{width:18px;height:18px;transition:transform .2s}
+.foldall[aria-expanded="true"] .tic{transform:rotate(180deg)}
+.toolbar>.lead{margin:0}
+.fold-title{display:flex;align-items:center;gap:6px;font-size:1.2rem;margin-top:26px;color:var(--th,var(--navy))}
+.th-block .stage-panel{border-top:3px solid var(--th)}
+.studycard[class*=" th-"]{border-top-color:var(--th)}
+.theory-row[class*=" th-"],.theory-row[class*=" th-"]:hover:not(:disabled){border-inline-start:4px solid var(--th)}
+@media (max-width:640px){
+  .theory-fold>summary{padding:12px 14px;font-size:1.08rem;flex-wrap:wrap;row-gap:0}
+  .theory-fold>summary .fold-t{flex:1 1 0}
+  .theory-fold>summary:after{order:2}
+  .fold-pg{order:3;flex-basis:100%;margin-inline-start:42px;font-size:.8rem}
+  .theory-fold>.fold-body{padding:14px 14px 16px}
+}
 
 /* ٢. الخريطة */
 .map-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:6px}
@@ -220,7 +278,7 @@ details>summary{cursor:pointer;font-weight:600;list-style-position:inside}
 .fig-table .latin{font-size:.84rem;margin-top:2px;text-align:right}
 .fig-dates{font-size:.86rem;color:var(--ink);margin-top:2px}
 .fig-table .small{line-height:1.6;margin-top:3px}
-.fig-table .th-main{font-weight:600;color:var(--brass-ink);line-height:1.6}
+.fig-table .th-main{font-weight:600;color:var(--th,var(--brass-ink));line-height:1.6}
 .fig-table tbody tr:nth-child(even){background:var(--tint)}
 .fig-table tbody tr:last-child td{border-bottom:0}
 @media (max-width:760px){
