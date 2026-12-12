@@ -22,6 +22,79 @@
   var LETTERS = ['أ', 'ب', 'ج', 'د', 'هـ', 'و', 'ز'];
   function countWord(n, one, two, few, many) { return n === 1 ? one : n === 2 ? two : (n >= 3 && n <= 10 ? ar(n) + ' ' + few : ar(n) + ' ' + many); }
 
+  /* ———— القوائم المنسدلة: عناصرها مرقمة، والمختار ذهبي بعلامة صح تنتقل إليه عند كل اختيار ———— */
+  // o: { chg: مفتاح في CHG، data: سمات data-*، label، value، placeholder، disabled،
+  //      items: [{ v، label، n (رقم ثابت، وإلا رُقّمت بالترتيب)، hue، all (خيار «الكل» بلا رقم)، disabled، note }] }
+  var DDN = 0, DDOPEN = null;
+  var DDOK = '<svg class="dd-ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.2 12.3 2.6 2.6 5-5.4"/></svg>';
+  function ddMark(it) { return it.all ? '<span class="dd-n all" aria-hidden="true">ك</span>' : '<span class="dd-n' + (it.hue || '') + '" aria-hidden="true">' + h(it.n) + '</span>'; }
+  function dd(o) {
+    var id = 'dd' + (++DDN), k = 0, cur = null;
+    var lis = o.items.map(function (it, i) {
+      if (!it.all && it.n == null) it.n = ++k;
+      var on = o.value != null && it.v === o.value;
+      if (on) cur = it;
+      return '<li role="option" id="' + id + 'o' + i + '" class="dd-opt' + (on ? ' on' : '') + (it.all ? ' all' : '') + (it.disabled ? ' off' : '') + '" data-v="' + esc(it.v) + '" aria-selected="' + on + '"' + (it.disabled ? ' aria-disabled="true"' : '') + '>' +
+        ddMark(it) + '<span class="dd-l">' + h(it.label) + (it.note ? '<span class="small"> ' + h(it.note) + '</span>' : '') + '</span>' + DDOK + '</li>';
+    }).join('');
+    var data = Object.keys(o.data || {}).map(function (a) { return ' data-' + a + '="' + esc(o.data[a]) + '"'; }).join('');
+    return '<div class="dd" data-dd="' + o.chg + '"' + data + '>' +
+      '<button type="button" class="dd-btn" aria-haspopup="listbox" aria-expanded="false" aria-controls="' + id + 'l" aria-label="' + esc(ar(o.label + '، ' + (cur ? (cur.all ? '' : cur.n + '. ') + cur.label : 'لم تختر بعد'))) + '"' + (o.disabled ? ' disabled' : '') + '>' +
+      (cur ? ddMark(cur) + '<span class="dd-cur">' + h(cur.label) + '</span>' : '<span class="dd-ph">' + h(o.placeholder || 'اختر…') + '</span>') + icon('down') + '</button>' +
+      '<ul class="dd-list" id="' + id + 'l" role="listbox" tabindex="-1" aria-label="' + esc(o.label) + '" hidden>' + lis + '</ul></div>';
+  }
+  function ddOpts(d, enabledOnly) { return [].filter.call(d.querySelectorAll('.dd-opt'), function (x) { return !enabledOnly || !x.classList.contains('off'); }); }
+  function ddActive(d, li) {
+    ddOpts(d).forEach(function (x) { x.classList.toggle('act', x === li); });
+    if (li) { d.querySelector('.dd-list').setAttribute('aria-activedescendant', li.id); li.scrollIntoView({ block: 'nearest' }); }
+  }
+  function ddClose(d, focusBtn) {
+    if (!d) return;
+    var b = d.querySelector('.dd-btn');
+    d.querySelector('.dd-list').hidden = true;
+    d.classList.remove('open', 'up', 'end');
+    b.setAttribute('aria-expanded', 'false');
+    if (DDOPEN === d) DDOPEN = null;
+    if (focusBtn) b.focus({ preventScroll: true });
+  }
+  // تنفتح القائمة تحت زرها، أو فوقه إن ضاق ما تحته
+  function ddOpen(d) {
+    if (DDOPEN && DDOPEN !== d) ddClose(DDOPEN);
+    var b = d.querySelector('.dd-btn'), list = d.querySelector('.dd-list');
+    list.hidden = false; list.style.maxHeight = '';
+    d.classList.add('open'); d.classList.remove('up');
+    b.setAttribute('aria-expanded', 'true');
+    var r = b.getBoundingClientRect(), hd = document.querySelector('header'), top = hd ? hd.getBoundingClientRect().bottom : 0;
+    var below = window.innerHeight - r.bottom - 14, above = r.top - top - 14, want = Math.min(list.scrollHeight, 380);
+    var up = below < want && above > below;
+    d.classList.toggle('up', up);
+    list.style.maxHeight = Math.max(150, Math.min(380, up ? above : below)) + 'px';
+    // القائمة أعرض من زرها إن طالت عناصرها؛ فإن خرجت عن الشاشة ثُبّتت على الطرف الآخر
+    d.classList.remove('end');
+    var lr = list.getBoundingClientRect();
+    if (lr.left < 8 || lr.right > window.innerWidth - 8) d.classList.add('end');
+    DDOPEN = d;
+    list.focus({ preventScroll: true });
+    ddActive(d, d.querySelector('.dd-opt.on:not(.off)') || ddOpts(d, true)[0]);
+  }
+  // الاختيار: ينتقل اللون الذهبي وعلامة الصح إلى العنصر الجديد، ثم تنغلق القائمة ويُطبَّق الاختيار
+  function ddPick(d, li) {
+    if (!li || li.classList.contains('off') || d.classList.contains('busy')) return;
+    var prev = d.querySelector('.dd-opt.on');
+    if (prev === li) { ddClose(d, true); return; }
+    if (prev) { prev.classList.remove('on'); prev.setAttribute('aria-selected', 'false'); }
+    li.classList.add('on'); li.setAttribute('aria-selected', 'true');
+    d.querySelector('.dd-btn').innerHTML = li.querySelector('.dd-n').outerHTML + '<span class="dd-cur">' + esc(li.querySelector('.dd-l').firstChild.textContent) + '</span>' + icon('down');
+    d.classList.add('busy');
+    var v = li.getAttribute('data-v'), k = d.getAttribute('data-dd');
+    setTimeout(function () {
+      ddClose(d, true);
+      d.classList.remove('busy');
+      d.value = v;
+      if (CHG[k]) CHG[k](d);
+    }, REDUCED ? 0 : 300);
+  }
+
   /* ———— التخزين (يعمل من الذاكرة إن عُطّل التخزين) ———— */
   var mem = {}, storageOk = true;
   try { localStorage.setItem('mt:test', '1'); localStorage.removeItem('mt:test'); } catch (e) { storageOk = false; }
@@ -283,13 +356,14 @@
       '<p>' + h(p.done) + ' من ' + h(p.total) + ' عنصرًا تدريبيًا' + (p.tried ? '، والدقة ' + h(pct(p.ok, p.tried)) + '٪' : '') + '</p></div>';
     return head + nav + prog;
   }
+  function theoryItems(allV, withTab) {
+    return [{ v: allV, label: 'كل النظريات', all: true }].concat(B.theories.map(function (t) {
+      var ok = !withTab || tabOk(t.id, route.tab);
+      return { v: t.id, label: t.title, n: t.n, hue: hue(t), disabled: !ok, note: ok ? '' : '(لا يوجد فيها هذا النشاط)' };
+    }));
+  }
   function scopeBar() {
-    var opts = '<option value="all"' + (route.scope === 'all' ? ' selected' : '') + '>كل النظريات</option>';
-    B.theories.forEach(function (t) {
-      var ok = tabOk(t.id, route.tab);
-      opts += '<option value="' + t.id + '"' + (route.scope === t.id ? ' selected' : '') + (ok ? '' : ' disabled') + '>' + h(t.n) + '. ' + h(t.title) + (ok ? '' : ' (لا يوجد فيها هذا النشاط)') + '</option>';
-    });
-    return '<div class="scopebar"><label for="scopeSel">النظرية</label><select id="scopeSel" data-chg="scope">' + opts + '</select></div>';
+    return '<div class="scopebar"><span class="scope-l" aria-hidden="true">النظرية</span>' + dd({ chg: 'scope', label: 'النظرية', value: route.scope, items: theoryItems('all', true) }) + '</div>';
   }
   function alsoIn(t) {
     var other = MT.library.filter(function (b) { return b.id !== B.id && b.theories.some(function (x) { return x.key === t.key; }); });
@@ -603,8 +677,7 @@
     } else {
       body = '<div class="match"><div class="match-head"><span>' + h(x.left || '') + '</span><span>' + h(x.right || '') + '</span></div>' + x.pairs.map(function (p, i) {
         var v = s.picks[i], c = s.checked ? (v === p[1] ? ' right' : ' wrong') : ''; if (s.checked && v === p[1]) score++;
-        return '<div class="mrow' + c + '"><span>' + h(p[0]) + '</span><select data-chg="mpick" data-x="' + x.id + '" data-i="' + i + '"' + (s.checked ? ' disabled' : '') + ' aria-label="مقابل ' + esc(p[0]) + '"><option value="">اختر…</option>' +
-          s.opts.map(function (op) { return '<option' + (v === op ? ' selected' : '') + '>' + h(op) + '</option>'; }).join('') + '</select>' + (s.checked && v !== p[1] ? '<span class="fix small">الصواب: ' + h(p[1]) + '</span>' : '') + '</div>';
+        return '<div class="mrow' + c + '"><span>' + h(p[0]) + '</span>' + dd({ chg: 'mpick', data: { x: x.id, i: i }, label: 'مقابل ' + p[0], value: v, disabled: s.checked, items: s.opts.map(function (op) { return { v: op, label: op }; }) }) + (s.checked && v !== p[1] ? '<span class="fix small">الصواب: ' + h(p[1]) + '</span>' : '') + '</div>';
       }).join('') + '</div>';
     }
     var ready = x.type === 'order' || Object.keys(s.picks).length === x.pairs.length;
@@ -705,10 +778,10 @@
     var ui = bankUi(), pool = bankPool(), a = answers();
     var mode = ui.mode === 'free' || ui.mode === 'review' ? ui.mode : 'round';
     var seg = '<div class="seg bmodes" role="group" aria-label="طريقة التدريب">' + BMODES.map(function (m) { return '<button class="' + (mode === m[0] ? 'on' : '') + '" aria-pressed="' + (mode === m[0]) + '" data-act="bmode" data-m="' + m[0] + '">' + m[1] + '</button>'; }).join('') + '</div>';
-    var tOpts = '<option value="">كل النظريات</option>' + B.theories.map(function (t) { return '<option value="' + t.id + '"' + (BST.t === t.id ? ' selected' : '') + '>' + h(t.n) + '. ' + h(t.title) + '</option>'; }).join('');
-    var cOpts = '<option value="">كل الفئات</option>' + Object.keys(B.categories || {}).map(function (k) { return '<option value="' + k + '"' + (BST.cat === k ? ' selected' : '') + '>' + h(B.categories[k]) + '</option>'; }).join('');
-    var sOpts = BSTATUS.map(function (s) { return '<option value="' + s[0] + '"' + (BST.status === s[0] ? ' selected' : '') + '>' + s[1] + '</option>'; }).join('');
-    var tools = '<div class="toolbar btools"><select data-chg="bankt" aria-label="النظرية">' + tOpts + '</select><select data-chg="bankc" aria-label="الفئة">' + cOpts + '</select><select data-chg="bankst" aria-label="حالة الأسئلة">' + sOpts + '</select></div>';
+    var cItems = [{ v: '', label: 'كل الفئات', all: true }].concat(Object.keys(B.categories || {}).map(function (k) { return { v: k, label: B.categories[k] }; }));
+    var sItems = BSTATUS.map(function (s) { return { v: s[0], label: s[1], all: !s[0] }; });
+    var tools = '<div class="toolbar btools">' + dd({ chg: 'bankt', label: 'النظرية', value: BST.t || '', items: theoryItems('', false) }) +
+      dd({ chg: 'bankc', label: 'الفئة', value: BST.cat || '', items: cItems }) + dd({ chg: 'bankst', label: 'حالة الأسئلة', value: BST.status || '', items: sItems }) + '</div>';
     var done = pool.filter(function (q) { return a[q.id]; }), right = done.filter(function (q) { return a[q.id].ok; });
     var count = pool.length ? '<p class="small bcount" aria-live="polite"><strong>' + countWord(pool.length, 'سؤال واحد', 'سؤالان', 'أسئلة', 'سؤالًا') + '</strong> في هذا الاختيار' + (done.length ? '، أجبت عن ' + h(done.length) + '، صحيحها ' + h(right.length) : '') + '.</p>' : '';
     var lead = mode === 'review' ? 'الأسئلة بإجاباتها دفعة واحدة للمراجعة السريعة، ومع كل سؤال تعليل الصواب وسبب خطأ كل بديل.'
@@ -893,10 +966,10 @@
   var CHG = {
     scope: function (el) { go(actHash(el.value, route.tab)); },
     selftest: function (el) { bset('selftest', el.checked); OPENED = {}; rerender(); },
-    mpick: function (el) { var x = findDrill(el.getAttribute('data-x')), s = drState(x); if (el.value) s.picks[+el.getAttribute('data-i')] = el.value; else delete s.picks[+el.getAttribute('data-i')]; rerender('[data-drill="' + x.id + '"] select[data-i="' + el.getAttribute('data-i') + '"]'); },
-    bankt: function (el) { BST.t = el.value; rerender(); },
-    bankc: function (el) { BST.cat = el.value; rerender(); },
-    bankst: function (el) { BST.status = el.value; rerender(); }
+    mpick: function (el) { var x = findDrill(el.getAttribute('data-x')), s = drState(x); if (el.value) s.picks[+el.getAttribute('data-i')] = el.value; else delete s.picks[+el.getAttribute('data-i')]; rerender('[data-drill="' + x.id + '"] .dd[data-i="' + el.getAttribute('data-i') + '"] .dd-btn'); },
+    bankt: function (el) { BST.t = el.value; rerender('.dd[data-dd="bankt"] .dd-btn'); },
+    bankc: function (el) { BST.cat = el.value; rerender('.dd[data-dd="bankc"] .dd-btn'); },
+    bankst: function (el) { BST.status = el.value; rerender('.dd[data-dd="bankst"] .dd-btn'); }
   };
   document.addEventListener('click', function (e) {
     var el = e.target.closest('[data-act]');
@@ -910,6 +983,30 @@
     var k = el.getAttribute('data-chg');
     if (CHG[k]) CHG[k](el);
   });
+  // القوائم المنسدلة: الفتح والاختيار بالفأرة واللمس، والإغلاق بالنقر خارجها
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('.dd-btn');
+    if (b) { var d = b.parentNode; if (d.classList.contains('open')) ddClose(d, true); else ddOpen(d); return; }
+    var li = e.target.closest('.dd-opt');
+    if (li) { ddPick(li.closest('.dd'), li); return; }
+    if (DDOPEN && !DDOPEN.contains(e.target)) ddClose(DDOPEN);
+  });
+  // ولوحة المفاتيح: الأسهم وHome وEnd للتنقل، وEnter أو المسافة للاختيار، وEsc للإغلاق
+  document.addEventListener('keydown', function (e) {
+    var t = e.target, k = e.key;
+    if (!t.closest) return;
+    var b = t.closest('.dd-btn');
+    if (b && (k === 'ArrowDown' || k === 'ArrowUp')) { e.preventDefault(); ddOpen(b.parentNode); return; }
+    if (!t.classList.contains('dd-list')) return;
+    var d = t.closest('.dd'), opts = ddOpts(d, true), a = d.querySelector('.dd-opt.act'), i = opts.indexOf(a);
+    if (k === 'ArrowDown' || k === 'ArrowUp' || k === 'Home' || k === 'End' || k === 'PageDown' || k === 'PageUp') {
+      e.preventDefault();
+      var j = k === 'Home' ? 0 : k === 'End' ? opts.length - 1 : k === 'ArrowDown' ? i + 1 : k === 'ArrowUp' ? i - 1 : k === 'PageDown' ? i + 5 : i - 5;
+      ddActive(d, opts[Math.max(0, Math.min(opts.length - 1, j))]);
+    } else if (k === 'Enter' || k === ' ') { e.preventDefault(); ddPick(d, a); }
+    else if (k === 'Escape') { e.preventDefault(); e.stopPropagation(); ddClose(d, true); }
+    else if (k === 'Tab') ddClose(d, true);
+  }, true);
   document.addEventListener('toggle', function (e) { var el = e.target; if (el.getAttribute && el.getAttribute('data-fold')) { FOLD[el.getAttribute('data-fold')] = el.open; syncFoldAll(); } }, true);
   dlg.addEventListener('click', function (e) { if (e.target === dlg) ACT.pgclose(); });
   document.addEventListener('keydown', function (e) {

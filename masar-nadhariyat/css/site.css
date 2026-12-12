@@ -94,7 +94,7 @@ body.with-side aside{display:flex;flex-direction:column;gap:16px;position:sticky
 .panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:20px 22px;margin:14px 0;box-shadow:0 1px 2px rgba(30,37,48,.035)}
 .studycard{border-top:4px solid var(--navy)}
 .toolbar,.actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:14px 0}
-.toolbar select{flex:1 1 220px}
+.toolbar select,.toolbar .dd{flex:1 1 220px}
 .sectionhead{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px;margin:26px 0 4px}
 .sectionhead h2{margin:0}
 .note{background:var(--hint-bg);color:var(--hint-ink);border-radius:var(--r);padding:12px 16px;margin:14px 0}
@@ -130,6 +130,38 @@ details>summary{cursor:pointer;font-weight:600;list-style-position:inside}
 .hero .stats strong{font-size:1.08rem;color:var(--brass-soft);margin-inline-end:4px}
 .hero-branch{position:absolute;inset-inline-end:-10px;bottom:-14px;width:170px;height:170px;color:var(--brass-soft);opacity:.13}
 
+/* القوائم المنسدلة: عناصر مرقمة، والمختار ذهبي خفيف بعلامة صح، وينتقل اللون والعلامة إلى ما تختاره */
+.dd{position:relative;min-width:0}
+.dd-btn{display:flex;align-items:center;gap:10px;width:100%;min-height:44px;padding:6px 12px;text-align:start;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);color:var(--ink)}
+.dd-btn>.ic{width:14px;height:14px;flex:none;margin-inline-start:auto;color:var(--brass-ink);transition:transform .2s}
+.dd.open>.dd-btn{border-color:var(--brass);box-shadow:0 0 0 3px rgba(166,115,43,.15)}
+.dd.open>.dd-btn>.ic{transform:rotate(180deg)}
+.dd-btn:disabled{opacity:1;background:transparent;border-color:transparent;color:var(--ink)}
+.dd-btn:disabled>.ic{visibility:hidden}
+.dd-cur{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dd-ph{color:var(--muted)}
+.dd-n{flex:none;display:inline-grid;place-items:center;min-width:26px;height:26px;padding:0 5px;border-radius:99px;background:var(--sunken);color:var(--navy);font-weight:700;font-size:.85rem;line-height:1}
+.dd-n[class*=" th-"]{background:var(--th);color:var(--ivory)}
+.dd-n.all{background:var(--navy);color:var(--ivory);font-family:var(--head);font-size:.95rem}
+.dd-list{position:absolute;inset-inline-start:0;inset-inline-end:auto;min-width:100%;width:max-content;max-width:min(92vw,480px);top:calc(100% + 6px);z-index:15;margin:0;padding:6px;list-style:none;background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 30px rgba(30,37,48,.16);overflow-y:auto;overscroll-behavior:contain}
+.dd.up>.dd-list{top:auto;bottom:calc(100% + 6px)}
+.dd.end>.dd-list{inset-inline-start:auto;inset-inline-end:0}
+.dd-list:focus{outline:none}
+.dd-opt{display:flex;align-items:center;gap:10px;min-height:44px;padding:8px 12px;border-radius:9px;cursor:pointer;line-height:1.55;transition:background-color .28s,color .28s}
+.dd-opt+.dd-opt{margin-top:2px}
+.dd-opt:hover,.dd-opt.act{background:var(--sunken)}
+.dd-list:focus-visible .dd-opt.act{box-shadow:inset 0 0 0 2px rgba(166,115,43,.5)}
+.dd-opt.on,.dd-opt.on:hover,.dd-opt.on.act{background:#F3E0AE;color:var(--navy);font-weight:700}
+.dd-opt.all{position:relative;margin-bottom:9px}
+.dd-opt.all:after{content:"";position:absolute;inset-inline:4px;bottom:-6px;height:1px;background:var(--line)}
+.dd-opt.off{cursor:not-allowed;color:var(--muted)}
+.dd-opt.off:hover{background:none}
+.dd-opt.off .dd-n{opacity:.45}
+.dd-l{flex:1;min-width:0}
+.dd-ok{flex:none;width:22px;height:22px;color:var(--brass-ink);opacity:0;transform:scale(.4);transition:opacity .28s,transform .28s}
+.dd-opt.on .dd-ok{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.dd-opt,.dd-ok,.dd-btn>.ic{transition:none}}
+
 /* المكتبة */
 .shelf-title{margin-top:26px}
 .books{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px}
@@ -149,8 +181,8 @@ details>summary{cursor:pointer;font-weight:600;list-style-position:inside}
 
 /* شريط النطاق */
 .scopebar{display:flex;align-items:center;gap:10px;margin:6px 0 16px;padding:10px 12px;background:var(--sunken);border-radius:var(--r)}
-.scopebar label{font-weight:600;font-size:.9rem;color:var(--navy);white-space:nowrap}
-.scopebar select{flex:1}
+.scopebar .scope-l{font-weight:600;font-size:.9rem;color:var(--navy);white-space:nowrap}
+.scopebar .dd{flex:1}
 .also{font-size:.88rem;color:var(--muted)}
 .switch{display:flex;gap:8px;align-items:flex-start;cursor:pointer;font-size:.92rem}
 
@@ -331,7 +363,7 @@ details>summary{cursor:pointer;font-weight:600;list-style-position:inside}
 .src-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:10px}
 /* بنك الأسئلة */
 .bmodes button{font-size:.95rem;padding:.45em 1.2em}
-.btools select{flex:1 1 180px}
+.btools .dd{flex:1 1 180px}
 .bq{border-inline-start:4px solid var(--brass)}
 .fb p{margin:.4em 0;line-height:1.85}
 .rdots{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
@@ -346,7 +378,7 @@ details>summary{cursor:pointer;font-weight:600;list-style-position:inside}
 .empty-box{text-align:center}
 @media (max-width:520px){.opt{flex-wrap:wrap}.opt .mark{width:100%;padding-inline-start:36px;font-size:.8rem}
   .bmodes{display:grid;grid-template-columns:repeat(3,1fr)}.bmodes button{font-size:.84rem;padding:.5em .3em}
-  .btools{display:grid;grid-template-columns:1fr 1fr}.btools select:first-child{grid-column:1/-1}}
+  .btools{display:grid;grid-template-columns:1fr 1fr}.btools .dd:first-child{grid-column:1/-1}}
 .situation{background:var(--hint-bg);border-radius:var(--r);padding:12px 16px;margin:0 0 10px}
 .situation p{margin:.2em 0 0;color:var(--ink);line-height:1.9}
 
@@ -360,7 +392,7 @@ details>summary{cursor:pointer;font-weight:600;list-style-position:inside}
 .match{margin:10px 0;display:flex;flex-direction:column;gap:6px}
 .match-head{display:grid;grid-template-columns:1fr 1fr;gap:10px;font-size:.82rem;font-weight:600;color:var(--brass-ink)}
 .mrow{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:center;background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:6px 10px}
-.mrow select{width:100%}
+.mrow .dd{width:100%}
 .mrow .fix{grid-column:1/-1}
 .mrow.right{background:var(--good-bg);border-color:#BFD8B6}.mrow.wrong{background:var(--bad-bg);border-color:#E6C2B8}
 
