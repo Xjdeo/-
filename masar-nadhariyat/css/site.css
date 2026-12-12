@@ -267,6 +267,43 @@ details>summary{cursor:pointer;font-weight:600;list-style-position:inside}
   .theory-fold>.fold-body{padding:14px 14px 16px}
 }
 
+/* الجدول الجامع: صف لكل نظرية بحدّ بلونها، وعلى الهاتف بطاقة لكل نظرية */
+.sum-wrap{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;box-shadow:0 1px 2px rgba(30,37,48,.035)}
+.sum-table{min-width:0;table-layout:fixed;font-size:.92rem}
+.sum-table thead th:nth-child(1){width:19%}.sum-table thead th:nth-child(2){width:17%}.sum-table thead th:nth-child(3){width:22%}.sum-table thead th:nth-child(4){width:22%}
+.sum-table tbody th,.sum-table td{padding:12px 11px;border-bottom:1px solid var(--line);vertical-align:top;line-height:1.7;text-align:start;font-weight:400}
+.sum-table tbody tr:last-child>*{border-bottom:0}
+.sum-table tbody tr:nth-child(even)>*{background:var(--tint)}
+.sum-table tbody th,.sum-table tbody tr:nth-child(even)>th{border-inline-start:4px solid var(--th,var(--navy));background:var(--th-bg,var(--tint))}
+.sum-t{display:flex;align-items:flex-start;gap:8px;width:100%;padding:0;border:0;background:none;text-align:start;color:var(--th,var(--navy));font-family:var(--head);font-size:1.05rem;font-weight:700;line-height:1.5}
+.sum-t:hover:not(:disabled){background:none;text-decoration:underline;text-underline-offset:4px}
+.sum-t .t-num.sm{margin:0;width:28px;height:28px;font-size:.95rem}
+.sum-tt{display:flex;flex-direction:column;min-width:0}
+.sum-tt .small{font-family:var(--ui);font-weight:400}
+.sum-f{display:flex;flex-direction:column;align-items:flex-start;gap:1px}
+.sum-f+.sum-f{margin-top:10px;padding-top:8px;border-top:1px dashed var(--line)}
+.sum-f strong{color:var(--navy)}
+.sum-f .latin{font-size:.8rem}
+.sum-f .sourcebtn{margin-top:3px}
+.sum-table .q-text{line-height:1.8;margin:0}
+.sum-list{margin:0;padding-inline-start:1.2em}
+.sum-list li{margin:.1em 0}
+ol.sum-list{list-style-type:arabic-indic}
+.sum-cap{margin:0 0 .2em;color:var(--brass-ink);font-weight:600}
+.sum-dash{color:var(--muted)}
+.sum-table .sourcebtn{font-size:.78rem}
+@media (max-width:760px){
+  .sum-wrap{background:none;border:0;box-shadow:none;overflow:visible}
+  .sum-table,.sum-table tbody,.sum-table tr,.sum-table th,.sum-table td{display:block;width:auto}
+  .sum-table thead{display:none}
+  .sum-table tbody tr{background:var(--surface);border:1px solid var(--line);border-inline-start:5px solid var(--th,var(--navy));border-radius:var(--r);margin:0 0 12px;overflow:hidden}
+  .sum-table tbody tr:nth-child(even)>*{background:none}
+  .sum-table tbody th{border-inline-start:0;background:var(--th-bg)!important;border-bottom:1px solid var(--th-line)}
+  .sum-table td{border-bottom:1px solid var(--line);padding:10px 14px}
+  .sum-table tbody tr>*:last-child{border-bottom:0}
+  .sum-table td:before{content:attr(data-label);display:block;font-size:.78rem;font-weight:700;color:var(--brass-ink);margin-bottom:2px}
+}
+
 /* ٢. الخريطة */
 .map-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:6px}
 .map-head h3{margin:0}

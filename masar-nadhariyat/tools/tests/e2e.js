@@ -12,7 +12,7 @@ const base = process.argv[2] || 'http://localhost:8090/';
     const errs = []; p.on('pageerror', e => errs.push(e.message)); p.on('console', m => { if (m.type() === 'error') errs.push(m.text()); });
     await p.goto(base + '#b/nomow'); await p.waitForTimeout(300);
     const theories = await p.evaluate(() => MT.books.nomow.theories.map(t => t.id));
-    const tabs = ['card', 'map', 'stages', 'figures', 'cases', 'practice', 'which'];
+    const tabs = ['card', 'map', 'stages', 'figures', 'table', 'cases', 'practice', 'which'];
     const routes = ['#library', '#about', '#b/nomow', '#b/nomow/bank'];
     ['all'].concat(theories).forEach(t => tabs.forEach(tab => routes.push(`#b/nomow/${t}/${tab}`)));
     for (const r of routes) {

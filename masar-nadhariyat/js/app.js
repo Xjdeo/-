@@ -145,6 +145,7 @@
     { id: 'map', label: 'خريطة المفاهيم', group: 'learn' },
     { id: 'stages', label: 'سلّم المراحل', group: 'learn', when: hasStages },
     { id: 'figures', label: 'الأعلام والنظريات', group: 'learn', when: function (sc) { return figsOf(sc).length > 0; } },
+    { id: 'table', label: 'الجدول الجامع', group: 'learn', when: function (sc) { return sc === 'all'; } },
     { id: 'cases', label: 'المواقف التطبيقية', group: 'train', when: function (sc) { return casesOf(sc).length > 0; } },
     { id: 'practice', label: 'التدريب والتمارين', group: 'train', when: function (sc) { return qsOf(sc).length + exOf(sc).length > 0; } },
     { id: 'which', label: 'أي نظرية؟', group: 'train', when: function (sc) { return sc === 'all' && B.which.length > 0; } }
@@ -155,6 +156,7 @@
     card: '<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="11" r="2"/><path d="M5.5 16c.6-1.5 1.7-2.3 3-2.3s2.4.8 3 2.3 M14 10h4.5 M14 13.5h4.5"/>',
     map: '<rect x="9" y="3" width="6" height="5" rx="1"/><rect x="3" y="16" width="6" height="5" rx="1"/><rect x="15" y="16" width="6" height="5" rx="1"/><path d="M12 8v4 M6 16v-4h12v4"/>',
     stages: '<path d="M3 20h4v-4h4v-4h4V8h4V4h2 M3 20h18"/>',
+    table: '<rect x="3" y="4.5" width="18" height="15" rx="2"/><path d="M3 9.5h18 M3 14.5h18 M10 4.5v15"/>',
     figures: '<path d="m12 3.5 2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.8l-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"/>',
     cases: '<path d="M9 18h6 M10 21h4 M12 3a6 6 0 0 0-3.6 10.8c.7.6 1.1 1.3 1.1 2.2h5c0-.9.4-1.6 1.1-2.2A6 6 0 0 0 12 3z"/>',
     practice: '<circle cx="12" cy="12" r="8.5"/><path d="m8.5 12.2 2.4 2.4 4.6-5"/>',
@@ -375,7 +377,7 @@
   function actPage() {
     var sc = route.scope, t = TH[sc];
     var head = '<p class="eyebrow">' + h(tabLabel(route.tab)) + '</p><h1>' + h(t ? t.title : 'كل النظريات') + '</h1>' + (t ? alsoIn(t) : '') + scopeBar();
-    var body = ({ card: cardTab, map: mapTab, stages: stagesTab, figures: figuresTab, cases: casesTab, practice: practiceTab, which: whichTab })[route.tab](sc);
+    var body = ({ card: cardTab, map: mapTab, stages: stagesTab, figures: figuresTab, table: tableTab, cases: casesTab, practice: practiceTab, which: whichTab })[route.tab](sc);
     return head + body;
   }
 
@@ -529,6 +531,28 @@
   function stagesTab(sc) {
     var ts = scopeTheories(sc).filter(function (t) { return t.stages && t.stages.items && t.stages.items.length; });
     return draftNote('stages') + ts.map(function (t) { return '<div class="th-block' + hue(t) + '">' + (sc === 'all' ? '<h2 class="fold-title"><span class="t-num sm">' + h(t.n) + '</span> ' + h(t.title) + '</h2>' : '') + stagesOne(t) + '</div>'; }).join('');
+  }
+
+  /* —— الجدول الجامع: النظريات كلها في جدول واحد للمراجعة (في نطاق «كل النظريات» وحده) —— */
+  function tableTab() {
+    var dash = '<span class="sum-dash">—</span>';
+    var rows = B.theories.map(function (t) {
+      var c = t.card || {}, st = t.stages;
+      var founders = (c.founders || []).map(function (f) {
+        return '<span class="sum-f"><strong>' + h(f.name) + '</strong>' + (f.latin ? '<span class="latin" dir="ltr">' + esc(f.latin) + '</span>' : '') + src(f.page) + '</span>';
+      }).join('');
+      var focus = c.focus ? '<p class="q-text">' + h(c.focus.text) + ' ' + src(c.focus.page) + '</p>' : dash;
+      var cs = c.concepts || [];
+      var concepts = cs.length ? '<ul class="sum-list">' + cs.map(function (x) { return '<li>' + ltrParen(h(x.term)) + '</li>'; }).join('') + '</ul><div class="srcs">' + srcs(cs.map(function (x) { return x.page; })) + '</div>' : dash;
+      var stages = st && st.items && st.items.length ? '<p class="small sum-cap">' + h(st.title) + '</p><ol class="sum-list">' + st.items.map(function (x) { return '<li>' + h(x.name) + '</li>'; }).join('') + '</ol><div class="srcs">' + src(st.page) + '</div>' : dash;
+      return '<tr class="' + hue(t).trim() + '"><th scope="row" data-label="النظرية"><button class="sum-t" data-act="go" data-h="' + actHash(t.id, 'card') + '" title="افتح بطاقتها"><span class="t-num sm">' + h(t.n) + '</span><span class="sum-tt">' + h(t.title) + '<span class="small">' + h(range(t.from, t.to)) + '</span></span></button></th>' +
+        '<td data-label="' + (c.founders && c.founders.length > 1 ? 'الرواد' : 'الرائد') + '">' + (founders || dash) + '</td>' +
+        '<td data-label="ما تركز عليه">' + focus + '</td>' +
+        '<td data-label="المفاهيم الأساسية">' + concepts + '</td>' +
+        '<td data-label="المراحل أو المستويات">' + stages + '</td></tr>';
+    }).join('');
+    return '<p class="small lead">النظريات الإحدى عشرة في جدول واحد للمراجعة. اضغط اسم النظرية لتفتح بطاقتها، أو رقم الصفحة لتراجع الأصل. والشرطة (—) تعني أن بطاقة النظرية ليس فيها نص مستقل لهذا العنصر.</p>' +
+      '<div class="sum-wrap"><table class="sum-table"><thead><tr><th scope="col">النظرية</th><th scope="col">الرواد</th><th scope="col">ما تركز عليه</th><th scope="col">المفاهيم الأساسية</th><th scope="col">المراحل أو المستويات</th></tr></thead><tbody>' + rows + '</tbody></table></div>';
   }
 
   /* —— ٤. الأعلام و«من أنا؟» —— */
