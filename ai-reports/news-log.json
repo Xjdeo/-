@@ -1,15 +1,87 @@
 {
   "description": "سجل منع التكرار لتقارير الذكاء الاصطناعي اليومية. يُقرأ قبل كل تقرير ويُحدَّث بعده.",
   "last_report": {
-    "date": "2026-12-08",
-    "prepared_at": "2026-12-08T23:15:00+03:00",
-    "coverage_start": "2026-12-05T09:40:00+03:00",
-    "coverage_end": "2026-12-08T23:15:00+03:00",
-    "file": "ai-reports/reports/2026-12-08.md",
-    "doc_url": "https://claude.ai/artifact/47CjUNv3sBkcRbPbTMa13Y",
-    "cadence": "weekly (Saturday); this run was manual"
+    "date": "2026-12-12",
+    "prepared_at": "2026-12-12T09:40:00+03:00",
+    "coverage_start": "2026-12-08T23:15:00+03:00",
+    "coverage_end": "2026-12-12T09:40:00+03:00",
+    "file": "ai-reports/reports/2026-12-12.md",
+    "doc_url": "https://claude.ai/artifact/HTyqE87wnvjJtCRih1riNQ",
+    "cadence": "weekly (Saturday)"
   },
   "items": [
+    {
+      "id": "openai-gpt-6-3-astra",
+      "title": "GPT-6.3 Astra with persistent mode",
+      "company": "OpenAI",
+      "url": "https://openai.com/index/introducing-gpt-6-3-astra/",
+      "announced": "2026-12-11",
+      "first_listed": "2026-12-12",
+      "availability": "ChatGPT Plus+, Codex, API",
+      "verification": "official-search",
+      "notes": "$8/$40 unchanged; persistent-mode pricing unverified"
+    },
+    {
+      "id": "anthropic-claude-duet-ga",
+      "title": "Claude Duet out of research preview (153 countries)",
+      "company": "Anthropic",
+      "url": "https://claude.com/resources/articles/claude-duet-waitlist-lifted",
+      "announced": "2026-12-10",
+      "first_listed": "2026-12-12",
+      "availability": "Pro/Max/Ultra/Team; not EEA/UK/CH",
+      "verification": "official-search"
+    },
+    {
+      "id": "google-gemini-transcribe-1",
+      "title": "Gemini Transcribe 1 / Transcribe Live 1",
+      "company": "Google",
+      "url": "https://ai.google.dev/gemini-api/docs/changelog",
+      "announced": "2026-12-10",
+      "first_listed": "2026-12-12",
+      "availability": "Gemini API",
+      "verification": "official-search",
+      "notes": "up to 8h audio"
+    },
+    {
+      "id": "google-gemini-agent-business-minis",
+      "title": "Gemini agent for business global rollout; minis preview",
+      "company": "Google",
+      "url": "https://blog.google/company-news/inside-google/message-ceo/gemini-agent-expansion/",
+      "announced": "2026-12-09",
+      "first_listed": "2026-12-12",
+      "availability": "phased; minis preview",
+      "verification": "official-search"
+    },
+    {
+      "id": "anthropic-security-center-async-tools",
+      "title": "Claude Security Center GA; async tools; CMEK",
+      "company": "Anthropic",
+      "url": "https://claude.com/changelog",
+      "announced": "2026-12-09",
+      "first_listed": "2026-12-12",
+      "availability": "GA / beta",
+      "verification": "official-search"
+    },
+    {
+      "id": "openai-violence-interventions",
+      "title": "ChatGPT violence-related interventions with Moonshot",
+      "company": "OpenAI",
+      "url": "https://openai.com/index/violence-interventions-in-chatgpt/",
+      "announced": "2026-12-09",
+      "first_listed": "2026-12-12",
+      "availability": "applied",
+      "verification": "official-search"
+    },
+    {
+      "id": "anthropic-usage-policy-cryptanalysis",
+      "title": "Usage Policy update prohibiting novel cryptanalysis",
+      "company": "Anthropic",
+      "url": "https://claude.com/changelog/cyber-safeguards-cryptanalysis",
+      "announced": "2026-12-08",
+      "first_listed": "2026-12-12",
+      "availability": "in effect",
+      "verification": "official-search"
+    },
     {
       "id": "google-nano-banana-3",
       "title": "Nano Banana 3 image model",
@@ -820,24 +892,24 @@
       "url": "https://ainews.q-sci.org/ai-news-this-week.html",
       "first_listed": "2026-12-08",
       "status": "digest headline only"
+    },
+    {
+      "id": "tracker-releases-dec-7-11",
+      "title": "Inkling 2 small, Kimi K3.1 Pro Cyber, GLM 5.3 Flash Cybersecurity, Magenta RealTime 3, SPECTER3, Vernier",
+      "company": "various",
+      "url": "https://llmgateway.io/timeline",
+      "first_listed": "2026-12-12",
+      "status": "trackers only"
     }
   ],
   "upcoming": [
     {
-      "date": "2026-12-09",
-      "event": "Claude enabled by default in M365 Copilot for EU tenants without a selection (secondary)"
-    },
-    {
-      "date": "2026-12-10",
-      "event": "Google intelligent eyewear arrives"
-    },
-    {
-      "date": "2026-12-11",
-      "event": "ChatGPT legacy voice retirement"
-    },
-    {
       "date": "2026-12-14",
       "event": "claude.ai/design closes"
+    },
+    {
+      "date": "2026-12-15",
+      "event": "Lyria RealTime shut down in Gemini API"
     },
     {
       "date": "2026-12-17",
@@ -846,6 +918,10 @@
     {
       "date": "2026-12",
       "event": "Copilot Code GA (plan)"
+    },
+    {
+      "date": "TBD",
+      "event": "Claude Duet in EEA/UK/CH; Gemini agent desktop app"
     },
     {
       "date": "2027-01",
