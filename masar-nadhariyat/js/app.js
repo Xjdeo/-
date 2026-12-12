@@ -477,19 +477,29 @@
       '<div class="opts">' + opts + '</div>' + res +
       (done ? '<div class="actions"><button class="primary" data-act="whonext">علم آخر</button></div>' : '') + '</section>';
   }
-  function figureCard(f, t, showTheory) {
-    return '<article class="fig"><h3>' + h(f.name) + '</h3>' + (f.latin ? '<p class="latin" dir="ltr">' + esc(f.latin) + '</p>' : '') +
-      '<p class="small">' + [f.dates, f.origin, f.institution, f.field].filter(Boolean).map(h).join('، ') + '</p>' +
-      (f.contribution ? '<p>' + h(f.contribution) + '</p>' : (f.explain ? '<p>' + h(f.explain) + '</p>' : '')) +
-      '<div class="srcs">' + (showTheory ? '<span class="chip">' + h(t.short || t.title) + '</span> ' : '') + src(f.page) + '</div></article>';
+  // ما بين قوسين بحروف لاتينية (مثل «(Strange Situation)») يُعزل اتجاهه ولا ينكسر بين سطرين
+  function ltrParen(html) { return html.replace(/\(([A-Za-z][A-Za-z .'-]*)\)/g, '<bdi dir="ltr" class="nw">($1)</bdi>'); }
+  // صف في جدول الأعلام: العلم والتعريف به وتاريخه، ثم النظرية، ثم ما يميزه من حاشيته، ثم زر الصفحة
+  function figRow(f, t) {
+    var who = [f.origin, f.institution].filter(Boolean).join('، ') || f.field || '';
+    return '<tr><td data-label="العلم"><strong>' + h(f.name) + '</strong>' +
+      (f.latin ? '<span class="latin" dir="ltr">' + esc(f.latin) + '</span>' : '') +
+      (f.dates ? '<span class="fig-dates">' + h(f.dates) + '</span>' : '') +
+      (who ? '<span class="small fig-who">' + h(who) + '</span>' : '') + '</td>' +
+      '<td data-label="النظرية"><span class="th-main">' + h(t.title) + '</span>' + (f.idea ? '<span class="small">' + h(f.idea) + '</span>' : '') + '</td>' +
+      '<td data-label="ما يميزه">' + ltrParen(h(f.contribution || f.explain || '')) + '</td>' +
+      '<td data-label="الصفحة" class="fig-pg">' + src(f.page) + '</td></tr>';
   }
   var FMODE = {}, ASKRESET = false;
   function figuresTab(sc) {
     var list = figsOf(sc), canWho = list.some(function (o) { return o.f.clues && o.f.clues.length; });
     var mode = canWho && FMODE[sc] === 'who' ? 'who' : 'cards';
-    var seg = canWho ? '<div class="seg" role="tablist"><button role="tab" class="' + (mode === 'cards' ? 'on' : '') + '" data-act="fmode" data-m="cards">بطاقات الأعلام</button><button role="tab" class="' + (mode === 'who' ? 'on' : '') + '" data-act="fmode" data-m="who">من أنا؟</button></div>' : '';
+    var seg = canWho ? '<div class="seg" role="tablist"><button role="tab" class="' + (mode === 'cards' ? 'on' : '') + '" data-act="fmode" data-m="cards">جدول الأعلام</button><button role="tab" class="' + (mode === 'who' ? 'on' : '') + '" data-act="fmode" data-m="who">من أنا؟</button></div>' : '';
     var body = mode === 'who' ? whoView(sc)
-      : '<p class="small lead">من حواشي الفصل ومتنه.' + (canWho ? ' وفي «من أنا؟» تتعرف العلم من قرائن تظهر تباعًا.' : '') + '</p><div class="figs">' + list.map(function (o) { return figureCard(o.f, o.t, sc === 'all'); }).join('') + '</div>';
+      : '<p class="small lead">من حواشي الفصل ومتنه، ولكل علم زر برقم صفحته يفتح الأصل.' + (canWho ? ' وفي «من أنا؟» تتعرف العلم من قرائن تظهر تباعًا.' : '') + '</p>' +
+        '<p class="small fig-count">' + countWord(list.length, 'علم واحد', 'علمان', 'أعلام', 'علمًا') + '</p>' +
+        '<div class="fig-wrap"><table class="fig-table"><thead><tr><th scope="col">العلم</th><th scope="col">النظرية</th><th scope="col">ما يميزه</th><th scope="col">الصفحة</th></tr></thead><tbody>' +
+        list.map(function (o) { return figRow(o.f, o.t); }).join('') + '</tbody></table></div>';
     return draftNote('figures') + seg + body;
   }
 

@@ -208,10 +208,32 @@ details>summary{cursor:pointer;font-weight:600;list-style-position:inside}
 .drill.inline{margin-top:4px}
 
 /* ٤. الأعلام */
-.figs{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px;margin-top:10px}
-.fig{background:var(--surface);border:1px solid var(--line);border-top:3px solid var(--brass);border-radius:var(--r);padding:14px 16px}
-.fig h3{font-size:1.15rem;margin:0}
-.fig p{font-size:.94rem;margin:.35em 0}
+/* جدول الأعلام: العلم، النظرية، ما يميزه، الصفحة؛ وعلى الشاشات الضيقة يصير كل صف بطاقة */
+.fig-count{margin:4px 2px 8px}
+.fig-wrap{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;box-shadow:0 1px 2px rgba(30,37,48,.035)}
+.fig-table{min-width:0;table-layout:fixed;margin:0}
+.fig-table th{white-space:nowrap;padding:11px 14px}
+.fig-table th:nth-child(1){width:25%}.fig-table th:nth-child(2){width:20%}.fig-table th:nth-child(4){width:92px}
+.fig-table td{padding:13px 14px;overflow-wrap:anywhere;line-height:1.85}
+.fig-table td>span{display:block}
+.fig-table td strong{font-family:var(--head);font-size:1.18rem;color:var(--navy);line-height:1.5}
+.fig-table td:first-child{line-height:1.6}
+.fig-table .latin{font-size:.84rem;margin-top:2px;text-align:right}
+.fig-dates{font-size:.86rem;color:var(--ink);margin-top:2px}
+.fig-table .small{line-height:1.6;margin-top:3px}
+.fig-table .th-main{font-weight:600;color:var(--brass-ink);line-height:1.6}
+.fig-table tbody tr:nth-child(even){background:var(--tint)}
+.fig-table tbody tr:last-child td{border-bottom:0}
+@media (max-width:760px){
+  .fig-table thead{display:none}
+  .fig-table,.fig-table tbody,.fig-table tr,.fig-table td{display:block;width:100%}
+  .fig-table tr{padding:10px 2px;border-bottom:1px solid var(--line)}
+  .fig-table tbody tr:last-child{border-bottom:0}
+  .fig-table td{padding:4px 14px;border:0}
+  .fig-table td::before{content:attr(data-label);display:block;font-size:.74rem;color:var(--muted);margin-bottom:1px}
+  .fig-table td.fig-pg::before{display:none}
+  .fig-table td.fig-pg{padding-top:6px}
+}
 .who{border-top:4px solid var(--navy)}
 .clues{margin:6px 0 12px;padding-inline-start:0;list-style:none;display:flex;flex-direction:column;gap:6px}
 .clues li{background:var(--tint);border-radius:8px;padding:8px 12px}
@@ -337,3 +359,5 @@ dialog::backdrop{background:rgba(20,26,38,.55)}
 @media print{header,aside,.scopebar,.actions,.numgrid,.seg{display:none!important}.panel{box-shadow:none}}
 @media (max-width:1000px){.ctx .ctx-num,.ctx .ctx-name,.ctx strong{display:none}.ctx .back-link{padding-bottom:0}}
 ol{list-style-type:arabic-indic}
+.fig-table .sourcebtn{border-radius:99px;padding:.3em .95em;font-size:.86rem}
+.nw{white-space:nowrap}
