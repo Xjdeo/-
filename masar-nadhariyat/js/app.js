@@ -220,7 +220,7 @@
   }
 
   /* ———— الشريط الجانبي ———— */
-  // قائمة الأنشطة: على الشاشات الضيقة تنطوي خلف زر «الأنشطة»، وتنغلق بعد اختيار نشاط؛ والخط الغامق يتحرك إلى النشاط المفتوح
+  // قائمة الأنشطة: على الشاشات الضيقة تنطوي خلف زر «الأنشطة»، وتنغلق بعد اختيار نشاط؛ ويتحرك اللون الكحلي إلى النشاط المفتوح
   var REDUCED = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   var ACTS = { open: false, timer: 0 };
   function actsSnap() {
@@ -239,22 +239,10 @@
     t.setAttribute('aria-expanded', String(open));
     if (focusToggle) t.focus();
   }
-  function placeInd(anim) {
-    var nav = side.querySelector('.acts');
-    if (!nav) return;
-    var ind = nav.querySelector('.acts-ind'), a = nav.querySelector('.act-item.active');
-    if (!a) { ind.style.opacity = '0'; return; }
-    ind.style.transition = anim && !REDUCED ? '' : 'none';
-    ind.style.left = (a.offsetLeft + 12) + 'px';
-    ind.style.width = Math.max(0, a.offsetWidth - 24) + 'px';
-    ind.style.transform = 'translateY(' + (a.offsetTop + a.offsetHeight - 5) + 'px)';
-    ind.style.opacity = '1';
-  }
-  // بعد رسم الشريط: يوضع الخط على النشاط السابق، ثم ينتقل إلى الحالي، ثم تنغلق القائمة إن كانت مفتوحة
+  // بعد رسم الشريط: يبقى اللون على النشاط السابق لحظة، ثم ينتقل إلى الحالي، ثم تنغلق القائمة إن كانت مفتوحة
   function settleActs(prev) {
     var nav = side.querySelector('.acts');
     if (!nav) return;
-    placeInd(false);
     var cur = nav.querySelector('[data-tab="' + route.tab + '"]'), shown = nav.querySelector('.act-item.active');
     var wasOpen = prev && prev.open;
     ACTS.open = !!wasOpen;
@@ -263,7 +251,6 @@
     requestAnimationFrame(function () {
       if (shown && shown !== cur) shown.classList.remove('active');
       if (cur) cur.classList.add('active');
-      placeInd(true);
       if (wasOpen) { clearTimeout(ACTS.timer); ACTS.timer = setTimeout(function () { setActs(false); }, REDUCED ? 0 : 300); }
     });
   }
@@ -272,14 +259,14 @@
     var head = '<div class="ctx"><button class="back-link" data-act="go" data-h="#b/' + B.id + '">' + h(B.title) + '</button>' +
       (t ? '<span class="ctx-num">' + h(t.n) + '</span><span class="ctx-name">' + h(t.ordinal) + '</span><strong>' + h(t.title) + '</strong>'
          : '<span class="ctx-num all">ك</span><span class="ctx-name">النطاق</span><strong>كل النظريات</strong>') + '</div>';
-    // prev: حال القائمة قبل الانتقال (النشاط الذي كان مفتوحًا، وهل كانت القائمة مفتوحة) ليتحرك الخط منه إلى الجديد ثم تنغلق
+    // prev: حال القائمة قبل الانتقال (النشاط الذي كان مفتوحًا، وهل كانت القائمة مفتوحة) ليتحرك اللون منه إلى الجديد ثم تنغلق
     var open = prev ? prev.open : ACTS.open;
     var shown = prev && prev.tab && prev.tab !== route.tab && tabOk(sc, prev.tab) && !REDUCED ? prev.tab : route.tab;
     var nav = '<nav class="acts' + (open ? ' open' : '') + '" aria-label="الأنشطة">' +
       '<button type="button" class="acts-toggle" data-act="actstoggle" aria-expanded="' + open + '" aria-controls="actsList">' +
       '<span class="acts-cur"><span class="nav-glyph" aria-hidden="true">' + ticon(route.tab) + '</span><span>' + h(tabLabel(route.tab)) + '</span></span>' +
       '<span class="acts-more">الأنشطة<svg class="chev" aria-hidden="true"><use href="#i-down"/></svg></span></button>' +
-      '<div class="acts-list" id="actsList"><div class="acts-clip"><div class="acts-inner"><span class="acts-ind" aria-hidden="true"></span>';
+      '<div class="acts-list" id="actsList"><div class="acts-clip"><div class="acts-inner">';
     GROUPS.forEach(function (g) {
       var items = TABS.filter(function (x) { return x.group === g.id && (!x.when || x.when(sc)); });
       if (!items.length) return;
@@ -808,7 +795,7 @@
   function rerender(keepFocusSel) {
     var y = window.scrollY;
     main.innerHTML = route.page === 'bank' ? bankPage() : route.page === 'about' ? aboutPage() : actPage();
-    if (route.page === 'act') { side.innerHTML = sidePanel(null); placeInd(false); }
+    if (route.page === 'act') side.innerHTML = sidePanel(null);
     afterRender();
     window.scrollTo(0, y);
     if (keepFocusSel) { var el = main.querySelector(keepFocusSel); if (el) el.focus({ preventScroll: true }); }
@@ -896,8 +883,5 @@
     if (dlg.open && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) { stepPage(e.key === 'ArrowLeft' ? 1 : -1); e.preventDefault(); }
   });
   window.addEventListener('hashchange', render);
-  var rsz = 0;
-  window.addEventListener('resize', function () { cancelAnimationFrame(rsz); rsz = requestAnimationFrame(function () { placeInd(false); }); });
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { placeInd(false); });
   render();
 })();

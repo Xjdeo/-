@@ -73,9 +73,9 @@ body.with-side aside{display:flex;flex-direction:column;gap:16px;position:sticky
 .t-num.sm{width:30px;height:30px;font-size:1rem;margin-inline-end:6px;box-shadow:none}
 .ctx-name{font-size:.82rem;color:var(--muted)}
 .ctx strong{font-family:var(--head);font-size:1.12rem;line-height:1.45;color:var(--navy)}
-/* قائمة الأنشطة: رمز لكل نشاط، والنشاط المفتوح كحلي تحته خط غامق ينتقل إليه؛ وتنطوي خلف زر «الأنشطة» على الشاشات الضيقة */
+/* قائمة الأنشطة: رمز لكل نشاط، والنشاط المفتوح كحلي ينتقل لونه إليه؛ وتنطوي خلف زر «الأنشطة» على الشاشات الضيقة */
 .acts-toggle{display:none}
-.acts-inner{position:relative;display:flex;flex-direction:column}
+.acts-inner{display:flex;flex-direction:column}
 .acts-group{display:flex;flex-direction:column;gap:6px}
 .acts-group+.acts-group{margin-top:10px;padding-top:4px;border-top:1px solid var(--line)}
 .nav-group{margin:.5em 0 0;padding:0 .5em;font-size:.78rem;font-weight:700;color:var(--brass-ink);letter-spacing:0}
@@ -86,7 +86,6 @@ body.with-side aside{display:flex;flex-direction:column;gap:16px;position:sticky
 .nav-glyph .tic{width:19px;height:19px}
 .act-item.active .nav-glyph{background:var(--brass-soft);color:var(--navy)}
 .act-l{min-width:0}
-.acts-ind{position:absolute;top:0;left:0;height:4px;border-radius:4px;background:var(--brass-soft);pointer-events:none;opacity:0;z-index:2;transition:transform .3s cubic-bezier(.2,.8,.2,1)}
 .progressbox{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:12px 14px}
 .progressbox p{font-size:.8rem;margin:.5em 0 0;color:var(--muted)}
 
@@ -355,7 +354,7 @@ dialog::backdrop{background:rgba(20,26,38,.55)}
   .k-hierarchy .lad-step{width:100%}
   .dlg-head strong{width:100%}
 }
-@media (prefers-reduced-motion:reduce){.act-item,.nav-glyph,.acts-ind,.acts-list,.acts.open .acts-list,.acts-more .chev{transition:none!important}}
+@media (prefers-reduced-motion:reduce){.act-item,.nav-glyph,.acts-list,.acts.open .acts-list,.acts-more .chev{transition:none!important}}
 @media print{header,aside,.scopebar,.actions,.numgrid,.seg{display:none!important}.panel{box-shadow:none}}
 @media (max-width:1000px){.ctx .ctx-num,.ctx .ctx-name,.ctx strong{display:none}.ctx .back-link{padding-bottom:0}}
 ol{list-style-type:arabic-indic}
