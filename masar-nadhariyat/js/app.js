@@ -77,6 +77,17 @@
     { id: 'which', label: 'أي نظرية؟', group: 'train', when: function (sc) { return sc === 'all' && B.which.length > 0; } }
   ];
   var GROUPS = [{ id: 'learn', label: 'تعلّم' }, { id: 'train', label: 'تدرّب' }];
+  // رمز لكل نشاط؛ الخريطة والأعلام والتدريب برموز مسار نفسها
+  var TICON = {
+    card: '<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="11" r="2"/><path d="M5.5 16c.6-1.5 1.7-2.3 3-2.3s2.4.8 3 2.3 M14 10h4.5 M14 13.5h4.5"/>',
+    map: '<rect x="9" y="3" width="6" height="5" rx="1"/><rect x="3" y="16" width="6" height="5" rx="1"/><rect x="15" y="16" width="6" height="5" rx="1"/><path d="M12 8v4 M6 16v-4h12v4"/>',
+    stages: '<path d="M3 20h4v-4h4v-4h4V8h4V4h2 M3 20h18"/>',
+    figures: '<path d="m12 3.5 2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.8l-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"/>',
+    cases: '<path d="M9 18h6 M10 21h4 M12 3a6 6 0 0 0-3.6 10.8c.7.6 1.1 1.3 1.1 2.2h5c0-.9.4-1.6 1.1-2.2A6 6 0 0 0 12 3z"/>',
+    practice: '<circle cx="12" cy="12" r="8.5"/><path d="m8.5 12.2 2.4 2.4 4.6-5"/>',
+    which: '<circle cx="12" cy="12" r="8.5"/><path d="M9.7 9.4a2.4 2.4 0 0 1 4.7.7c0 1.6-2.4 2-2.4 3.6 M12 16.6v.4"/>'
+  };
+  function ticon(id) { return '<svg class="tic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (TICON[id] || '') + '</svg>'; }
   function tabOk(sc, id) { for (var i = 0; i < TABS.length; i++) if (TABS[i].id === id) return !TABS[i].when || TABS[i].when(sc); return false; }
   function tabLabel(id) { for (var i = 0; i < TABS.length; i++) if (TABS[i].id === id) return TABS[i].label; return ''; }
   function draftNote(kind) {
@@ -136,13 +147,14 @@
     else if (route.page === 'book') html = bookPage();
     else if (route.page === 'bank') { BST.snap = null; html = bankPage(); }
     else html = actPage();
+    var prev = actsSnap();
     main.innerHTML = html;
-    side.innerHTML = route.page === 'act' ? sidePanel() : '';
+    clearTimeout(ACTS.timer); ACTS.open = false;
+    side.innerHTML = route.page === 'act' ? sidePanel(prev) : '';
     updateNav();
     afterRender();
     window.scrollTo(0, 0);
-    var act = side.querySelector('.acts button.active');
-    if (act && act.scrollIntoView && window.innerWidth <= 1000) { var nav = act.parentNode; nav.scrollLeft = act.offsetLeft - (nav.clientWidth - act.offsetWidth) / 2; }
+    if (route.page === 'act') settleActs(prev);
     document.title = titleFor();
   }
   function titleFor() {
@@ -208,20 +220,77 @@
   }
 
   /* ———— الشريط الجانبي ———— */
-  function sidePanel() {
+  // قائمة الأنشطة: على الشاشات الضيقة تنطوي خلف زر «الأنشطة»، وتنغلق بعد اختيار نشاط؛ والخط الغامق يتحرك إلى النشاط المفتوح
+  var REDUCED = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  var ACTS = { open: false, timer: 0 };
+  function actsSnap() {
+    var nav = side.querySelector('.acts');
+    if (!nav) return null;
+    var a = nav.querySelector('.act-item.active');
+    return { tab: a ? a.getAttribute('data-tab') : '', open: ACTS.open };
+  }
+  function setActs(open, focusToggle) {
+    clearTimeout(ACTS.timer);
+    ACTS.open = open;
+    var nav = side.querySelector('.acts');
+    if (!nav) return;
+    nav.classList.toggle('open', open);
+    var t = nav.querySelector('.acts-toggle');
+    t.setAttribute('aria-expanded', String(open));
+    if (focusToggle) t.focus();
+  }
+  function placeInd(anim) {
+    var nav = side.querySelector('.acts');
+    if (!nav) return;
+    var ind = nav.querySelector('.acts-ind'), a = nav.querySelector('.act-item.active');
+    if (!a) { ind.style.opacity = '0'; return; }
+    ind.style.transition = anim && !REDUCED ? '' : 'none';
+    ind.style.left = (a.offsetLeft + 12) + 'px';
+    ind.style.width = Math.max(0, a.offsetWidth - 24) + 'px';
+    ind.style.transform = 'translateY(' + (a.offsetTop + a.offsetHeight - 5) + 'px)';
+    ind.style.opacity = '1';
+  }
+  // بعد رسم الشريط: يوضع الخط على النشاط السابق، ثم ينتقل إلى الحالي، ثم تنغلق القائمة إن كانت مفتوحة
+  function settleActs(prev) {
+    var nav = side.querySelector('.acts');
+    if (!nav) return;
+    placeInd(false);
+    var cur = nav.querySelector('[data-tab="' + route.tab + '"]'), shown = nav.querySelector('.act-item.active');
+    var wasOpen = prev && prev.open;
+    ACTS.open = !!wasOpen;
+    if (shown === cur && !wasOpen) return;
+    void nav.offsetWidth;
+    requestAnimationFrame(function () {
+      if (shown && shown !== cur) shown.classList.remove('active');
+      if (cur) cur.classList.add('active');
+      placeInd(true);
+      if (wasOpen) { clearTimeout(ACTS.timer); ACTS.timer = setTimeout(function () { setActs(false); }, REDUCED ? 0 : 300); }
+    });
+  }
+  function sidePanel(prev) {
     var sc = route.scope, t = TH[sc];
     var head = '<div class="ctx"><button class="back-link" data-act="go" data-h="#b/' + B.id + '">' + h(B.title) + '</button>' +
       (t ? '<span class="ctx-num">' + h(t.n) + '</span><span class="ctx-name">' + h(t.ordinal) + '</span><strong>' + h(t.title) + '</strong>'
          : '<span class="ctx-num all">ك</span><span class="ctx-name">النطاق</span><strong>كل النظريات</strong>') + '</div>';
-    var nav = '<nav class="acts" aria-label="الأنشطة">';
+    // prev: حال القائمة قبل الانتقال (النشاط الذي كان مفتوحًا، وهل كانت القائمة مفتوحة) ليتحرك الخط منه إلى الجديد ثم تنغلق
+    var open = prev ? prev.open : ACTS.open;
+    var shown = prev && prev.tab && prev.tab !== route.tab && tabOk(sc, prev.tab) && !REDUCED ? prev.tab : route.tab;
+    var nav = '<nav class="acts' + (open ? ' open' : '') + '" aria-label="الأنشطة">' +
+      '<button type="button" class="acts-toggle" data-act="actstoggle" aria-expanded="' + open + '" aria-controls="actsList">' +
+      '<span class="acts-cur"><span class="nav-glyph" aria-hidden="true">' + ticon(route.tab) + '</span><span>' + h(tabLabel(route.tab)) + '</span></span>' +
+      '<span class="acts-more">الأنشطة<svg class="chev" aria-hidden="true"><use href="#i-down"/></svg></span></button>' +
+      '<div class="acts-list" id="actsList"><div class="acts-clip"><div class="acts-inner"><span class="acts-ind" aria-hidden="true"></span>';
     GROUPS.forEach(function (g) {
-      nav += '<p class="nav-group">' + h(g.label) + '</p>';
-      TABS.forEach(function (x) {
-        if (x.group !== g.id || (x.when && !x.when(sc))) return;
-        nav += '<button data-act="go" data-h="' + actHash(sc, x.id) + '"' + (x.id === route.tab ? ' class="active" aria-current="page"' : '') + '>' + h(x.label) + '</button>';
+      var items = TABS.filter(function (x) { return x.group === g.id && (!x.when || x.when(sc)); });
+      if (!items.length) return;
+      nav += '<div class="acts-group" role="group" aria-labelledby="ag-' + g.id + '"><p class="nav-group" id="ag-' + g.id + '">' + h(g.label) + '</p>';
+      items.forEach(function (x) {
+        nav += '<button class="act-item' + (x.id === shown ? ' active' : '') + '" data-act="go" data-tab="' + x.id + '" data-h="' + actHash(sc, x.id) + '"' + (x.id === route.tab ? ' aria-current="page"' : '') + '>' +
+          '<span class="nav-glyph" aria-hidden="true">' + ticon(x.id) + '</span><span class="act-l">' + h(x.label) + '</span></button>';
       });
+      nav += '</div>';
     });
-    nav += '</nav>';
+    nav += '</div></div></div></nav>';
     var p = progressOf(sc);
     var prog = '<div class="progressbox"><strong class="small">تقدّمك في ' + (t ? 'هذه النظرية' : 'الكتاب') + '</strong>' + bar(pct(p.done, p.total), '') +
       '<p>' + h(p.done) + ' من ' + h(p.total) + ' عنصرًا تدريبيًا' + (p.tried ? '، والدقة ' + h(pct(p.ok, p.tried)) + '٪' : '') + '</p></div>';
@@ -729,7 +798,7 @@
   function rerender(keepFocusSel) {
     var y = window.scrollY;
     main.innerHTML = route.page === 'bank' ? bankPage() : route.page === 'about' ? aboutPage() : actPage();
-    if (route.page === 'act') side.innerHTML = sidePanel();
+    if (route.page === 'act') { side.innerHTML = sidePanel(null); placeInd(false); }
     afterRender();
     window.scrollTo(0, y);
     if (keepFocusSel) { var el = main.querySelector(keepFocusSel); if (el) el.focus({ preventScroll: true }); }
@@ -740,6 +809,7 @@
   }
   var ACT = {
     go: function (el) { go(el.getAttribute('data-h')); },
+    actstoggle: function () { setActs(!ACTS.open); },
     bank: function () { if (B) go('#b/' + B.id + '/bank'); },
     src: function (el) { openPage(+el.getAttribute('data-p')); },
     pgstep: function (el) { stepPage(+el.getAttribute('data-d')); },
@@ -812,8 +882,12 @@
   document.addEventListener('toggle', function (e) { var el = e.target; if (el.getAttribute && el.getAttribute('data-fold')) FOLD[el.getAttribute('data-fold')] = el.open; }, true);
   dlg.addEventListener('click', function (e) { if (e.target === dlg) ACT.pgclose(); });
   document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && ACTS.open && !dlg.open) { setActs(false, true); return; }
     if (dlg.open && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) { stepPage(e.key === 'ArrowLeft' ? 1 : -1); e.preventDefault(); }
   });
   window.addEventListener('hashchange', render);
+  var rsz = 0;
+  window.addEventListener('resize', function () { cancelAnimationFrame(rsz); rsz = requestAnimationFrame(function () { placeInd(false); }); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { placeInd(false); });
   render();
 })();

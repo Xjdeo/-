@@ -73,12 +73,20 @@ body.with-side aside{display:flex;flex-direction:column;gap:16px;position:sticky
 .t-num.sm{width:30px;height:30px;font-size:1rem;margin-inline-end:6px;box-shadow:none}
 .ctx-name{font-size:.82rem;color:var(--muted)}
 .ctx strong{font-family:var(--head);font-size:1.12rem;line-height:1.45;color:var(--navy)}
-.acts{display:flex;flex-direction:column;gap:2px}
-.nav-group{margin:.6em 0 .2em;font-size:.78rem;font-weight:600;color:var(--brass-ink);letter-spacing:0}
-.acts button{text-align:start;border:0;background:none;padding:.55em .9em;position:relative}
-.acts button:hover:not(:disabled){background:var(--sunken)}
-.acts button.active{background:var(--tint);font-weight:600;color:var(--navy)}
-.acts button.active:before{content:"";position:absolute;inset-inline-start:0;top:20%;bottom:20%;width:3px;border-radius:3px;background:var(--accent)}
+/* قائمة الأنشطة: رمز لكل نشاط، والنشاط المفتوح كحلي تحته خط غامق ينتقل إليه؛ وتنطوي خلف زر «الأنشطة» على الشاشات الضيقة */
+.acts-toggle{display:none}
+.acts-inner{position:relative;display:flex;flex-direction:column}
+.acts-group{display:flex;flex-direction:column;gap:6px}
+.acts-group+.acts-group{margin-top:10px;padding-top:4px;border-top:1px solid var(--line)}
+.nav-group{margin:.5em 0 0;padding:0 .5em;font-size:.78rem;font-weight:700;color:var(--brass-ink);letter-spacing:0}
+.act-item{display:flex;align-items:center;gap:10px;width:100%;min-height:44px;padding:6px 10px;text-align:start;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--navy);font-weight:600;transition:background-color .26s,color .26s,border-color .26s}
+.act-item:hover:not(:disabled){background:var(--sunken);border-color:var(--brass)}
+.act-item.active,.act-item.active:hover:not(:disabled){background:var(--navy);border-color:var(--navy);color:var(--ivory)}
+.nav-glyph{display:grid;place-items:center;flex:none;width:29px;height:29px;border-radius:8px;background:var(--sunken);color:var(--brass);transition:background-color .26s,color .26s}
+.nav-glyph .tic{width:19px;height:19px}
+.act-item.active .nav-glyph{background:var(--brass-soft);color:var(--navy)}
+.act-l{min-width:0}
+.acts-ind{position:absolute;top:0;left:0;height:4px;border-radius:4px;background:var(--brass-soft);pointer-events:none;opacity:0;z-index:2;transition:transform .3s cubic-bezier(.2,.8,.2,1)}
 .progressbox{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:12px 14px}
 .progressbox p{font-size:.8rem;margin:.5em 0 0;color:var(--muted)}
 
@@ -297,11 +305,16 @@ dialog::backdrop{background:rgba(20,26,38,.55)}
   body.with-side .layout{display:block}
   body.with-side aside{position:static;margin-bottom:10px}
   .progressbox{display:none}
-  .acts{flex-direction:row;overflow-x:auto;gap:6px;padding-bottom:6px;scrollbar-width:thin}
-  .nav-group{display:none}
-  .acts button{white-space:nowrap;border:1px solid var(--line);border-radius:99px;padding:.4em 1em;background:var(--surface)}
-  .acts button.active{background:var(--navy);color:var(--ivory);border-color:var(--navy)}
-  .acts button.active:before{display:none}
+  .acts-toggle{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;min-height:48px;padding:6px 12px;border-radius:12px;background:var(--surface);color:var(--navy);font-weight:600}
+  .acts-cur{display:flex;align-items:center;gap:10px;min-width:0}
+  .acts-more{display:flex;align-items:center;gap:4px;color:var(--brass-ink);font-size:.9rem;white-space:nowrap}
+  .acts-more .chev{width:16px;height:16px;transition:transform .28s ease}
+  .acts.open .acts-more .chev{transform:rotate(180deg)}
+  .acts-list{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .3s ease,visibility 0s linear .3s}
+  .acts.open .acts-list{grid-template-rows:1fr;visibility:visible;transition:grid-template-rows .3s ease,visibility 0s}
+  .acts-clip{overflow:hidden;min-height:0}
+  .acts-inner{margin-top:8px;padding:8px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+  .acts-group+.acts-group{margin-top:8px}
   .ctx{border-bottom:0;padding-bottom:6px}
 }
 @media (max-width:640px){
@@ -320,6 +333,7 @@ dialog::backdrop{background:rgba(20,26,38,.55)}
   .k-hierarchy .lad-step{width:100%}
   .dlg-head strong{width:100%}
 }
+@media (prefers-reduced-motion:reduce){.act-item,.nav-glyph,.acts-ind,.acts-list,.acts.open .acts-list,.acts-more .chev{transition:none!important}}
 @media print{header,aside,.scopebar,.actions,.numgrid,.seg{display:none!important}.panel{box-shadow:none}}
 @media (max-width:1000px){.ctx .ctx-num,.ctx .ctx-name,.ctx strong{display:none}.ctx .back-link{padding-bottom:0}}
 ol{list-style-type:arabic-indic}
