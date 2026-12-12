@@ -71,7 +71,7 @@
     { id: 'card', label: 'بطاقة النظرية', group: 'learn' },
     { id: 'map', label: 'خريطة المفاهيم', group: 'learn' },
     { id: 'stages', label: 'سلّم المراحل', group: 'learn', when: hasStages },
-    { id: 'figures', label: 'الأعلام', group: 'learn', when: function (sc) { return figsOf(sc).length > 0; } },
+    { id: 'figures', label: 'الأعلام والنظريات', group: 'learn', when: function (sc) { return figsOf(sc).length > 0; } },
     { id: 'cases', label: 'المواقف التطبيقية', group: 'train', when: function (sc) { return casesOf(sc).length > 0; } },
     { id: 'practice', label: 'التدريب والتمارين', group: 'train', when: function (sc) { return qsOf(sc).length + exOf(sc).length > 0; } },
     { id: 'which', label: 'أي نظرية؟', group: 'train', when: function (sc) { return sc === 'all' && B.which.length > 0; } }
