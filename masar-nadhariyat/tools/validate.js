@@ -48,6 +48,11 @@ B.questions.forEach(q => {
   if (q.correct == null || q.correct < 0 || q.correct > 3) E(`${w}: correct غير صالح`);
   if (q.near === q.correct) E(`${w}: near يساوي correct`);
   if (!q.why) E(`${w}: لا تعليل`);
+  // تعليل خطأ كل بديل: nearWhy للأقرب، وwrongWhy لكل بديل خاطئ آخر
+  const ww = q.wrongWhy || {};
+  [0, 1, 2, 3].forEach(i => { if (i === q.correct) return; const t = i === q.near ? q.nearWhy : ww[i]; if (!t) E(`${w}: لا تعليل لخطأ البديل ${i}`); });
+  Object.keys(ww).forEach(k => { if (+k === q.correct || +k === q.near || !(+k >= 0 && +k <= 3)) E(`${w}: wrongWhy[${k}] في غير موضعه`); });
+  [q.why, q.nearWhy].concat(Object.values(ww)).forEach(t => { const AD = '٠١٢٣٤٥٦٧٨٩'; ((t || '').match(/ص ([٠-٩]+)/g) || []).forEach(m => { const n = +m.slice(2).replace(/[٠-٩]/g, d => AD.indexOf(d)); if (n < 228 || n > 259) E(`${w}: إحالة إلى صفحة خارج النظريات (${n})`); }); if (((t || '').match(/«/g) || []).length !== ((t || '').match(/»/g) || []).length) E(`${w}: علامات تنصيص غير متوازنة`); });
   chkPage(q.page, w, q.theory); walk(q, w);
 });
 const pos = [0, 0, 0, 0]; B.questions.forEach(q => pos[q.correct]++);
