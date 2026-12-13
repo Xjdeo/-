@@ -1,5 +1,5 @@
 /* مسار النظريات — واجهة خفيفة بلا إطار عمل.
-   المسارات: #library، #about، #b/<كتاب>، #b/<كتاب>/bank، #b/<كتاب>/<نظرية|all>/<نشاط>
+   المسارات: #library، #about، #b/<كتاب>، #b/<كتاب>/<نظرية|all>/<نشاط> (والرابط القديم #b/<كتاب>/bank يُحوَّل إلى #b/<كتاب>/all/bank)
    كل نص تعليمي في books/<id>/data/book.js، ولا يُكتب في هذا الملف. */
 (function () {
   'use strict';
@@ -146,6 +146,7 @@
     { id: 'stages', label: 'سلّم المراحل', group: 'learn', when: hasStages },
     { id: 'figures', label: 'الأعلام والنظريات', group: 'learn', when: function (sc) { return figsOf(sc).length > 0; } },
     { id: 'table', label: 'الجدول الجامع', group: 'learn', when: function (sc) { return sc === 'all'; } },
+    { id: 'bank', label: 'بنك الأسئلة', group: 'train', when: function (sc) { return qsOf(sc).length > 0; } },
     { id: 'cases', label: 'المواقف التطبيقية', group: 'train', when: function (sc) { return casesOf(sc).length > 0; } },
     { id: 'practice', label: 'التدريب والتمارين', group: 'train', when: function (sc) { return qsOf(sc).length + exOf(sc).length > 0; } },
     { id: 'which', label: 'أي نظرية؟', group: 'train', when: function (sc) { return sc === 'all' && B.which.length > 0; } }
@@ -158,6 +159,7 @@
     stages: '<path d="M3 20h4v-4h4v-4h4V8h4V4h2 M3 20h18"/>',
     table: '<rect x="3" y="4.5" width="18" height="15" rx="2"/><path d="M3 9.5h18 M3 14.5h18 M10 4.5v15"/>',
     figures: '<path d="m12 3.5 2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.8l-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"/>',
+    bank: '<rect x="3.5" y="7" width="13.5" height="13.5" rx="2"/><path d="M7.5 3.5h11a2 2 0 0 1 2 2v11 M7 11.5h6.5 M7 15h6.5 M7 18h3.5"/>',
     cases: '<path d="M9 18h6 M10 21h4 M12 3a6 6 0 0 0-3.6 10.8c.7.6 1.1 1.3 1.1 2.2h5c0-.9.4-1.6 1.1-2.2A6 6 0 0 0 12 3z"/>',
     practice: '<circle cx="12" cy="12" r="8.5"/><path d="m8.5 12.2 2.4 2.4 4.6-5"/>',
     which: '<circle cx="12" cy="12" r="8.5"/><path d="M9.7 9.4a2.4 2.4 0 0 1 4.7.7c0 1.6-2.4 2-2.4 3.6 M12 16.6v.4"/>'
@@ -191,7 +193,7 @@
     if (p[0] === 'about') return { page: 'about' };
     if (p[0] === 'b' && p[1]) {
       if (!p[2]) return { page: 'book', book: p[1] };
-      if (p[2] === 'bank') return { page: 'bank', book: p[1] };
+      if (p[2] === 'bank') { history.replaceState(null, '', '#b/' + p[1] + '/all/bank'); return { page: 'act', book: p[1], scope: 'all', tab: 'bank' }; }
       return { page: 'act', book: p[1], scope: p[2], tab: p[3] || 'card' };
     }
     return { page: 'library' };
@@ -213,6 +215,7 @@
       if (route.scope !== 'all' && !TH[route.scope]) { go('#b/' + B.id); return; }
       if (!tabOk(route.scope, route.tab)) { route.tab = 'card'; history.replaceState(null, '', actHash(route.scope, 'card')); }
       bset('last', { scope: route.scope, tab: route.tab });
+      if (route.tab === 'bank') BST.snap = null;
     }
     document.body.classList.toggle('in-book', !!route.book);
     document.body.classList.toggle('with-side', route.page === 'act');
@@ -220,7 +223,6 @@
     if (route.page === 'library') html = libraryPage();
     else if (route.page === 'about') html = aboutPage();
     else if (route.page === 'book') html = bookPage();
-    else if (route.page === 'bank') { BST.snap = null; html = bankPage(); }
     else html = actPage();
     var prev = actsSnap();
     main.innerHTML = html;
@@ -235,12 +237,11 @@
   function titleFor() {
     if (route.page === 'act') return tabLabel(route.tab) + ' — ' + (route.scope === 'all' ? 'كل النظريات' : TH[route.scope].title) + ' — مسار النظريات';
     if (route.page === 'book') return B.title + ' — مسار النظريات';
-    if (route.page === 'bank') return 'بنك الأسئلة — ' + B.title + ' — مسار النظريات';
     if (route.page === 'about') return 'عن الموقع — مسار النظريات';
     return 'مسار النظريات';
   }
   function updateNav() {
-    var cur = route.page === 'bank' ? 'bank' : route.page === 'library' ? 'library' : route.page === 'about' ? 'about' : '';
+    var cur = route.page === 'library' ? 'library' : route.page === 'about' ? 'about' : '';
     document.querySelectorAll('[data-nav]').forEach(function (b) { b.classList.toggle('active', b.getAttribute('data-nav') === cur); });
   }
   var afterFns = [];
@@ -377,7 +378,7 @@
   function actPage() {
     var sc = route.scope, t = TH[sc];
     var head = '<p class="eyebrow">' + h(tabLabel(route.tab)) + '</p><h1>' + h(t ? t.title : 'كل النظريات') + '</h1>' + (t ? alsoIn(t) : '') + scopeBar();
-    var body = ({ card: cardTab, map: mapTab, stages: stagesTab, figures: figuresTab, table: tableTab, cases: casesTab, practice: practiceTab, which: whichTab })[route.tab](sc);
+    var body = ({ card: cardTab, map: mapTab, stages: stagesTab, figures: figuresTab, table: tableTab, bank: bankTab, cases: casesTab, practice: practiceTab, which: whichTab })[route.tab](sc);
     return head + body;
   }
 
@@ -752,19 +753,19 @@
      ثلاث طرائق: جولات من ١٠ (سؤال واحد على الشاشة)، وتدرّب بحرية (شبكة أرقام الأسئلة)، ومراجعة بالإجابات.
      السجل هو سجل «التدريب والتمارين» نفسه (answers)، والمعتبر آخر إجابة لكل سؤال.
      التصفية في الذاكرة، ولقطة الأسئلة المصفّاة لا تتغير بالإجابة حتى تتغير التصفية، فلا يختفي السؤال تحت يد الطالب. */
-  var BST = { t: '', cat: '', status: '', snap: null };
+  var BST = { cat: '', status: '', snap: null };   // النظرية من شريط «النظرية» (route.scope)
   var BPICK = {};   // البديل المختار قبل التحقق
   var RE = {};      // أسئلة طُلبت إعادتها في التدرب الحر
   var BMODES = [['round', 'جولات من ١٠'], ['free', 'تدرّب بحرية'], ['review', 'مراجعة بالإجابات']];
   var BSTATUS = [['', 'جميع الأسئلة'], ['new', 'لم أجب عنها'], ['wrong', 'أخطأت فيها'], ['ok', 'أصبت فيها']];
   function bankUi() { var u = bget('bank', null); return u && typeof u === 'object' ? u : { mode: 'round', cur: null }; }
-  function bankSig() { return [BST.t, BST.cat, BST.status].join('|'); }
+  function bankSig() { return [route.scope, BST.cat, BST.status].join('|'); }
   function statusOk(q, a) { var s = a[q.id]; return !BST.status || (BST.status === 'new' ? !s : BST.status === 'wrong' ? s && !s.ok : s && s.ok); }
   function bankPool() {
     var sig = bankSig();
     if (!BST.snap || BST.snap.sig !== sig) {
       var a = answers();
-      BST.snap = { sig: sig, ids: B.questions.filter(function (q) { return (!BST.t || q.theory === BST.t) && (!BST.cat || q.cat === BST.cat) && statusOk(q, a); }).map(function (q) { return q.id; }) };
+      BST.snap = { sig: sig, ids: qsOf(route.scope).filter(function (q) { return (!BST.cat || q.cat === BST.cat) && statusOk(q, a); }).map(function (q) { return q.id; }) };
     }
     return BST.snap.ids.map(function (id) { return QID[id]; }).filter(Boolean);
   }
@@ -798,26 +799,25 @@
         : '<div class="actions"><button class="primary" data-act="' + o.checkAct + '" data-q="' + q.id + '"' + (o.sel == null ? ' disabled' : '') + '>' + icon('check') + ' تحقق من الإجابة</button>' + (o.sel == null ? '<span class="small">اختر بديلًا أولًا.</span>' : '') + '</div>') +
       '</section>';
   }
-  function bankPage() {
+  function bankTab() {
     var ui = bankUi(), pool = bankPool(), a = answers();
     var mode = ui.mode === 'free' || ui.mode === 'review' ? ui.mode : 'round';
     var seg = '<div class="seg bmodes" role="group" aria-label="طريقة التدريب">' + BMODES.map(function (m) { return '<button class="' + (mode === m[0] ? 'on' : '') + '" aria-pressed="' + (mode === m[0]) + '" data-act="bmode" data-m="' + m[0] + '">' + m[1] + '</button>'; }).join('') + '</div>';
     var cItems = [{ v: '', label: 'كل الفئات', all: true }].concat(Object.keys(B.categories || {}).map(function (k) { return { v: k, label: B.categories[k] }; }));
     var sItems = BSTATUS.map(function (s) { return { v: s[0], label: s[1], all: !s[0] }; });
-    var tools = '<div class="toolbar btools">' + dd({ chg: 'bankt', label: 'النظرية', value: BST.t || '', items: theoryItems('', false) }) +
-      dd({ chg: 'bankc', label: 'الفئة', value: BST.cat || '', items: cItems }) + dd({ chg: 'bankst', label: 'حالة الأسئلة', value: BST.status || '', items: sItems }) + '</div>';
+    var tools = '<div class="toolbar btools">' + dd({ chg: 'bankc', label: 'الفئة', value: BST.cat || '', items: cItems }) + dd({ chg: 'bankst', label: 'حالة الأسئلة', value: BST.status || '', items: sItems }) + '</div>';
     var done = pool.filter(function (q) { return a[q.id]; }), right = done.filter(function (q) { return a[q.id].ok; });
     var count = pool.length ? '<p class="small bcount" aria-live="polite"><strong>' + countWord(pool.length, 'سؤال واحد', 'سؤالان', 'أسئلة', 'سؤالًا') + '</strong> في هذا الاختيار' + (done.length ? '، أجبت عن ' + h(done.length) + '، صحيحها ' + h(right.length) : '') + '.</p>' : '';
     var lead = mode === 'review' ? 'الأسئلة بإجاباتها دفعة واحدة للمراجعة السريعة، ومع كل سؤال تعليل الصواب وسبب خطأ كل بديل.'
       : 'سؤال واحد على الشاشة. اختر بديلًا ثم اضغط «تحقق من الإجابة»، فيظهر التعليل، ومعه سبب خطأ البديل إن أخطأت. والسجل هو سجل «التدريب والتمارين» نفسه، والمعتبر آخر إجابة لكل سؤال.';
     var body = !pool.length ? bankEmpty() : mode === 'round' ? roundView(pool) : mode === 'free' ? freeView(pool, ui) : pool.map(function (q, i) { return reviewItem(q, { num: i + 1, pick: a[q.id] ? a[q.id].c : null, practice: true }); }).join('');
-    return '<p class="eyebrow">' + h(B.title) + '</p><h1>بنك الأسئلة</h1><p class="small lead">' + lead + '</p>' + seg + tools + count + body;
+    return '<p class="small lead">' + lead + '</p>' + seg + tools + count + body;
   }
   function bankEmpty() {
     var msg = BST.status === 'wrong' ? 'لا أسئلة أخطأت فيها في هذا الاختيار. والمعتبر آخر إجابة لك عن السؤال.'
       : BST.status === 'new' ? 'أجبت عن كل أسئلة هذا الاختيار. اختر «جميع الأسئلة» لمراجعتها.'
       : BST.status === 'ok' ? 'لا أسئلة أصبت فيها في هذا الاختيار بعد.'
-      : 'لا أسئلة تجمع هذه النظرية وهذه الفئة. جرّب «كل الفئات».';
+      : 'لا أسئلة من هذه الفئة في هذا النطاق. جرّب «كل الفئات».';
     return '<div class="panel empty-box"><p>' + msg + '</p><button data-act="bclear">اعرض جميع الأسئلة</button></div>';
   }
   /* — الجولات — */
@@ -918,7 +918,7 @@
   /* ———— الأحداث ———— */
   function rerender(keepFocusSel) {
     var y = window.scrollY;
-    main.innerHTML = route.page === 'bank' ? bankPage() : route.page === 'about' ? aboutPage() : actPage();
+    main.innerHTML = route.page === 'about' ? aboutPage() : actPage();
     if (route.page === 'act') side.innerHTML = sidePanel(null);
     afterRender();
     window.scrollTo(0, y);
@@ -931,7 +931,6 @@
   var ACT = {
     go: function (el) { go(el.getAttribute('data-h')); },
     actstoggle: function () { setActs(!ACTS.open); },
-    bank: function () { if (B) go('#b/' + B.id + '/bank'); },
     src: function (el) { openPage(+el.getAttribute('data-p')); },
     pgstep: function (el) { stepPage(+el.getAttribute('data-d')); },
     pgclose: function () { if (dlg.close) dlg.close(); else dlg.removeAttribute('open'); },
@@ -969,7 +968,7 @@
     dreset: function (el) { drState(findDrill(el.getAttribute('data-x')), true); rerender(); },
     bmode: function (el) { var u = bankUi(); u.mode = el.getAttribute('data-m'); bset('bank', u); rerender(); },
     bpick: function (el) { BPICK[el.getAttribute('data-q')] = +el.getAttribute('data-i'); rerender(); },
-    bclear: function () { BST.t = ''; BST.cat = ''; BST.status = ''; rerender(); },
+    bclear: function () { BST.cat = ''; BST.status = ''; rerender(); },
     rcheck: function (el) {
       var id = el.getAttribute('data-q'), q = QID[id], p = BPICK[id], r = bget('bankround', null);
       if (p == null || !q || !r) return;
@@ -991,7 +990,6 @@
     scope: function (el) { go(actHash(el.value, route.tab)); },
     selftest: function (el) { bset('selftest', el.checked); OPENED = {}; rerender(); },
     mpick: function (el) { var x = findDrill(el.getAttribute('data-x')), s = drState(x); if (el.value) s.picks[+el.getAttribute('data-i')] = el.value; else delete s.picks[+el.getAttribute('data-i')]; rerender('[data-drill="' + x.id + '"] .dd[data-i="' + el.getAttribute('data-i') + '"] .dd-btn'); },
-    bankt: function (el) { BST.t = el.value; rerender('.dd[data-dd="bankt"] .dd-btn'); },
     bankc: function (el) { BST.cat = el.value; rerender('.dd[data-dd="bankc"] .dd-btn'); },
     bankst: function (el) { BST.status = el.value; rerender('.dd[data-dd="bankst"] .dd-btn'); }
   };

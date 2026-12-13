@@ -85,8 +85,8 @@ const shots = process.argv[2] === 'shots';
     ck(await p.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1), w + ' overflow match');
     await shot(p, `dd_match_checked_${w}.png`);
     // bank
-    await p.goto(base + '#b/nomow/bank'); await p.waitForTimeout(400);
-    ck((await p.$$('.btools .dd')).length === 3, w + ' bank dds');
+    await p.goto(base + '#b/nomow/all/bank'); await p.waitForTimeout(400);
+    ck((await p.$$('.btools .dd')).length === 2 && (await p.$$('.scopebar .dd')).length === 1, w + ' bank dds');
     await p.click('.dd[data-dd="bankc"] .dd-btn'); await p.waitForTimeout(100);
     const cn = await p.$$eval('.dd[data-dd="bankc"] .dd-opt', a => a.map(x => x.querySelector('.dd-n').textContent + ' ' + x.querySelector('.dd-l').textContent));
     ck(cn[0].startsWith('ك') && cn[1].startsWith('١') && cn.length === 6, w + ' cat list ' + cn);

@@ -12,8 +12,8 @@ const base = process.argv[2] || 'http://localhost:8090/';
     const errs = []; p.on('pageerror', e => errs.push(e.message)); p.on('console', m => { if (m.type() === 'error') errs.push(m.text()); });
     await p.goto(base + '#b/nomow'); await p.waitForTimeout(300);
     const theories = await p.evaluate(() => MT.books.nomow.theories.map(t => t.id));
-    const tabs = ['card', 'map', 'stages', 'figures', 'table', 'cases', 'practice', 'which'];
-    const routes = ['#library', '#about', '#b/nomow', '#b/nomow/bank'];
+    const tabs = ['card', 'map', 'stages', 'figures', 'table', 'bank', 'cases', 'practice', 'which'];
+    const routes = ['#library', '#about', '#b/nomow'];
     ['all'].concat(theories).forEach(t => tabs.forEach(tab => routes.push(`#b/nomow/${t}/${tab}`)));
     for (const r of routes) {
       await p.goto(base + r); await p.waitForTimeout(80);
@@ -22,6 +22,10 @@ const base = process.argv[2] || 'http://localhost:8090/';
       const hidden = await p.evaluate(() => location.hash);
       if (hidden !== r && !/\/card$/.test(hidden)) FAIL(`${width} ${r}: انتقل إلى ${hidden}`);
     }
+    // الرابط القديم لبنك الأسئلة يُحوَّل إلى النشاط في «كل النظريات»، ولا زر له في الترويسة
+    await p.goto(base + '#b/nomow/bank'); await p.waitForTimeout(120);
+    if (await p.evaluate(() => location.hash) !== '#b/nomow/all/bank') FAIL(`${width} #b/nomow/bank: لم يُحوَّل`);
+    if (await p.$('header [data-nav="bank"], header [data-act="bank"]')) FAIL(`${width}: زر البنك باقٍ في الترويسة`);
     if (errs.length) FAIL(`${width}: أخطاء في الصفحة: ${errs.slice(0, 5).join(' | ')}`);
     await p.close();
   }

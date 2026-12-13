@@ -1,4 +1,4 @@
-// اختبار بنك الأسئلة الجديد: الجولات، والتدرب الحر، والمراجعة، والتصفية، والتعليلات
+// اختبار بنك الأسئلة (نشاط في قائمة الأنشطة): الجولات، والتدرب الحر، والمراجعة، والتصفية، والتعليلات
 const { chromium } = require('playwright');
 async function pickDd(p, key, v) { await p.click(`.dd[data-dd="${key}"] .dd-btn`); await p.click(`.dd[data-dd="${key}"] .dd-opt[data-v="${v}"]`); await p.waitForTimeout(420); }
 const SHOT = process.argv[2] || '';
@@ -12,7 +12,14 @@ const norm = s => s.replace(/\s+/g, ' ').trim();
   const p = await b.newPage({ viewport: { width: 1280, height: 900 } });
   p.on('pageerror', e => errs.push(e.message));
   await p.goto((process.env.BASE || 'http://localhost:8090/') + '#b/nomow/bank'); await p.waitForTimeout(300);
+  ok(await p.evaluate(() => location.hash) === '#b/nomow/all/bank', 'old route redirects to all/bank');
   await p.evaluate(() => localStorage.clear()); await p.reload(); await p.waitForTimeout(300);
+  // — مكانه في قائمة الأنشطة: أول «تدرّب»، برمزه، وهو النشاط المفتوح —
+  const trainTabs = await p.$$eval('#ag-train + .act-item, .acts-group[aria-labelledby="ag-train"] .act-item', x => x.map(e => e.dataset.tab));
+  ok(trainTabs[0] === 'bank', 'bank first in train group ' + trainTabs);
+  ok(await p.$eval('.act-item[data-tab="bank"]', e => e.classList.contains('active') && e.getAttribute('aria-current') === 'page' && !!e.querySelector('svg.tic rect')), 'bank item active with icon');
+  ok(norm(await p.$eval('main .eyebrow', e => e.textContent)) === 'بنك الأسئلة' && norm(await p.$eval('main h1', e => e.textContent)) === 'كل النظريات', 'bank head');
+  ok(!(await p.$('.dd[data-dd="bankt"]')) && !!(await p.$('.scopebar .dd[data-dd="scope"]')), 'theory comes from scope bar');
   const qOf = async () => { const t = norm(await p.$eval('.bq .qtext', e => e.textContent)); return QS.find(q => norm(q.q.replace(/[0-9]/g, d => '٠١٢٣٤٥٦٧٨٩'[d])) === t); };
   // — الجولة —
   ok((await p.$$eval('.bmodes button', x => x.length)) === 3, 'three modes');
@@ -71,10 +78,12 @@ const norm = s => s.replace(/\s+/g, ' ').trim();
   q = await qOf(); ok(await p.$('[data-act="fretry"]'), 'wrong item shows old answer with retry'); await p.click('[data-act="fretry"]'); await p.waitForTimeout(40);
   await p.click(`.bq .opt[data-i="${q.correct}"]`); await p.click('[data-act="fcheck"]'); await p.waitForTimeout(60);
   ok(await p.$('.bq .fb'), 'feedback stays in wrong filter');
-  await pickDd(p, 'bankst', ''); await pickDd(p, 'bankt', 'attachment');
+  await pickDd(p, 'bankst', ''); await pickDd(p, 'scope', 'attachment');
+  ok(await p.evaluate(() => location.hash) === '#b/nomow/attachment/bank', 'scope bar moves bank to theory');
   ok((await p.$$eval('.numgrid .num', x => x.length)) === QS.filter(x => x.theory === 'attachment').length, 'theory filter');
+  ok(await p.$eval('.act-item[data-tab="bank"]', e => e.classList.contains('active')), 'bank item active in theory scope');
   // — المراجعة —
-  await pickDd(p, 'bankt', ''); await p.click('[data-act="bmode"][data-m="review"]'); await p.waitForTimeout(80);
+  await pickDd(p, 'scope', 'all'); await p.click('[data-act="bmode"][data-m="review"]'); await p.waitForTimeout(80);
   ok((await p.$$eval('.review', x => x.length)) === QS.length, 'review lists all');
   ok((await p.$$eval('.review details.why-more', x => x.length)) === QS.length, 'review has other-options details');
   if (SHOT) { await p.evaluate(() => document.querySelectorAll('.review details')[0].open = true); await p.screenshot({ path: OUT + 'bank_review_1280.png' }); }
@@ -91,7 +100,7 @@ const norm = s => s.replace(/\s+/g, ' ').trim();
   // — الهاتف —
   const m = await b.newPage({ viewport: { width: 390, height: 844 }, deviceScaleFactor: SHOT ? 2 : 1 });
   m.on('pageerror', e => errs.push(e.message));
-  await m.goto((process.env.BASE || 'http://localhost:8090/') + '#b/nomow/bank'); await m.waitForTimeout(300);
+  await m.goto((process.env.BASE || 'http://localhost:8090/') + '#b/nomow/all/bank'); await m.waitForTimeout(300);
   await m.evaluate(() => { localStorage.removeItem('mt:nomow:bankround'); }); await m.reload(); await m.waitForTimeout(300);
   const t2 = norm(await m.$eval('.bq .qtext', e => e.textContent)); q = QS.find(x => norm(x.q.replace(/[0-9]/g, d => '٠١٢٣٤٥٦٧٨٩'[d])) === t2);
   await m.click(`.bq .opt[data-i="${(q.correct + 1) % 4}"]`); await m.click('[data-act="rcheck"]'); await m.waitForTimeout(80);
