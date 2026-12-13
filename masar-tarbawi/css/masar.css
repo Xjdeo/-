@@ -1362,3 +1362,30 @@ body.in-book .lib-only{display:none!important}
 @media print{.start-path{display:none}}
 .course-hero .bank-cta{display:inline-flex;align-items:center;gap:10px;flex-wrap:wrap}
 .course-hero .bank-hint{font-size:.88rem;color:rgba(249,247,241,.82)}
+
+/* التمييز بين المستويات في الخلاصة والخرائط والجداول */
+.tpath{font-size:.82rem;color:var(--brass);margin:2px 0 4px;font-family:var(--ui)}
+.lvlist{margin:6px 0}
+.lvn{display:flex;gap:10px;align-items:flex-start}
+.lvn p{margin:0;flex:1}
+.lvn.lv1{border-inline-start:4px solid var(--navy);background:var(--sunken);padding:7px 10px;margin:10px 0 4px;border-radius:6px}
+.lvn.lv2{border-inline-start:2px solid var(--brass-soft);padding:3px 10px;margin:3px 30px 3px 0;margin-inline:30px 0}
+.lvn.lv3{padding:1px 6px;margin-inline:62px 0;font-size:.94em}
+.lvm{flex:none;font-weight:700;font-family:var(--ui);line-height:1.5;margin-top:3px}
+.lvm1{background:var(--navy);color:#fff;font-size:.78rem;border-radius:4px;padding:0 7px}
+.lvm2{min-width:22px;height:22px;border:1.5px solid var(--brass);color:var(--brass);border-radius:11px;font-size:.74rem;display:inline-flex;align-items:center;justify-content:center;padding:0 4px}
+.lvm3{color:var(--muted)}
+.lvm.sym.lvm1{font-size:.7rem}
+.branch .lvm{margin:0 0 0 6px;margin-inline:0 6px;display:inline-flex;vertical-align:middle}
+.branch.lv1{border-inline-start:4px solid var(--navy)}
+.branch.lv2{border-inline-start:2px solid var(--brass-soft);background:var(--paper)}
+.branch.lv3{border-inline-start:1px dashed var(--muted);background:var(--paper)}
+.branch small.under{color:var(--brass)}
+tr.rlv1>*{background:var(--sunken)!important;font-weight:700}
+tr.rlv1>th{border-inline-start:4px solid var(--navy)}
+tr.rlv2>th{padding-inline-start:28px!important;color:var(--brass)!important}
+tr.rlv3>th{padding-inline-start:48px!important;color:var(--muted)!important;font-size:.92rem!important}
+@media print{
+ .lvn.lv1,tr.rlv1>*{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ .lvn p{font-size:11pt!important}
+}

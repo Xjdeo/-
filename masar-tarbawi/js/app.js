@@ -41,7 +41,14 @@ const tPages = t => t.label ? t.label : t.from === t.to ? AR(t.from) : AR(t.from
 const qCountLabel = n => n === 0 ? 'لا أسئلة' : n === 1 ? 'سؤال واحد' : n === 2 ? 'سؤالان' : AR(n) + ' أسئلة';
 const countQ = n => n === 1 ? 'سؤال واحد' : n === 2 ? 'سؤالان' : n >= 3 && n <= 10 ? AR(n) + ' أسئلة' : AR(n) + ' سؤالًا';
 const qText = t => esc(t).replace(/\*([^*]+)\*/g, '<strong class="neg">$1</strong>');
-const nPage = n => n[3] ? AR(n[2]) + '–' + AR(n[3]) : AR(n[2]);
+const nPage = n => typeof n[3] === 'number' ? AR(n[2]) + '–' + AR(n[3]) : AR(n[2]);
+/* مستوى العقدة وترقيم المؤلف: كائن اختياري في آخر العقدة {lv:1|2|3, m:'أولًا'} */
+const nMeta = n => { const x = n[n.length - 1]; return x && typeof x === 'object' ? x : {}; };
+const nLv = n => nMeta(n).lv || 1;
+const LV_SYM = ['', '■', '●', '–'];
+const nMark = n => { const m = nMeta(n).m; return `<span class="lvm lvm${nLv(n)}${m ? '' : ' sym'}" aria-hidden="${m ? 'false' : 'true'}">${esc(m || LV_SYM[nLv(n)])}</span>`; };
+const nParent = (nodes, i) => { const l = nLv(nodes[i]); for (let k = i - 1; k >= 0; k--) if (nLv(nodes[k]) < l) return nodes[k]; return null; };
+const tPath = t => t.path ? `<div class="tpath">${esc(t.path)}</div>` : '';
 const nForm = (one, two, few, many) => n => n === 1 ? one : n === 2 ? two : n >= 3 && n <= 10 ? AR(n) + ' ' + few : AR(n) + ' ' + many;
 const countTopics = nForm('محور واحد', 'محوران', 'محاور', 'محورًا');
 const countCmp = nForm('مقارنة واحدة', 'مقارنتان', 'مقارنات', 'مقارنة');
@@ -1021,9 +1028,9 @@ function mapsView(u) {
   $('#main').innerHTML = head('خريطة تفاعلية، ' + AR(ti + 1) + ' من ' + AR(u.topics.length) + (u.isAll ? '، ' + tu.name : ''), 'خرائط ' + scopeName(u), 'اختر محورًا ثم اضغط فروعه لقراءة الشرح. حاول إعادة بناء الخريطة من ذاكرتك بعد قراءتها.') +
   `<div class="toolbar"><select class="topic-pick" aria-label="اختر محور الخريطة" onchange="M.mapTopic(+this.value)">${opts}</select>${srcBtn(t.from)}</div>
   <div class="panel"><div class="small">${u.isAll ? tu.name + ': ' + esc(tu.title) + ' · ' : ''}المذكرة ص ${tPages(t)}</div><p>${esc(t.intro)}</p>
-   <div class="maproot"><strong>${esc(t.title)}</strong></div>
-   <div class="branches">${t.nodes.map((n, i) => `<button class="branch" aria-expanded="${b === i}" aria-controls="branchdetail" onclick="M.mapBranch(${i})"><span>${esc(n[0])}</span><small>${b === i ? 'الفرع مفتوح' : 'اضغط لقراءة العلاقة والشرح'} ←</small></button>`).join('')}</div>
-   ${b >= 0 ? `<div class="detail" id="branchdetail" tabindex="-1"><h3>${esc(t.nodes[b][0])}</h3><p>${esc(t.nodes[b][1])}</p><div class="src-row">${srcBtn(t.nodes[b][2], 'راجع الأصل · ص ' + nPage(t.nodes[b]))}</div></div>` : '<p class="small" style="text-align:center;margin-top:20px" id="branchdetail">تتفرع الفكرة الرئيسة إلى المفاهيم المرتبطة بها</p>'}
+   ${tPath(t)}<div class="maproot"><strong>${esc(t.title)}</strong></div>
+   <div class="branches">${t.nodes.map((n, i) => `<button class="branch lv${nLv(n)}" aria-expanded="${b === i}" aria-controls="branchdetail" onclick="M.mapBranch(${i})"><span>${nMark(n)}${esc(n[0])}</span>${nParent(t.nodes, i) ? `<small class="under">فرع من: ${esc(nParent(t.nodes, i)[0])}</small>` : ''}<small>${b === i ? 'الفرع مفتوح' : 'اضغط لقراءة العلاقة والشرح'} ←</small></button>`).join('')}</div>
+   ${b >= 0 ? `<div class="detail" id="branchdetail" tabindex="-1">${nParent(t.nodes, b) ? `<div class="tpath">فرع من: ${esc(nParent(t.nodes, b)[0])}</div>` : ''}<h3>${esc(t.nodes[b][0])}</h3><p>${esc(t.nodes[b][1])}</p><div class="src-row">${srcBtn(t.nodes[b][2], 'راجع الأصل · ص ' + nPage(t.nodes[b]))}</div></div>` : '<p class="small" style="text-align:center;margin-top:20px" id="branchdetail">تتفرع الفكرة الرئيسة إلى المفاهيم المرتبطة بها</p>'}
    <div class="note">مفتاح الاسترجاع: ${esc(t.key)}</div></div>
   <div class="actions nav-row"><button class="has-ic" data-ic="prev" ${prevT ? '' : 'disabled'} onclick="M.mapTopic(${ti - 1})">${ic('prev')}المحور السابق</button><button class="primary has-ic" data-ic="next" ${nextT ? '' : 'disabled'} onclick="M.mapTopic(${ti + 1})">المحور التالي${ic('next')}</button>
    <button ${nq ? '' : 'disabled'} onclick="M.practiceTopic('${u.id}','${t.unitId}:${t.idx}')">تدرّب على أسئلة هذا المحور${nq ? ' (' + AR(nq) + ')' : ''}</button></div>
@@ -1033,7 +1040,7 @@ function mapsView(u) {
 /* ---------- المقارنات ---------- */
 let cmpState = {};
 function tableHtml(c) {
-  return `<div class="panel scroll"><table><caption class="sr-only">${esc(c.title)}</caption><thead><tr>${c.headings.map(h => `<th scope="col">${esc(h)}</th>`).join('')}</tr></thead><tbody>${c.rows.map(r => `<tr>${r.map((x, i) => i === 0 ? `<th scope="row" style="background:none;border-bottom:1px solid var(--line);font-family:var(--read);font-size:1rem;color:var(--navy)">${esc(x)}</th>` : `<td>${esc(x)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+  return `<div class="panel scroll"><table><caption class="sr-only">${esc(c.title)}</caption><thead><tr>${c.headings.map(h => `<th scope="col">${esc(h)}</th>`).join('')}</tr></thead><tbody>${c.rows.map((r, ri) => `<tr class="${c.lv ? 'rlv' + (c.lv[ri] || 1) : ''}">${r.map((x, i) => i === 0 ? `<th scope="row" style="background:none;border-bottom:1px solid var(--line);font-family:var(--read);font-size:1rem;color:var(--navy)">${esc(x)}</th>` : `<td>${esc(x)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
 }
 function compareView(u) {
   const key = cmpState[u.id] && u.comparisons.some(c => c.key === cmpState[u.id]) ? cmpState[u.id] : u.comparisons[0].key;
@@ -1079,7 +1086,7 @@ function figuresView() {
 /* ---------- الخلاصة ---------- */
 function summaryBlocks(u, hl) {
   return `${u.note ? `<div class="note">${esc(u.note)}</div>` : ''}
-  ${u.topics.map(t => `<section class="panel"><div class="small">ص ${tPages(t)}</div><${hl}>${esc(t.title)}</${hl}><p>${esc(t.intro)}</p>${t.nodes.map(n => `<p><strong>${esc(n[0])}:</strong> ${esc(n[1])} <span class="node-page">(ص ${nPage(n)})</span></p>`).join('')}<p class="small">مفتاح الاسترجاع: ${esc(t.key)}</p>${srcBtn(t.from)}</section>`).join('')}
+  ${u.topics.map(t => `<section class="panel"><div class="small">ص ${tPages(t)}</div>${tPath(t)}<${hl}>${esc(t.title)}</${hl}><p>${esc(t.intro)}</p><div class="lvlist">${t.nodes.map(n => `<div class="lvn lv${nLv(n)}">${nMark(n)}<p><strong>${esc(n[0])}:</strong> ${esc(n[1])} <span class="node-page">(ص ${nPage(n)})</span></p></div>`).join('')}</div><p class="small">مفتاح الاسترجاع: ${esc(t.key)}</p>${srcBtn(t.from)}</section>`).join('')}
   <div class="sectionhead"><${hl}>جداول المقارنة${hl === 'h3' ? ' · ' + u.name : ''}</${hl}></div>
   ${u.comparisons.map(c => `<h3 style="margin-top:18px">${esc(c.title)} <span class="small">(${esc(c.ref)})</span></h3>${tableHtml(c)}${c.note ? `<p class="tbl-note">${esc(c.note)}</p>` : ''}`).join('')}`;
 }
