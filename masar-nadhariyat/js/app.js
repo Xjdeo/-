@@ -19,8 +19,14 @@
   function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
   function src(p) { return p ? '<button class="sourcebtn" data-act="src" data-p="' + p + '" title="راجع الأصل">' + pg(p) + '</button>' : ''; }
   function srcs(list) { var seen = {}; return list.filter(function (p) { if (!p || seen[p]) return false; seen[p] = 1; return true; }).map(src).join(' '); }
-  var LETTERS = ['أ', 'ب', 'ج', 'د', 'هـ', 'و', 'ز'];
+  var LETTERS = ['أ', 'ب', 'ج', 'د', 'هـ', 'و', 'ز', 'ح', 'ط', 'ي'];   // بالترتيب الأبجدي؛ ولمواقف غاردنر ثمانية بدائل
   function countWord(n, one, two, few, many) { return n === 1 ? one : n === 2 ? two : (n >= 3 && n <= 10 ? ar(n) + ' ' + few : ar(n) + ' ' + many); }
+  // كلمة المصدر في الكتاب المفتوح (meta.srcWord): «المذكرة» افتراضًا، و«الكتاب» في «نظريات الذكاء»؛ وswV يختار الفعل بحسب تأنيثها
+  function SW() { return (B && B.srcWord) || 'المذكرة'; }
+  function swV(fem, masc) { return /ة$/.test(SW()) ? fem : masc; }
+  // «النظريات العشر» و«النظريات الإحدى عشرة» بحسب عدد نظريات الكتاب
+  var ALLW = { 3: 'الثلاث', 4: 'الأربع', 5: 'الخمس', 6: 'الست', 7: 'السبع', 8: 'الثماني', 9: 'التسع', 10: 'العشر', 11: 'الإحدى عشرة', 12: 'الاثنتا عشرة' };
+  function allTheoriesWord(n) { return n === 2 ? 'النظريتان' : ALLW[n] ? 'النظريات ' + ALLW[n] : 'النظريات كلها'; }
 
   /* ———— القوائم المنسدلة: عناصرها مرقمة، والمختار ذهبي بعلامة صح تنتقل إليه عند كل اختيار ———— */
   // o: { chg: مفتاح في CHG، data: سمات data-*، label، value، placeholder، disabled،
@@ -255,7 +261,7 @@
     var last = store.get('lastBook', null);
     var out = '<section class="hero lib-hero"><svg class="hero-branch" aria-hidden="true"><use href="#i-branch"/></svg>' +
       '<p class="eyebrow">مسار النظريات</p><h1>النظريات وأعلامها، كتابًا كتابًا</h1>' +
-      '<p>كل كتاب هنا مجموعة نظريات من مذكرة مقرر، ولكل نظرية أنشطتها: بطاقتها، وخريطة مفاهيمها، ومراحلها، وأعلامها، ومواقفها التطبيقية، وتدريبها.</p></section>';
+      '<p>كل كتاب هنا مجموعة نظريات من مذكرة مقرر أو فصل من كتابه، ولكل نظرية أنشطتها: بطاقتها، وخريطة مفاهيمها، ومراحلها، وأعلامها، ومواقفها التطبيقية، وتدريبها.</p></section>';
     order.forEach(function (s) {
       out += '<h2 class="shelf-title">' + h(s) + '</h2><div class="books">';
       shelves[s].forEach(function (b) {
@@ -280,6 +286,7 @@
       '<p>' + h(B.intro) + '</p>' +
       '<div class="actions">' + resume + '<button data-act="go" data-h="' + actHash('all', 'card') + '">كل النظريات معًا</button></div>' +
       '<div class="stats"><span><strong>' + h(nT) + '</strong>نظرية</span><span><strong>' + h(nQ) + '</strong>سؤالًا</span><span><strong>' + h(B.exercises.length) + '</strong>تمرينًا</span><span><strong>' + h(B.cases.length) + '</strong>موقفًا</span><span>' + h(B.source.pagesLabel) + '</span></div></section>';
+    out += prefaceBox();
     out += '<div class="sectionhead"><h2>النظريات</h2><span class="small">اختر نظرية لتفتح أنشطتها</span></div><ol class="theory-list">';
     B.theories.forEach(function (t) {
       var p = progressOf(t.id);
@@ -291,8 +298,28 @@
         '</button></li>';
     });
     out += '</ol>';
-    out += '<p class="small foot-note">الحالة: ' + h(B.status) + '. المحتوى من نص المذكرة وحده، ولكل عنصر زر يفتح صفحته في الأصل.</p>';
+    out += '<p class="small foot-note">الحالة: ' + h(B.status) + '. المحتوى من نص ' + h(SW()) + ' وحده، ولكل عنصر زر يفتح صفحته في الأصل.</p>';
     return out;
+  }
+  // المدخل (B.preface): لوحة مطوية فوق قائمة النظريات، بأقسامها ونص المصدر وأزرار صفحاته
+  function prefaceBox() {
+    var P = B.preface;
+    if (!P || !P.sections || !P.sections.length) return '';
+    // نطاق الصفحات في الرأس: تُدمج نطاقات الأقسام المتصلة («ص ١٥٥–١٥٧ و١٨٤–١٨٦»)
+    var runs = [];
+    P.sections.map(function (s) { return [s.from, s.to]; }).sort(function (a, b) { return a[0] - b[0]; }).forEach(function (r) {
+      var last = runs[runs.length - 1];
+      if (last && r[0] <= last[1] + 1) last[1] = Math.max(last[1], r[1]); else runs.push(r.slice());
+    });
+    var pages = runs.map(function (r, i) { var s = r[0] === r[1] ? ar(r[0]) : ar(r[0]) + '⁠–⁠' + ar(r[1]); return (i ? 'و' : 'ص ') + s; }).join(' ');
+    var secs = P.sections.map(function (s) {
+      return '<section class="pre-sec"><div class="map-head"><h3>' + h(s.title) + '</h3><span class="small">' + h(range(s.from, s.to)) + '</span></div><ul class="pre-items">' +
+        s.items.map(function (x) {
+          return '<li>' + (x.label ? '<strong class="pre-l">' + ltrParen(h(x.label)) + '</strong>' : '') + '<p class="q-text">' + ltrParen(h(x.text)) + ' ' + (x.pages ? srcs(x.pages) : src(x.page)) + '</p></li>';
+        }).join('') + '</ul></section>';
+    }).join('');
+    return '<details class="panel preface"' + fold('pre:' + B.id) + '><summary><span class="pre-t">' + h(P.title) + '</span><span class="small fold-pg">' + h(pages) + '</span></summary>' +
+      '<div class="pre-body">' + secs + '</div></details>';
   }
 
   /* ———— الشريط الجانبي ———— */
@@ -332,8 +359,9 @@
   }
   function sidePanel(prev) {
     var sc = route.scope, t = TH[sc];
-    var head = '<div class="ctx"><button class="back-link" data-act="go" data-h="#b/' + B.id + '">' + h(B.title) + '</button>' +
-      (t ? '<span class="ctx-num' + hue(t) + '">' + h(t.n) + '</span><span class="ctx-name">' + h(t.ordinal) + '</span><strong>' + h(t.title) + '</strong>'
+    // ترتيب النظرية («أولًا»…) يظهر حيث يرقّم المصدر النظريات، وإلا فلا خانة له
+    var head = '<div class="ctx' + (t && !t.ordinal ? ' no-ord' : '') + '"><button class="back-link" data-act="go" data-h="#b/' + B.id + '">' + h(B.title) + '</button>' +
+      (t ? '<span class="ctx-num' + hue(t) + '">' + h(t.n) + '</span>' + (t.ordinal ? '<span class="ctx-name">' + h(t.ordinal) + '</span>' : '') + '<strong>' + h(t.title) + '</strong>'
          : '<span class="ctx-num all">ك</span><span class="ctx-name">النطاق</span><strong>كل النظريات</strong>') + '</div>';
     // prev: حال القائمة قبل الانتقال (النشاط الذي كان مفتوحًا، وهل كانت القائمة مفتوحة) ليتحرك اللون منه إلى الجديد ثم تنغلق
     var open = prev ? prev.open : ACTS.open;
@@ -415,7 +443,7 @@
       out += '<section class="card-sec">' + secH('def', 'التعريف') + '<div class="def-box">' + selfBlock(t.id + ':def', quote(c.definition) + (c.focus ? '<div class="def-focus"><p class="label">ما تركز عليه</p>' + quote(c.focus) + '</div>' : '')) + '</div></section>';
     }
     if (c.founders && c.founders.length) {
-      out += '<section class="card-sec">' + secH('who', c.founders.length > 1 ? 'الرواد' : 'الرائد') + '<ul class="founders">' + c.founders.map(function (f) {
+      out += '<section class="card-sec">' + secH('who', foundersLabel(c.founders)) + '<ul class="founders">' + c.founders.map(function (f) {
         var fig = (t.figures || []).filter(function (x) { return x.name === f.name; })[0];
         return '<li class="founder"><strong class="f-name">' + h(f.name) + '</strong>' + (f.latin ? '<span class="latin" dir="ltr">' + esc(f.latin) + '</span>' : '') + (fig && fig.dates ? '<span class="f-dates">' + h(fig.dates) + '</span>' : '') + (f.role ? '<span class="small f-role">' + h(f.role) + '</span>' : '') + '<span class="f-src">' + src(f.page) + '</span></li>';
       }).join('') + '</ul></section>';
@@ -430,11 +458,17 @@
         '</ol><button class="row-link" data-act="go" data-h="' + actHash(t.id, 'stages') + '">افتح سلّم المراحل</button></section>';
     }
     if (c.applications && c.applications.length) {
-      out += '<section class="card-sec">' + secH('apps', 'التطبيقات التربوية') + '<ol class="apps">' + c.applications.map(function (x, i) {
+      out += '<section class="card-sec">' + secH('apps', B.appsTitle || 'التطبيقات التربوية') + '<ol class="apps">' + c.applications.map(function (x, i) {
         return '<li class="app"><span class="app-n" aria-hidden="true">' + h(i + 1) + '</span><div class="app-b"><strong>' + h(x.title) + '</strong>' + selfBlock(t.id + ':a' + i, '<p class="q-text">' + h(x.text) + ' ' + src(x.page) + '</p>') + '</div></li>';
       }).join('') + '</ol></section>';
     }
     return out || '<p class="muted">لم تُجهَّز بطاقة هذه النظرية بعد.</p>';
+  }
+  // «الرائد» أو «الرائدان» أو «الرواد»: المدخل المزدوج (اسمه اللاتيني فيه «&»، مثل «Mayer & Salovey») يُعدّ اثنين
+  function foundersLabel(fs) {
+    fs = fs || [];
+    if (fs.length > 1) return 'الرواد';
+    return fs.length && /&/.test(fs[0].latin || '') ? 'الرائدان' : 'الرائد';
   }
   function selfCount(sc) {
     var s = selfState(), n = 0, k = 0;
@@ -478,8 +512,12 @@
         (tp.intro ? '<p class="map-intro">' + h(tp.intro) + '</p>' : '') + '<div class="nodes">' +
         tp.nodes.map(function (n, ni) { return '<button class="node' + (sel === ni ? ' on' : '') + '" data-act="node" data-k="' + key + '" data-i="' + ni + '" aria-expanded="' + (sel === ni) + '">' + h(n[0]) + '</button>'; }).join('') + '</div>';
       if (sel != null && tp.nodes[sel]) { var n = tp.nodes[sel]; out += '<div class="node-detail"><strong>' + h(n[0]) + '</strong><p>' + h(n[1]) + '</p><div class="srcs">' + srcs(n.slice(2)) + '</div></div>'; }
+      out += (t.images || []).filter(function (im) { return im.topic === ti; }).map(figImg).join('');
       out += '</section>';
     });
+    // شكل لا موضوع له في الخريطة يظهر بعد موضوعاتها
+    var nt = (t.topics || []).length, loose = (t.images || []).filter(function (im) { return !(im.topic >= 0 && im.topic < nt); });
+    if (loose.length) out += '<section class="panel map-topic">' + loose.map(figImg).join('') + '</section>';
     (t.comparisons || []).forEach(function (c) {
       out += '<details class="panel table-fold"' + fold('tbl:' + c.id) + '><summary>جدول: ' + h(c.title) + ' <span class="small">' + h(c.ref || '') + '</span></summary>' + (c.desc ? '<p class="small">' + h(c.desc) + '</p>' : '') +
         '<div class="scroll"><table><thead><tr>' + c.headings.map(function (x) { return '<th>' + h(x) + '</th>'; }).join('') + '</tr></thead><tbody>' +
@@ -488,8 +526,13 @@
     });
     return out;
   }
+  // شكل من أشكال المصدر (t.images): الصورة المقتطعة، وتحتها عنوانها كما طُبع نصًا، وزر صفحته، وملاحظة الموقع عليه
+  function figImg(im) {
+    return '<figure class="map-fig"><div class="map-fig-img"><img src="books/' + esc(B.id) + '/' + esc(im.file) + '" alt="' + esc(ar(String(im.caption || '').replace(/[«»]/g, ''))) + '" loading="lazy"></div>' +
+      '<figcaption><span class="fig-cap">' + h(im.caption) + '</span> ' + src(im.page) + (im.note ? '<span class="small fig-note">' + h(im.note) + '</span>' : '') + '</figcaption></figure>';
+  }
   function mapTab(sc) {
-    var intro = '<p class="small lead">اضغط أي مفهوم لترى شرحه من المذكرة وصفحته.</p>';
+    var intro = '<p class="small lead">اضغط أي مفهوم لترى شرحه من ' + h(SW()) + ' وصفحته.</p>';
     if (sc !== 'all') return intro + '<div class="th-block' + hue(TH[sc]) + '">' + mapOf(TH[sc]) + '</div>';
     return '<div class="toolbar">' + intro + foldAllBtn('map') + '</div>' + B.theories.map(function (t) { return '<details class="theory-fold plain' + hue(t) + '"' + fold('map:' + t.id) + '>' + theoryHead(t, false) + '<div class="fold-body">' + mapOf(t) + '</div></details>'; }).join('');
   }
@@ -498,11 +541,11 @@
   var STMODE = {};
   function stageDrills(t) {
     var s = t.stages, it = s.items, d = [];
-    d.push({ id: 'st-' + t.id + '-order', type: 'order', theory: t.id, page: s.page, title: 'رتّب: ' + s.title, prompt: s.kind === 'hierarchy' ? 'رتّب المستويات من القاعدة إلى القمة.' : 'رتّب العناصر كما وردت في المذكرة.', items: it.map(function (x) { return x.name; }) });
+    d.push({ id: 'st-' + t.id + '-order', type: 'order', theory: t.id, page: s.page, title: 'رتّب: ' + s.title, prompt: s.kind === 'hierarchy' ? 'رتّب المستويات من القاعدة إلى القمة.' : 'رتّب العناصر كما وردت في ' + SW() + '.', items: it.map(function (x) { return x.name; }) });
     var withAge = it.filter(function (x) { return x.age; });
-    if (withAge.length >= 3) d.push({ id: 'st-' + t.id + '-age', type: 'match', theory: t.id, page: s.page, title: 'وصّل كل مرحلة بعمرها', prompt: 'اختر لكل مرحلة المدى العمري الذي حددته المذكرة.', left: 'المرحلة', right: 'العمر', pairs: withAge.map(function (x) { return [x.name, x.age]; }) });
+    if (withAge.length >= 3) d.push({ id: 'st-' + t.id + '-age', type: 'match', theory: t.id, page: s.page, title: 'وصّل كل مرحلة بعمرها', prompt: 'اختر لكل مرحلة المدى العمري الذي ' + swV('حددته', 'حدده') + ' ' + SW() + '.', left: 'المرحلة', right: 'العمر', pairs: withAge.map(function (x) { return [x.name, x.age]; }) });
     var withV = it.filter(function (x) { return x.virtue; });
-    if (withV.length >= 3) d.push({ id: 'st-' + t.id + '-virtue', type: 'match', theory: t.id, page: s.page, title: 'وصّل كل أزمة بفضيلتها', prompt: 'اختر لكل أزمة الفضيلة التي نصت عليها المذكرة.', left: 'الأزمة', right: 'الفضيلة', pairs: withV.map(function (x) { return [x.name, x.virtue]; }) });
+    if (withV.length >= 3) d.push({ id: 'st-' + t.id + '-virtue', type: 'match', theory: t.id, page: s.page, title: 'وصّل كل أزمة بفضيلتها', prompt: 'اختر لكل أزمة الفضيلة التي ' + swV('نصت', 'نص') + ' عليها ' + SW() + '.', left: 'الأزمة', right: 'الفضيلة', pairs: withV.map(function (x) { return [x.name, x.virtue]; }) });
     if (s.groups && s.groups.length) d.push({ id: 'st-' + t.id + '-group', type: 'match', theory: t.id, page: s.page, title: 'وصّل كل مرحلة بمستواها', prompt: 'اختر لكل مرحلة المستوى الذي تندرج تحته.', left: 'المرحلة', right: 'المستوى', pairs: it.map(function (x) { return [x.name, s.groups[x.group].name]; }) });
     return d;
   }
@@ -547,25 +590,26 @@
       var concepts = cs.length ? '<ul class="sum-list">' + cs.map(function (x) { return '<li>' + ltrParen(h(x.term)) + '</li>'; }).join('') + '</ul><div class="srcs">' + srcs(cs.map(function (x) { return x.page; })) + '</div>' : dash;
       var stages = st && st.items && st.items.length ? '<p class="small sum-cap">' + h(st.title) + '</p><ol class="sum-list">' + st.items.map(function (x) { return '<li>' + h(x.name) + '</li>'; }).join('') + '</ol><div class="srcs">' + src(st.page) + '</div>' : dash;
       return '<tr class="' + hue(t).trim() + '"><th scope="row" data-label="النظرية"><button class="sum-t" data-act="go" data-h="' + actHash(t.id, 'card') + '" title="افتح بطاقتها"><span class="t-num sm">' + h(t.n) + '</span><span class="sum-tt">' + h(t.title) + '<span class="small">' + h(range(t.from, t.to)) + '</span></span></button></th>' +
-        '<td data-label="' + (c.founders && c.founders.length > 1 ? 'الرواد' : 'الرائد') + '">' + (founders || dash) + '</td>' +
+        '<td data-label="' + foundersLabel(c.founders) + '">' + (founders || dash) + '</td>' +
         '<td data-label="ما تركز عليه">' + focus + '</td>' +
         '<td data-label="المفاهيم الأساسية">' + concepts + '</td>' +
         '<td data-label="المراحل أو المستويات">' + stages + '</td></tr>';
     }).join('');
-    return '<p class="small lead">النظريات الإحدى عشرة في جدول واحد للمراجعة. اضغط اسم النظرية لتفتح بطاقتها، أو رقم الصفحة لتراجع الأصل. والشرطة (—) تعني أن بطاقة النظرية ليس فيها نص مستقل لهذا العنصر.</p>' +
+    return '<p class="small lead">' + allTheoriesWord(B.theories.length) + ' في جدول واحد للمراجعة. اضغط اسم النظرية لتفتح بطاقتها، أو رقم الصفحة لتراجع الأصل. والشرطة (—) تعني أن بطاقة النظرية ليس فيها نص مستقل لهذا العنصر.</p>' +
       '<div class="sum-wrap"><table class="sum-table"><thead><tr><th scope="col">النظرية</th><th scope="col">الرواد</th><th scope="col">ما تركز عليه</th><th scope="col">المفاهيم الأساسية</th><th scope="col">المراحل أو المستويات</th></tr></thead><tbody>' + rows + '</tbody></table></div>';
   }
 
   /* —— ٤. الأعلام و«من أنا؟» —— */
   var WHO = null;
-  function allClueFigs() { var a = []; B.theories.forEach(function (t) { (t.figures || []).forEach(function (f) { if (f.clues && f.clues.length) a.push({ f: f, t: t }); }); }); return a; }
+  // البدائل الخاطئة من أعلام الكتاب كلهم، ومنهم من لا قرائن له (بقرار المالك: يخفف كشف صيغة الجمع في المدخل المزدوج)
+  function allFigs() { var a = [], seen = {}; B.theories.forEach(function (t) { (t.figures || []).forEach(function (f) { if (!seen[f.name]) { seen[f.name] = 1; a.push({ f: f, t: t }); } }); }); return a; }
   function newWho(sc) {
     var pool = figsOf(sc).filter(function (o) { return o.f.clues && o.f.clues.length; });
     if (!pool.length) return null;
     var prev = WHO && WHO.name;
     var cand = pool.length > 1 ? pool.filter(function (o) { return o.f.name !== prev; }) : pool;
     var target = cand[Math.floor(Math.random() * cand.length)];
-    var others = shuffle(allClueFigs().filter(function (o) { return o.f.name !== target.f.name; })).slice(0, 3);
+    var others = shuffle(allFigs().filter(function (o) { return o.f.name !== target.f.name; })).slice(0, 3);
     return { sc: sc, name: target.f.name, t: target.t.id, shown: 1, pick: null, options: shuffle([target].concat(others)).map(function (o) { return o.f.name; }) };
   }
   function whoView(sc) {
@@ -609,7 +653,7 @@
     var mode = canWho && FMODE[sc] === 'who' ? 'who' : 'cards';
     var seg = canWho ? '<div class="seg" role="tablist"><button role="tab" class="' + (mode === 'cards' ? 'on' : '') + '" data-act="fmode" data-m="cards">جدول الأعلام</button><button role="tab" class="' + (mode === 'who' ? 'on' : '') + '" data-act="fmode" data-m="who">من أنا؟</button></div>' : '';
     var body = mode === 'who' ? whoView(sc)
-      : '<p class="small lead">من حواشي الفصل ومتنه، ولكل علم زر برقم صفحته يفتح الأصل.' + (canWho ? ' وفي «من أنا؟» تتعرف العلم من قرائن تظهر تباعًا.' : '') + '</p>' +
+      : '<p class="small lead">من ' + h(B.figsFrom || 'حواشي الفصل ومتنه') + '، ولكل علم زر برقم صفحته يفتح الأصل.' + (canWho ? ' وفي «من أنا؟» تتعرف العلم من قرائن تظهر تباعًا.' : '') + '</p>' +
         '<p class="small fig-count">' + countWord(list.length, 'علم واحد', 'علمان', 'أعلام', 'علمًا') + '</p>' +
         '<div class="fig-wrap"><table class="fig-table"><thead><tr><th scope="col">العلم</th><th scope="col">النظرية</th><th scope="col">ما يميزه</th><th scope="col">الصفحة</th></tr></thead><tbody>' +
         list.map(function (o) { return figRow(o.f, o.t); }).join('') + '</tbody></table></div>';
@@ -650,7 +694,9 @@
     var explain = '<p>' + h(x.why) + ' ' + src(x.page) + '</p>';
     var head = (sc === 'all' ? '<span class="chip">' + h(th.short || th.title) + '</span>' : '');
     var done = list.filter(function (y) { return all[y.id]; }).length, ok = list.filter(function (y) { return all[y.id] && all[y.id].ok; }).length;
-    return draftNote('cases') + '<p class="small lead">اقرأ الموقف، ثم اختر التطبيق التربوي الذي يظهر فيه من تطبيقات النظرية كما وردت في المذكرة. أجبت عن ' + h(done) + ' من ' + h(list.length) + (done ? '، صحيحها ' + h(ok) : '') + '.</p>' +
+    // بدائل المواقف: تطبيقات النظرية (الافتراض)، أو فئات تصنيفها حين يكون meta.casesFrom = "categories"
+    var ask = B.casesFrom === 'categories' ? 'اختر الفئة التي يظهر فيها من تصنيف النظرية كما ورد في ' : 'اختر التطبيق التربوي الذي يظهر فيه من تطبيقات النظرية كما وردت في ';
+    return draftNote('cases') + '<p class="small lead">اقرأ الموقف، ثم ' + ask + h(SW()) + '. أجبت عن ' + h(done) + ' من ' + h(list.length) + (done ? '، صحيحها ' + h(ok) : '') + '.</p>' +
       choiceCard({ key: key, list: list, savedAll: all, idx: st.i, total: list.length, stem: x.ask, options: x.options, correct: x.correct, saved: all[x.id], explain: explain, extraHead: head,
         pre: '<div class="situation"><span class="label">الموقف (صياغة تعليمية من الموقع)</span><p>' + h(x.situation) + '</p></div>' });
   }
@@ -658,11 +704,12 @@
   /* —— ٦. التدريب والتمارين —— */
   var PMODE = {};
   function practiceTab(sc) {
-    var qs = qsOf(sc), os = exOf(sc, 'order'), ms = exOf(sc, 'match');
-    var avail = { mcq: qs.length, order: os.length, match: ms.length };
-    var mode = PMODE[sc] && avail[PMODE[sc]] ? PMODE[sc] : (qs.length ? 'mcq' : os.length ? 'order' : 'match');
+    var qs = qsOf(sc), os = exOf(sc, 'order'), ms = exOf(sc, 'match'), ks = exOf(sc, 'classify');
+    var avail = { mcq: qs.length, order: os.length, match: ms.length, classify: ks.length };
+    var mode = PMODE[sc] && avail[PMODE[sc]] ? PMODE[sc] : (qs.length ? 'mcq' : os.length ? 'order' : ms.length ? 'match' : 'classify');
     var a = answers(), d = drills();
-    var segs = [['mcq', 'اختيار من متعدد', qs.length, qs.filter(function (q) { return a[q.id]; }).length], ['order', 'ترتيب', os.length, os.filter(function (x) { return d[x.id]; }).length], ['match', 'توصيل', ms.length, ms.filter(function (x) { return d[x.id]; }).length]]
+    function doneOf(xs) { return xs.filter(function (x) { return d[x.id]; }).length; }
+    var segs = [['mcq', 'اختيار من متعدد', qs.length, qs.filter(function (q) { return a[q.id]; }).length], ['order', 'ترتيب', os.length, doneOf(os)], ['match', 'توصيل', ms.length, doneOf(ms)], ['classify', 'تصنيف', ks.length, doneOf(ks)]]
       .filter(function (s) { return s[2]; });
     var seg = '<div class="seg" role="tablist">' + segs.map(function (s) { return '<button role="tab" class="' + (mode === s[0] ? 'on' : '') + '" data-act="pmode" data-m="' + s[0] + '">' + h(s[1]) + ' <span class="small">' + h(s[3]) + '/' + h(s[2]) + '</span></button>'; }).join('') + '</div>';
     var body = '';
@@ -674,24 +721,27 @@
       var expl = (wrong ? '<p><strong>الإجابة الصحيحة (' + LETTERS[q.correct] + '):</strong> ' + h(q.options[q.correct]) + '</p>' : '') + '<p><strong>التعليل:</strong> ' + h(q.why) + '</p>' + (wrong ? whyNotRow(q, sv.c) : '') + '<div class="srcs">' + src(q.page) + '</div>';
       body = choiceCard({ key: key, list: qs, savedAll: a, idx: st.i, total: qs.length, stem: q.q, options: q.options, correct: q.correct, saved: a[q.id], explain: expl, extraHead: (sc === 'all' ? '<span class="chip">' + h(th.short || th.title) + '</span>' : '') + cat });
     } else {
-      body = (mode === 'order' ? os : ms).map(function (x) { return drillView(x, false); }).join('');
+      body = ({ order: os, match: ms, classify: ks })[mode].map(function (x) { return drillView(x, false); }).join('');
     }
     return seg + body;
   }
 
-  /* —— محرك تمارين الترتيب والتوصيل —— */
+  /* —— محرك تمارين الترتيب والتوصيل والتصنيف —— */
   var DR = {};
   function drState(x, fresh) {
     var s = DR[x.id];
     if (!s || fresh) {
-      if (x.type === 'order') { var o = x.items.map(function (_, i) { return i; }); var sh = shuffle(o); var guard = 0; while (sh.join() === o.join() && guard++ < 10) sh = shuffle(o); s = { order: sh, checked: false }; }
-      else s = { picks: {}, opts: shuffle(x.pairs.map(function (p) { return p[1]; }).filter(function (v, i, arr) { return arr.indexOf(v) === i; })), checked: false };
+      var o, sh, guard = 0;
+      if (x.type === 'order') { o = x.items.map(function (_, i) { return i; }); sh = shuffle(o); while (sh.join() === o.join() && guard++ < 10) sh = shuffle(o); s = { order: sh, checked: false }; }
+      // التصنيف: الفئات بترتيب المصدر، والعناصر تُخلط في كل محاولة (ترتيبها في البيانات قد يكشف الجواب)
+      else if (x.type === 'classify') { o = x.items.map(function (_, i) { return i; }); sh = shuffle(o); while (o.length > 2 && sh.join() === o.join() && guard++ < 10) sh = shuffle(o); s = { rows: sh, picks: {}, checked: false }; }
+      else s ={ picks: {}, opts: shuffle(x.pairs.map(function (p) { return p[1]; }).filter(function (v, i, arr) { return arr.indexOf(v) === i; })), checked: false };
       DR[x.id] = s;
     }
     return s;
   }
   function drillView(x, inline) {
-    var s = drState(x), body = '', score = 0, total = x.type === 'order' ? x.items.length : x.pairs.length;
+    var s = drState(x), body = '', score = 0, total = x.type === 'match' ? x.pairs.length : x.items.length;
     if (x.type === 'order') {
       body = '<ol class="order">' + s.order.map(function (idx, pos) {
         var c = s.checked ? (idx === pos ? ' right' : ' wrong') : ''; if (s.checked && idx === pos) score++;
@@ -699,13 +749,20 @@
           '<span class="ord-btns"><button data-act="omove" data-x="' + x.id + '" data-p="' + pos + '" data-d="-1" aria-label="أعلى"' + (pos === 0 || s.checked ? ' disabled' : '') + '>' + icon('up') + '</button>' +
           '<button data-act="omove" data-x="' + x.id + '" data-p="' + pos + '" data-d="1" aria-label="أسفل"' + (pos === s.order.length - 1 || s.checked ? ' disabled' : '') + '>' + icon('down') + '</button></span></li>';
       }).join('') + '</ol>';
+    } else if (x.type === 'classify') {
+      // صف لكل عنصر، وأمامه قائمة بالفئات مرقمة بترتيبها؛ والفئة الواحدة تتكرر
+      var cats = x.categories.map(function (c) { return { v: c, label: c }; });
+      body = '<div class="match clsf"><div class="match-head"><span>' + h(x.left || '') + '</span><span>' + h(x.right || '') + '</span></div>' + s.rows.map(function (i) {
+        var it = x.items[i], v = s.picks[i], c = s.checked ? (v === it[1] ? ' right' : ' wrong') : ''; if (s.checked && v === it[1]) score++;
+        return '<div class="mrow' + c + '"><span>' + ltrParen(h(it[0])) + '</span>' + dd({ chg: 'mpick', data: { x: x.id, i: i }, label: 'فئة ' + it[0], value: v, disabled: s.checked, items: cats }) + (s.checked && v !== it[1] ? '<span class="fix small">الصواب: ' + h(it[1]) + '</span>' : '') + '</div>';
+      }).join('') + '</div>';
     } else {
       body = '<div class="match"><div class="match-head"><span>' + h(x.left || '') + '</span><span>' + h(x.right || '') + '</span></div>' + x.pairs.map(function (p, i) {
         var v = s.picks[i], c = s.checked ? (v === p[1] ? ' right' : ' wrong') : ''; if (s.checked && v === p[1]) score++;
         return '<div class="mrow' + c + '"><span>' + h(p[0]) + '</span>' + dd({ chg: 'mpick', data: { x: x.id, i: i }, label: 'مقابل ' + p[0], value: v, disabled: s.checked, items: s.opts.map(function (op) { return { v: op, label: op }; }) }) + (s.checked && v !== p[1] ? '<span class="fix small">الصواب: ' + h(p[1]) + '</span>' : '') + '</div>';
       }).join('') + '</div>';
     }
-    var ready = x.type === 'order' || Object.keys(s.picks).length === x.pairs.length;
+    var ready = x.type === 'order' || Object.keys(s.picks).length === total;
     var foot = s.checked ? '<p class="verdict ' + (score === total ? 'ok' : 'no') + '">' + h(score) + ' من ' + h(total) + ' في موضعها الصحيح.</p><div class="actions"><button data-act="dreset" data-x="' + x.id + '">أعد المحاولة</button>' + srcs(x.pages || [x.page]) + '</div>'
       : '<div class="actions"><button class="primary" data-act="dcheck" data-x="' + x.id + '"' + (ready ? '' : ' disabled') + '>تحقق</button>' + srcs(x.pages || [x.page]) + '</div>';
     var th = TH[x.theory];
@@ -743,7 +800,7 @@
     var acts = '<div class="actions">' + (done ? '<button class="primary" data-act="whnav" data-d="1">العبارة التالية</button>' : '') +
       '<button data-act="whnav" data-d="-1">السابقة</button>' + (done ? '' : '<button data-act="whnav" data-d="1">تخطَّها</button>') +
       (done && !a.ok ? '<button data-act="whretry">أعد المحاولة</button>' : '') + '</div>';
-    return '<p class="small lead">تظهر عبارة من المذكرة، فاختر النظرية التي وردت في قسمها. أجبت عن ' + h(answered.length) + ' من ' + h(n) + (answered.length ? '، صحيحها ' + h(right) : '') + '.' +
+    return '<p class="small lead">تظهر عبارة من ' + h(SW()) + '، فاختر النظرية التي وردت في قسمها. أجبت عن ' + h(answered.length) + ' من ' + h(n) + (answered.length ? '، صحيحها ' + h(right) : '') + '.' +
       (answered.length === n ? ' <button class="row-link" data-act="whreset">ابدأ جولة جديدة</button>' : '') + '</p>' +
       '<section class="panel which"><div class="qhead"><span class="counter">العبارة ' + h(WH.i + 1) + ' من ' + h(n) + '</span></div>' +
       '<p class="qtext">' + h(x.text) + '</p><div class="opts">' + opts + '</div>' + res + acts + '</section>';
@@ -889,10 +946,10 @@
   /* ———— عن الموقع ———— */
   function aboutPage() {
     return '<p class="eyebrow">عن الموقع</p><h1>مسار النظريات</h1>' +
-      '<div class="panel"><p>موقع للمذاكرة الذاتية، يجمع النظريات وأعلامها من مذكرات المقررات. كل كتاب فيه مجموعة نظريات من مذكرة مقرر واحد، ولكل نظرية أنشطتها.</p>' +
-      '<p>المحتوى منقول من نص المذكرة وحده، ولكل عنصر رقم صفحته وزر يفتح صورتها. الأخطاء الطباعية تُنقل كما وردت وتُسجَّل. والمواقف التطبيقية صياغات تعليمية من الموقع، وجوابها نص المذكرة.</p>' +
-      '<p>إذا تكررت نظرية في أكثر من مقرر عُرضت في كل كتاب بنص مذكرته، مع رابط بين الموضعين.</p>' +
-      '<p>«مدقق» تعني أن المحتوى قوبل بصور صفحات المذكرة على يد مراجعين مستقلين من نماذج الذكاء الاصطناعي، ولم يراجعه متخصص بشري بعد.</p>' +
+      '<div class="panel"><p>موقع للمذاكرة الذاتية، يجمع النظريات وأعلامها من مذكرات المقررات وكتبها. كل كتاب فيه مجموعة نظريات من مصدر واحد: مذكرة مقرر أو فصل من كتابه، ولكل نظرية أنشطتها.</p>' +
+      '<p>المحتوى منقول من نص المصدر وحده، ولكل عنصر رقم صفحته وزر يفتح صورتها. الأخطاء الطباعية تُنقل كما وردت وتُسجَّل. والمواقف التطبيقية صياغات تعليمية من الموقع، وجوابها نص المصدر.</p>' +
+      '<p>إذا تكررت نظرية في أكثر من مقرر عُرضت في كل كتاب بنص مصدره، مع رابط بين الموضعين.</p>' +
+      '<p>«مدقق» تعني أن المحتوى قوبل بصور صفحات المصدر على يد مراجعين مستقلين من نماذج الذكاء الاصطناعي، ولم يراجعه متخصص بشري بعد.</p>' +
       '<p>تقدّمك محفوظ على هذا الجهاز وحده' + (storageOk ? '' : '، والتخزين معطّل الآن في متصفحك، فلن يبقى التقدم بعد إغلاق الصفحة') + '.</p></div>' +
       (B ? '<div class="panel"><h2>' + h(B.title) + '</h2><p class="small">' + h(B.source.course) + '، ' + h(B.source.chapter) + '، ' + h(B.source.pagesLabel) + '. ' + h(B.source.note || '') + '</p>' +
         (ASKRESET ? '<div class="explain no"><p class="verdict">سيُمسح تقدّمك كله في هذا الكتاب على هذا الجهاز. هل تريد المتابعة؟</p><div class="actions"><button class="primary" data-act="reset">نعم، امسح تقدّمي</button><button data-act="noreset">تراجع</button></div></div>'
@@ -903,10 +960,11 @@
   var dlg = document.getElementById('pageDlg'), curPage = null;
   function showPage(p) {
     curPage = p;
-    document.getElementById('pageTitle').textContent = 'المذكرة، ' + pg(p);
+    document.getElementById('pageTitle').textContent = SW() + '، ' + pg(p);
+    dlg.setAttribute('aria-label', 'صفحة من ' + SW());
     var img = document.getElementById('pageImg');
     img.src = 'books/' + B.id + '/pages/p-' + p + '.webp';
-    img.alt = 'صورة الصفحة ' + ar(p) + ' من المذكرة';
+    img.alt = 'صورة الصفحة ' + ar(p) + ' من ' + SW();
   }
   function openPage(p) {
     if (!B || B.pages.indexOf(p) < 0) return;

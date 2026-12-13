@@ -69,6 +69,7 @@ body.with-side aside{display:flex;flex-direction:column;gap:16px;position:sticky
 .ctx .back-link:before{content:"‹ "}
 .ctx-num,.t-num{width:42px;height:42px;border-radius:50%;display:inline-grid;place-items:center;background:var(--th,var(--navy));color:var(--ivory);font-family:var(--head);font-weight:700;font-size:1.25rem;box-shadow:0 0 0 2px var(--surface),0 0 0 3px var(--brass);flex:none}
 .ctx-num{grid-row:span 2}
+.ctx.no-ord .ctx-num{grid-row:auto}
 .t-num.sm{width:30px;height:30px;font-size:1rem;margin-inline-end:6px;box-shadow:none}
 .ctx-name{font-size:.82rem;color:var(--muted)}
 .ctx strong{font-family:var(--head);font-size:1.12rem;line-height:1.45;color:var(--navy)}
@@ -177,6 +178,22 @@ details>summary{cursor:pointer;font-weight:600;list-style-position:inside}
 .t-main{display:flex;flex-direction:column;min-width:0}
 .t-main strong{font-family:var(--head);font-size:1.15rem;color:var(--navy);line-height:1.5}
 .t-prog .small{display:block;font-size:.78rem;margin-top:2px}
+/* المدخل في صفحة الكتاب: لوحة مطوية بحدّ نحاسي، وأقسامها بعناوين Amiri، وكل بند في إطار اقتباس */
+.preface{padding:0;overflow:hidden;border-inline-start:5px solid var(--brass)}
+.preface>summary{display:flex;align-items:center;gap:8px;padding:14px 18px;font-family:var(--head);font-size:1.2rem;color:var(--navy);list-style:none;transition:background-color .2s}
+.preface>summary::-webkit-details-marker{display:none}
+.preface>summary:hover{background:var(--tint)}
+.preface>summary:after{content:"";flex:none;width:9px;height:9px;margin-inline-start:12px;border:solid var(--brass);border-width:0 0 2px 2px;transform:translateY(-2px) rotate(-45deg);transition:transform .2s}
+.preface[open]>summary{background:var(--sunken);border-bottom:1px solid var(--line)}
+.preface[open]>summary:after{transform:translateY(2px) rotate(135deg)}
+.pre-t{min-width:0}
+.pre-body{padding:4px 22px 16px}
+.pre-sec{padding:16px 0 6px}
+.pre-sec+.pre-sec{border-top:1px solid var(--line)}
+.pre-sec h3{font-size:1.12rem}
+.pre-items{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.pre-items li{background:var(--paper);border-inline-start:3px solid var(--brass-soft);border-start-end-radius:8px;border-end-end-radius:8px;padding:8px 14px 4px}
+.pre-l{display:block;color:var(--navy);font-size:.95rem;margin-bottom:2px}
 
 /* شريط النطاق */
 .scopebar{display:flex;align-items:center;gap:10px;margin:6px 0 16px;padding:10px 12px;background:var(--sunken);border-radius:var(--r)}
@@ -264,6 +281,12 @@ details>summary{cursor:pointer;font-weight:600;list-style-position:inside}
   .theory-fold>summary:after{order:2}
   .fold-pg{order:3;flex-basis:100%;margin-inline-start:42px;font-size:.8rem}
   .theory-fold>.fold-body{padding:14px 14px 16px}
+  .preface>summary{padding:12px 14px;font-size:1.1rem;flex-wrap:wrap;row-gap:0}
+  .preface>summary .pre-t{flex:1 1 0}
+  .preface>summary:after{order:2}
+  .preface .fold-pg{margin-inline-start:0}
+  .pre-body{padding:2px 14px 12px}
+  .pre-items li{padding:8px 12px 4px}
 }
 
 /* الجدول الجامع: صف لكل نظرية بحدّ بلونها، وعلى الهاتف بطاقة لكل نظرية */
@@ -313,6 +336,13 @@ ol.sum-list{list-style-type:arabic-indic}
 .node-detail{margin-top:12px;padding:12px 16px;background:var(--tint);border-radius:var(--r);border-inline-start:3px solid var(--brass)}
 .node-detail p{margin:.3em 0 0}
 .table-fold>summary{font-size:.95rem}
+/* أشكال المصدر في الخريطة: الصورة المقتطعة على خلفية بيضاء، وتحتها عنوانها كما طُبع وزر صفحته وملاحظة الموقع */
+.map-fig{margin:14px 0 2px;padding:12px 12px 10px;background:var(--paper);border:1px solid var(--line);border-radius:var(--r)}
+.map-fig-img{display:flex;justify-content:center;background:#fff;border-radius:6px;padding:6px}
+.map-fig img{display:block;max-width:100%;height:auto}
+.map-fig figcaption{margin-top:10px;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 8px}
+.fig-cap{font-weight:600;color:var(--navy);line-height:1.7}
+.fig-note{flex-basis:100%}
 
 /* ٣. سلّم المراحل */
 .seg{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 14px}

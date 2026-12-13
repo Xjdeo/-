@@ -22,5 +22,25 @@ MT.library = [
       { id: 'social-learning', key: 'social-learning', title: 'نظرية التعلم الاجتماعي' },
       { id: 'ecological', key: 'ecological', title: 'نظرية النظم البيئية' }
     ]
+  },
+  {
+    id: 'dhakaa',
+    title: 'نظريات الذكاء',
+    source: 'علم النفس العام للدكتور معاوية أبو غزال، الفصل الخامس',
+    pages: 'ص ١٥٥–١٧٤ و١٨٣–١٩٣',
+    shelf: 'نظريات الذكاء',
+    status: 'مدقق',
+    theories: [
+      { id: 'spearman', key: 'spearman', title: 'نظرية سبيرمان' },
+      { id: 'thorndike', key: 'thorndike', title: 'نظرية ثورندايك' },
+      { id: 'thurstone', key: 'thurstone', title: 'نظرية ثورستون' },
+      { id: 'guilford', key: 'guilford', title: 'نظرية جيلفورد (بنية العقل)' },
+      { id: 'cattell', key: 'cattell', title: 'نظرية كاتل' },
+      { id: 'sternberg', key: 'sternberg', title: 'نظرية الذكاء الثلاثي (ستيرنبرغ)' },
+      { id: 'gardner', key: 'gardner', title: 'نظرية الذكاءات المتعددة (غاردنر)' },
+      { id: 'info-processing', key: 'info-processing', title: 'منحى معالجة المعلومات والذكاء' },
+      { id: 'mayer-salovey', key: 'mayer-salovey', title: 'نظرية ماير وسالوفي' },
+      { id: 'goleman', key: 'goleman', title: 'نموذج جولمان' }
+    ]
   }
 ];
