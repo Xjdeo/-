@@ -39,7 +39,7 @@
   "page": 157,
   "kind": "تناقض",
   "text": "اسم العلم «(جاردنر)» في «طبيعة الذكاء» (ص ١٥٧)، و«غاردنر» في عنوان النظرية ومتنها (ص ١٦٥–١٦٧).",
-  "where": "gardner"
+  "where": "preface.nature.items[5]؛ gardner"
  },
  {
   "page": 158,
@@ -159,7 +159,7 @@
   "page": 163,
   "kind": "إملاء إنجليزي",
   "text": "«Knowledge – acquistion components»: كذا طُبع، ونُقل كما هو.",
-  "where": "sternberg.card.concepts[4]"
+  "where": "sternberg.card.concepts[4]؛ sternberg.topics[0].nodes[5]؛ sternberg.comparisons[1].rows[2]"
  },
  {
   "page": 163,
@@ -171,49 +171,49 @@
   "page": 165,
   "kind": "خطأ طباعي ظاهر",
   "text": "«الأستاذ بجامعة هاردفر بالولايات المتحدة»: كذا طُبع اسم الجامعة؛ نُقل كما هو.",
-  "where": "gardner.card.founders[0].role"
+  "where": "gardner.card.founders[0].role؛ gardner.topics[0].nodes[0]"
  },
  {
   "page": 165,
   "kind": "تناقض",
   "text": "«بنظرية \"ثيرستون\"» في قسم غاردنر، وعنوان النظرية في ص ١٥٩ «نظرية ثورستون (Thurstone)». نُقل في الاقتباس كما طُبع.",
-  "where": "gardner.topics[0].nodes[2]"
+  "where": "gardner.card.definition؛ gardner.topics[0].nodes[2]؛ gardner-q01؛ gardner-q02؛ which-gardner-1"
  },
  {
   "page": 166,
   "kind": "إملاء إنجليزي",
   "text": "«Logico – mathmetical»: كذا طُبع، ونُقل كما هو.",
-  "where": "gardner.card.concepts[1]"
+  "where": "gardner.card.concepts[1]؛ gardner.topics[1].nodes[1]؛ gardner.comparisons[0].rows[1]"
  },
  {
   "page": 166,
   "kind": "إملاء إنجليزي",
   "text": "«to think three – dimentionally»: كذا طُبع، ونُقل كما هو.",
-  "where": "gardner.card.concepts[2]"
+  "where": "gardner.card.concepts[2]؛ gardner.topics[1].nodes[2]؛ gardner-s3"
  },
  {
   "page": 166,
   "kind": "تناقض",
   "text": "«المنطقة الأمامية Posterior region»: العربية تخالف الإنجليزية المطبوعة بجانبها. نُقلتا كما طُبعتا.",
-  "where": "gardner.topics[1].nodes[2]; gardner.comparisons[0].rows[2]; gardner-m1"
+  "where": "gardner.topics[1].nodes[2]؛ gardner.comparisons[0].rows[2]؛ gardner-m1؛ gardner-q06"
  },
  {
   "page": 167,
   "kind": "خطأ طباعي ظاهر",
   "text": "«والجراحين والراقصين والحرفين»: كذا طُبع؛ نُقل كما هو، ولم يُستعمل في تمرين التصنيف.",
-  "where": "gardner.topics[1].nodes[4]; gardner.comparisons[0].rows[4]"
+  "where": "gardner.topics[1].nodes[4]؛ gardner.comparisons[0].rows[4]"
  },
  {
   "page": 167,
   "kind": "إملاء إنجليزي",
   "text": "«Landscapets»: كذا طُبع، ونُقل كما هو.",
-  "where": "gardner.topics[1].nodes[5]; gardner.comparisons[0].rows[5]"
+  "where": "gardner.topics[1].nodes[5]؛ gardner.comparisons[0].rows[5]"
  },
  {
   "page": 167,
   "kind": "خطأ طباعي ظاهر",
   "text": "«وأخصائيين الصحة النفسية»: كذا طُبع؛ نُقل كما هو.",
-  "where": "gardner.topics[1].nodes[7]; gardner.comparisons[0].rows[7]"
+  "where": "gardner.topics[1].nodes[7]؛ gardner.comparisons[0].rows[7]"
  },
  {
   "page": 167,
@@ -231,7 +231,7 @@
   "page": 168,
   "kind": "خطأ طباعي ظاهر",
   "text": "العنوان «منحنى معالجة المعلومات والذكاء»، وفي المتن «يسعى هذا المنحنى» و«يهتم هذا المنحنى»؛ والظاهر «منحى» كما في تسمية الشكل في ص ١٦٩: «استناداً إلى منحى معالجة المعلومات».",
-  "where": "info-processing.heading؛ card.focus؛ topics[0].nodes[0]"
+  "where": "info-processing.heading؛ card.focus؛ topics[0].nodes[0]؛ info-processing-q02.why"
  },
  {
   "page": 169,
@@ -249,12 +249,12 @@
   "page": 171,
   "kind": "خطأ طباعي ظاهر",
   "text": "«إذا كان يطلب من المفحوصين» والظاهر «إذ كان».",
-  "where": "info-processing.topics[1].nodes[3]"
+  "where": "info-processing.topics[1].nodes[2]"
  },
  {
   "page": 171,
   "kind": "غموض",
-  "text": "الشكل ٥–٢ «مشكلات التحويل المكانية» باهت في المسح، لا تكاد أشكاله تتبيّن.",
+  "text": "الشكل ٥–٢ «مشكلات التحويل المكانية» باهت في المسح: أشكاله منقطة خفيفة تتبيّن في الصفوف الخمسة، وأخفّها الصف الرابع.",
   "where": "info-processing.images[1]"
  },
  {
@@ -267,19 +267,19 @@
   "page": 172,
   "kind": "غموض",
   "text": "فقرة «قواعد المعرفة» تبدأ «أن الفروقات الملاحظة لدى الأفراد في وظائفهم العقلية…» بلا ما يعمل في «أن»، كأن صدر الجملة سقط.",
-  "where": "info-processing.topics[1].nodes[4]"
+  "where": "info-processing.topics[1].nodes[3]"
  },
  {
   "page": 172,
   "kind": "خطأ طباعي ظاهر",
   "text": "«ببساطة بفضل ما لدية من طرق جاهزة» والظاهر «لديه».",
-  "where": "info-processing.topics[1].nodes[5]"
+  "where": "info-processing.topics[1].nodes[4]"
  },
  {
   "page": 174,
   "kind": "خطأ طباعي ظاهر",
   "text": "«فقد كشف نتائج الدراسات» والظاهر «كشفت».",
-  "where": "info-processing.topics[2].nodes[5]"
+  "where": "info-processing.topics[2].nodes[6]"
  },
  {
   "page": 174,
@@ -309,7 +309,7 @@
   "page": 187,
   "kind": "خطأ طباعي ظاهر",
   "text": "«القدرة على التميز بين الانفعالات الصادقة والكاذبة»: كذا طُبع «التميز»، وفي ص ١٨٤ «قدرته على التمييز بين هذه الانفعالات».",
-  "where": "mayer-salovey.comparisons[1]؛ mayer-salovey-k1؛ mayer-salovey-q04"
+  "where": "mayer-salovey.comparisons[1]؛ mayer-salovey-k1"
  },
  {
   "page": 188,
@@ -344,7 +344,7 @@
  {
   "page": 191,
   "kind": "خطأ طباعي ظاهر",
-  "text": "«عندما ينضح الفرد انفعاليا»: تُقرأ على الصورة «ينضح» بالحاء (القراءة غير قاطعة في المسح). لم يُقتبس.",
+  "text": "«عندما ينضح الفرد انفعالياً»: كذا طُبع «ينضح» بالحاء بدل «ينضج»، وجوف الحاء خالٍ من النقطة على التكبير، وفي الصفحة نفسها «الشخص الناضج انفعالياً». لم يُقتبس.",
   "where": "—"
  },
  {
@@ -356,7 +356,7 @@
  {
   "page": 192,
   "kind": "خطأ طباعي ظاهر",
-  "text": "كفاءات الوعي الذاتي: «ويتألف من الوعي الانفعالي، والتقسيم الدقيق للذات والثقة بالنفس»: الكلمة على الصورة «التقسيم» بالسين بوضوح (وقرأها النص الآلي «التقيم»)، ونُقلت كما طُبعت ولم تُصحَّح.",
+  "text": "كفاءات الوعي الذاتي: «ويتألف من الوعي الانفعالي، والتقسيم الدقيق للذات والثقة بالنفس»: كذا طُبعت «التقسيم» بالسين، وتحتها زوج واحد من النقط فلا تُقرأ «التقييم» (وقرأها النص الآلي «التقيم»). نُقلت كما طُبعت ولم تُصحَّح.",
   "where": "goleman.card.concepts[0]؛ goleman.comparisons[1]؛ goleman-q03"
  },
  {
@@ -376,5 +376,29 @@
   "kind": "تناقض",
   "text": "في تقسيم الكفاءات إلى شخصية واجتماعية سمّى الكتاب الكفاءة الثانية «ضبط الذات» والرابعة «التعاطف»، وهما في القائمة (ص ١٩٢–١٩٣) «التنظيم الذاتي» و«التقمص التعاطفي»، و«ضبط الذات» في القائمة كفاءة فرعية تحت التنظيم الذاتي. نُقل لفظ ص ١٩٣ كما هو، ولم يُدخل «ضبط الذات» في تمرين تصنيف الكفاءات الفرعية.",
   "where": "goleman.comparisons[2]؛ goleman-k2؛ goleman-k1"
+ },
+ {
+  "page": 160,
+  "kind": "خطأ طباعي ظاهر",
+  "text": "«وتتضمن (خمسة) عمليات»: العدد لا يوافق المعدود («خمس عمليات»)؛ نُقل كما هو.",
+  "where": "guilford.card.concepts[1]؛ guilford.topics[0].nodes[4]؛ guilford-q01.nearWhy"
+ },
+ {
+  "page": 157,
+  "kind": "تناقض",
+  "text": "اسم العلم «(جلفورد)» في «طبيعة الذكاء» (ص ١٥٧)، و«جيلفورد» في عنوان النظرية ومتنها (ص ١٦٠). نُقل في المدخل كما طُبع.",
+  "where": "preface.nature.items[4]؛ guilford"
+ },
+ {
+  "page": 167,
+  "kind": "خطأ طباعي ظاهر",
+  "text": "«في النصفيين الكرويين من المخ»: كذا طُبع «النصفيين» بياءين، والظاهر «النصفين»؛ نُقل كما هو.",
+  "where": "gardner.topics[1].nodes[4]؛ gardner.comparisons[0].rows[4]؛ gardner-m1؛ gardner-q06"
+ },
+ {
+  "page": 173,
+  "kind": "خطأ طباعي ظاهر",
+  "text": "«بينما يحتاج الأطفال المعوقين»: الفاعل جاء بالياء، والوجه «المعوقون»؛ نُقل كما هو.",
+  "where": "info-processing.topics[2].nodes[1]"
  }
 ]
