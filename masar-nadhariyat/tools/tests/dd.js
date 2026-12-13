@@ -29,7 +29,7 @@ const uniq = a => a.filter((v, i) => a.indexOf(v) === i);
   const ck = (c, m) => { if (!c) bad.push(m); };
   for (const w of [1280, 390]) for (const id of BOOKS) {
     const B = MT.books[id], T = B.theories, N = T.length, tag = id + ' ' + w;
-    // صفحة جديدة لكل كتاب: حال التمارين في الذاكرة لا تنتقل من كتاب إلى آخر
+    // صفحة جديدة لكل كتاب؛ والانتقال بين الكتابين في جلسة واحدة يُفحص في آخر الملف
     const p = await b.newPage({ viewport: { width: w, height: 900 }, deviceScaleFactor: shots ? 2 : 1 });
     p.on('pageerror', e => errors.push(tag + ' ' + e.message)); p.on('console', m => { if (m.type() === 'error') errors.push(tag + ' ' + m.text()); });
     const shot = async n => { if (shots) await p.screenshot({ path: OUT + n }); };

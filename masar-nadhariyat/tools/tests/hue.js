@@ -22,7 +22,7 @@ const foundersLabel = fs => fs.length > 1 ? 'الرواد' : fs.length && /&/.te
   for (const w of [1280, 390]) for (const id of BOOKS) {
     const B = MT.books[id], T = B.theories, N = T.length, tag = id + ' ' + w;
     const thn = T.map(t => 'th-' + t.n);
-    // صفحة جديدة لكل كتاب: حال الطيّات والتمارين في الذاكرة لا تنتقل من كتاب إلى آخر
+    // صفحة جديدة لكل كتاب؛ والانتقال بين الكتابين في جلسة واحدة يُفحص في آخر الملف
     const p = await b.newPage({ viewport: { width: w, height: 900 }, deviceScaleFactor: shots ? 2 : 1 });
     p.on('pageerror', e => errors.push(tag + ' ' + e.message)); p.on('console', m => { if (m.type() === 'error') errors.push(tag + ' ' + m.text()); });
     // في الصفحة: __th(el) صنف لون النظرية على العنصر (th-n)، و__bg(el) الخلفية الظاهرة تحته
@@ -154,6 +154,23 @@ const foundersLabel = fs => fs.length > 1 ? 'الرواد' : fs.length && /&/.te
     ck(fc === nft, tag + ' fig hues ' + fc + '/' + nft);
     const lowFig = fm.filter(x => contrast(x[1], x[2]) < 4.5).map(x => x[0] + ' ' + contrast(x[1], x[2]).toFixed(2));
     ck(!lowFig.length, tag + ' fig name contrast < 4.5 ' + lowFig);
+    await p.close();
+  }
+  // بين الكتابين في جلسة واحدة: «افتح الكل» في الأول لا يفتح طيّة الثاني ذات المعرّف نفسه (مثل info-processing)، ويبقى عند العودة
+  {
+    const [A, Z] = BOOKS, tag = A + '→' + Z + ' 1280';
+    const p = await b.newPage({ viewport: { width: 1280, height: 900 } });
+    p.on('pageerror', e => errors.push(tag + ' ' + e.message)); p.on('console', m => { if (m.type() === 'error') errors.push(tag + ' ' + m.text()); });
+    await p.goto(base); await p.evaluate(() => localStorage.clear());
+    const openFolds = () => p.$$eval('details[data-fold^="card:"]', d => d.filter(x => x.open).length);
+    await p.goto(base + `#b/${A}/all/card`); await p.waitForTimeout(500);
+    await p.click('[data-act="foldall"]'); await p.waitForTimeout(250);
+    await p.goto(base + `#b/${Z}/all/card`); await p.waitForTimeout(600);
+    const oz = await openFolds();
+    ck(oz === 0, tag + ' folds open in ' + Z + ' after open-all in ' + A + ': ' + oz);
+    await p.goto(base + `#b/${A}/all/card`); await p.waitForTimeout(500);
+    const oa = await openFolds(), na = MT.books[A].theories.length;
+    ck(oa === na, tag + ' ' + A + ' folds kept on return ' + oa + '/' + na);
     await p.close();
   }
   await b.close();

@@ -75,10 +75,13 @@
     var up = below < want && above > below;
     d.classList.toggle('up', up);
     list.style.maxHeight = Math.max(150, Math.min(380, up ? above : below)) + 'px';
-    // القائمة أعرض من زرها إن طالت عناصرها؛ فإن خرجت عن الشاشة ثُبّتت على الطرف الآخر
-    d.classList.remove('end');
-    var lr = list.getBoundingClientRect();
-    if (lr.left < 8 || lr.right > window.innerWidth - 8) d.classList.add('end');
+    // القائمة أعرض من زرها إن طالت عناصرها؛ فإن خرجت عن الشاشة ثُبّتت على الطرف الآخر،
+    // فإن خرجت من الطرف الآخر (زر ضيق في صف التوصيل على الهاتف) أُزيحت أفقيًا حتى تدخل الشاشة كلها
+    d.classList.remove('end'); list.style.transform = '';
+    var lr = list.getBoundingClientRect(), vw = document.documentElement.clientWidth;
+    if (lr.left < 8 || lr.right > vw - 8) { d.classList.add('end'); lr = list.getBoundingClientRect(); }
+    var dx = lr.left < 8 ? 8 - lr.left : lr.right > vw - 8 ? vw - 8 - lr.right : 0;
+    if (dx) list.style.transform = 'translateX(' + Math.round(dx) + 'px)';
     DDOPEN = d;
     list.focus({ preventScroll: true });
     ddActive(d, d.querySelector('.dd-opt.on:not(.off)') || ddOpts(d, true)[0]);
