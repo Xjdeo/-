@@ -24,6 +24,14 @@
   "fix": "حذف thorndike.topics[0].nodes[0] والإبقاء على `intro` (يبقى للنظرية ست عقد)."
  },
  {
+  "file": "theories_clean.json",
+  "path": "spearman.card.concepts[1].page",
+  "severity": "تحسين",
+  "issue": "تعريف العامل الخاص يبدأ بكلمتين في آخر ص ١٥٧ («بينما يمثل العامل») وبقيته كلها في ص ١٥٨، فزر الصفحة ١٥٧ لا يُري الطالب التعريف؛ والعقدة المقابلة (spearman.topics[0].nodes[2]) والموقف spearman-s3 يحيلان إلى ١٥٨.",
+  "image": "ص ١٥٧ (آخر سطر): «بينما يمثل العامل»؛ ص ١٥٨ (أول سطر): «الخاص قدرة في مجال محدد، أو تخص مهنة معينة بحد ذاتها.»",
+  "fix": "\"page\": 158"
+ },
+ {
   "file": "questions_clean.json",
   "path": "thurstone-q01.nearWhy",
   "severity": "تحسين",
