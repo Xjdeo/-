@@ -94,7 +94,7 @@ if (MIN) B.theories.forEach(t => {
   Object.keys(n).forEach(k => { const need = ex[k] != null ? ex[k] : MIN[k]; if (need != null && n[k] < need) E(`${t.id}: ${k} ${n[k]} أقل من الحد ${need}`); });
 });
 if (B.preface) (B.preface.sections || []).forEach(sc => { walk(sc.items, `preface.${sc.id}`); (sc.items || []).forEach((it, i) => { if (!/^«[\s\S]+»$/.test(it.text || '')) E(`preface.${sc.id}[${i}]: النص ليس اقتباسًا بين «»`); }); });
-walk(B.typos, 'typos');
+walk((B.typos || []).map(t => ({ page: t.page, text: t.text })), 'typos');
 console.log(`كتاب ${id}: ${B.theories.length} نظرية، ${B.questions.length} سؤالًا (مواضع الإجابة ${pos.join('/')})، ${B.exercises.length} تمرينًا، ${B.cases.length} موقفًا (مواضع ${JSON.stringify(cpos)})، ${(B.which || []).length} عبارة في «أي نظرية؟»`);
 warns.forEach(w => console.log('WARN ' + w));
 errs.forEach(e => console.log('ERR ' + e));
