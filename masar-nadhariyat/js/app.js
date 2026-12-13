@@ -127,7 +127,19 @@
     s.onerror = function () { cb(null); };
     document.head.appendChild(s);
   }
+  // حالة الجلسة في الذاكرة مفهرسة بالنطاق أو معرّف النظرية أو السؤال، وهذه تتكرر بين الكتب
+  // (all، وinfo-processing وأسئلتها)؛ فتُحفظ لكل كتاب على حدة وتُستعاد عند العودة إليه
+  var SESS = {}, SESSID = null;
+  function sessSwap(id) {
+    if (SESSID === id) return;
+    if (SESSID) SESS[SESSID] = { OPENED: OPENED, FOLD: FOLD, MAPSEL: MAPSEL, STMODE: STMODE, WHO: WHO, FMODE: FMODE, QS: QS, PMODE: PMODE, DR: DR, DRILLIDX: DRILLIDX, WH: WH, WHORD: WHORD, BST: BST, BPICK: BPICK, RE: RE };
+    var s = SESS[id] || { OPENED: {}, FOLD: {}, MAPSEL: {}, STMODE: {}, WHO: null, FMODE: {}, QS: {}, PMODE: {}, DR: {}, DRILLIDX: {}, WH: { i: null }, WHORD: null, BST: { cat: '', status: '', snap: null }, BPICK: {}, RE: {} };
+    OPENED = s.OPENED; FOLD = s.FOLD; MAPSEL = s.MAPSEL; STMODE = s.STMODE; WHO = s.WHO; FMODE = s.FMODE; QS = s.QS; PMODE = s.PMODE;
+    DR = s.DR; DRILLIDX = s.DRILLIDX; WH = s.WH; WHORD = s.WHORD; BST = s.BST; BPICK = s.BPICK; RE = s.RE;
+    ASKRESET = false; SESSID = id;
+  }
   function useBook(b) {
+    sessSwap(b.id);
     B = b; TH = {};
     B.theories.forEach(function (t) { TH[t.id] = t; });
     B.questions = B.questions || []; QID = {}; B.questions.forEach(function (q) { QID[q.id] = q; });
@@ -635,7 +647,13 @@
       (done ? '<div class="actions"><button class="primary" data-act="whonext">علم آخر</button></div>' : '') + '</section>';
   }
   // ما بين قوسين بحروف لاتينية (مثل «(Strange Situation)») يُعزل اتجاهه ولا ينكسر بين سطرين
-  function ltrParen(html) { return html.replace(/\(([A-Za-z][A-Za-z .'-]*)\)/g, '<bdi dir="ltr" class="nw">($1)</bdi>'); }
+  // المصطلح اللاتيني بين قوسين يُعزل باتجاه يسار-يمين حتى لا تنقلب أقواسه إذا التفّ السطر،
+  // ولا يُمنع التفافه إلا إذا كان كلمة واحدة (فالعبارة الطويلة كانت تتجاوز عمود الجدول الجامع)
+  function ltrParen(html) {
+    return html.replace(/\(([A-Za-z][^()<>؀-ٟ٪-ۿ]*)\)/g, function (m, s) {
+      return '<bdi dir="ltr"' + (/\s/.test(s) ? '' : ' class="nw"') + '>(' + s + ')</bdi>';
+    });
+  }
   // صف في جدول الأعلام: العلم والتعريف به وتاريخه، ثم النظرية، ثم ما يميزه من حاشيته، ثم زر الصفحة
   function figRow(f, t) {
     var who = [f.origin, f.institution].filter(Boolean).join('، ') || f.field || '';

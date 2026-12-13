@@ -207,6 +207,16 @@ const AR = s => String(s).replace(/[0-9]/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
     ck((await p.textContent('main .lead')).startsWith('من حواشي الفصل ومتنه'), w + ' nomow figures lead');
     await at('#b/nomow/cognitive/map');
     ck((await p.textContent('main .lead')).includes('من المذكرة'), w + ' nomow map lead');
+
+    // حالة الجلسة في الذاكرة منفصلة لكل كتاب: ترتيب «أي نظرية؟» المخزّن لا ينتقل إلى الكتاب الآخر، ويُستعاد عند العودة
+    const whichOf = async id => { await at('#b/' + id + '/all/which'); return { q: (await p.textContent('.which .qtext')).trim(), n: await p.textContent('.which .counter'), opts: await p.$$eval('.which [data-act="whpick"]', a => a.map(x => x.getAttribute('data-t'))) }; };
+    const thIds = async id => p.evaluate(id => MT.books[id].theories.map(t => t.id), id);
+    for (const [x, y] of [['nomow', 'dhakaa'], ['dhakaa', 'nomow']]) {
+      const a = await whichOf(x), bb = await whichOf(y), ys = await thIds(y), yTexts = await p.evaluate(id => MT.books[id].which.map(z => z.text), y);
+      ck(yTexts.some(t => AR(t) === bb.q || t === bb.q) && bb.opts.every(o => ys.includes(o)) && bb.n.endsWith(AR(yTexts.length)), w + ` which ${x}>${y} shows other book's item: ${bb.q.slice(0, 40)} ${bb.n}`);
+      const back = await whichOf(x);
+      ck(back.q === a.q, w + ` which back to ${x} not restored`);
+    }
     await p.close();
   }
   await b.close();
