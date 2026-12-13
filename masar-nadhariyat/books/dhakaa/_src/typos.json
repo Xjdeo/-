@@ -66,12 +66,6 @@
   "where": "thurstone.card.concepts[2]؛ which-thurstone-2؛ thurstone-q02؛ thurstone-m1"
  },
  {
-  "page": 159,
-  "kind": "خطأ طباعي ظاهر",
-  "text": "«اجراء العمليات الحسابية البسيطة» بلا همزة.",
-  "where": "thurstone.card.concepts[1]؛ thurstone-m1"
- },
- {
   "page": 160,
   "kind": "عدد",
   "text": "عبارة عدد القدرات في الصورة: «وفقاً لنظرية جيلفورد ٥×٥×٦= ١٥٠ قدرة» (تظهر مطبوعة بالترتيب البصري «١٥٠ =٦×٥×٥»)، والنص المستخرج آليًا مشوّه («٦٥٥ ١٥٠»). والعدد يوافق «(١٥٠) قدرة» في ص ١٥٧ وعدد العناصر المسرودة (خمسة محتويات وخمس عمليات وستة نواتج)، فلا تناقض فيه.",
@@ -327,7 +321,7 @@
   "page": 189,
   "kind": "خطأ طباعي ظاهر",
   "text": "عنوان البعد الثالث «فهم وتحليل الانفعالات: توظيف المعرفة الا نفعالية»: مسافة داخل «الانفعالية».",
-  "where": "mayer-salovey.card.concepts[2]؛ mayer-salovey.stages.items[2]؛ mayer-salovey.comparisons[0]"
+  "where": "mayer-salovey.card.concepts[2]؛ mayer-salovey.comparisons[0]"
  },
  {
   "page": 190,
