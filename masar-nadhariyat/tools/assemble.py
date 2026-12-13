@@ -4,6 +4,8 @@
 الاستعمال: python3 tools/assemble.py books/nomow
 يقرأ الملف النظيف إن وجد (theories_clean.json …) وإلا المنقول (migrated_*.json)،
 ثم يدمج المحتوى الجديد (new_part*.json وcases.json وwhich.json) ومعلومات الكتاب (meta.json).
+والكتاب الذي لا نقل فيه (مثل dhakaa) يكتب theories_clean.json كاملًا، ومعه typos.json وpreface.json،
+وفئاته في meta.json، ونطاق صفحاته في meta.pageRanges (فلا تدخل البيانات صفحة خارجه وإن وُجدت صورتها).
 """
 import json
 import os
@@ -31,10 +33,11 @@ def main():
     questions = load(src, 'questions_clean.json', 'migrated_questions.json', default=[])
     exercises = load(src, 'exercises_clean.json', 'migrated_exercises.json', default=[])
     audit = load(src, 'audit_clean.json', 'migrated_audit.json', default=[])
-    cats = load(src, 'migrated_categories.json', default={})
+    cats = load(src, 'migrated_categories.json', default=None) or meta.get('categories', {})
     cases = load(src, 'cases_clean.json', 'cases.json', default=[])
     which = load(src, 'which.json', default=[])
-    typos = []
+    preface = load(src, 'preface.json', default=None)
+    typos = list(load(src, 'typos.json', default=[]))
     by_id = {t['id']: t for t in theories}
     for part in ('new_part1', 'new_part2'):
         d = load(src, part + '_clean.json', part + '.json')
@@ -61,9 +64,13 @@ def main():
     for x in exercises:
         x.pop('oldId', None)
     pages = sorted(int(f[2:-5]) for f in os.listdir(os.path.join(book, 'pages')) if f.endswith('.webp'))
+    if meta.get('pageRanges'):
+        pages = [p for p in pages if any(a <= p <= b for a, b in meta['pageRanges'])]
     out = dict(meta)
     out.update({'pages': pages, 'categories': cats, 'theories': theories, 'questions': questions,
                 'exercises': exercises, 'cases': cases, 'which': which, 'audit': audit, 'typos': typos})
+    if preface:
+        out['preface'] = preface
     js = ('/* مُولَّد بـ tools/assemble.py من books/%s/_src — لا تعدّله يدويًا */\n'
           'window.MT = window.MT || { books: {} };\nMT.books[%s] = %s;\n') % (
         meta['id'], json.dumps(meta['id']), json.dumps(out, ensure_ascii=False, indent=1))
