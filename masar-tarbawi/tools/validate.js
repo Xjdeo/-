@@ -11,6 +11,18 @@ function checkBook(dir) {
   M.units.forEach(u => u.topics.forEach(t => t.nodes.forEach(n => { if ((n[2] < t.from || n[2] > t.to) && !(t.extra || []).includes(n[2])) err.push(u.id + ' «' + t.title + '» node «' + n[0] + '» p' + n[2] + ' outside ' + t.from + '-' + t.to); })));
   const miss = p => (M.course.missingPages || []).some(m => p >= m.from && p <= m.to);
   for (let p = M.course.firstPage || 1; p <= M.course.pageCount; p++) if (!miss(p) && !fs.existsSync(path.join(dir, 'pages', 'p-' + String(p).padStart(2, '0') + '.webp'))) err.push('missing page image ' + p);
+  /* نوع المحتوى في الخلاصة (data/kinds.js): يجب أن يطابق المحاور وعقد المستوى الأول والجداول */
+  const kf = path.join(dir, 'data', 'kinds.js'), KN = ['def', 'div', 'seq', 'rule', 'aim', 'cmp'];
+  if (fs.existsSync(kf)) {
+    const K = load([kf]).kinds || {};
+    Object.keys(K).forEach(uid => { const u = M.units.find(x => x.id === uid), k = K[uid]; if (!u) { err.push('kinds unit ' + uid); return; }
+      if ((k.t || []).length !== u.topics.length) err.push('kinds ' + uid + ' topics ' + (k.t || []).length + ' != ' + u.topics.length);
+      (k.t || []).forEach((v, i) => { const t = u.topics[i]; if (!t || v === null) return;
+        if (typeof v === 'string') { if (!KN.includes(v)) err.push('kinds ' + uid + ' t' + i + ' ' + v); return; }
+        Object.entries(v).forEach(([term, kk]) => { const n = t.nodes.find(x => x[0] === term && !((x[x.length - 1] || {}).lv > 1));
+          if (!n) err.push('kinds ' + uid + ' t' + i + ' node «' + term + '» not a level-1 node'); if (!KN.includes(kk)) err.push('kinds ' + uid + ' «' + term + '» ' + kk); }); });
+      Object.entries(k.c || {}).forEach(([cid, kk]) => { if (!u.comparisons.some(c => c.id === cid)) err.push('kinds ' + uid + ' table ' + cid); if (!KN.includes(kk)) err.push('kinds ' + uid + ' table ' + cid + ' ' + kk); }); });
+  }
   /* تمارين الترتيب والتوصيل (اختيارية) */
   const exf = path.join(dir, 'data', 'exercises.js');
   if (fs.existsSync(exf)) {

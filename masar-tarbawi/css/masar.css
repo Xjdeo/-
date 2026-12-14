@@ -1389,3 +1389,27 @@ tr.rlv3>th{padding-inline-start:48px!important;color:var(--muted)!important;font
  .lvn.lv1,tr.rlv1>*{-webkit-print-color-adjust:exact;print-color-adjust:exact}
  .lvn p{font-size:11pt!important}
 }
+
+/* ===== نموذج: تلوين الخلاصة بحسب نوع المحتوى ===== */
+[data-k="def"]{--k:#4A6A94;--k-bg:#DEE4EC;--k-ink:#435F85}
+[data-k="div"]{--k:#A6732B;--k-bg:#EFE6D9;--k-ink:#7E5721}
+[data-k="seq"]{--k:#3F7F7A;--k-bg:#DCE8E7;--k-ink:#346864}
+[data-k="rule"]{--k:#A0583F;--k-bg:#EEE1DC;--k-ink:#8D4D37}
+[data-k="aim"]{--k:#7D7A3A;--k-bg:#E8E7DC;--k-ink:#64622E}
+[data-k="cmp"]{--k:#7A5A80;--k-bg:#E7E1E8;--k-ink:#705376}
+:root[data-night-mode="true"] [data-k="def"]{--k:#778FAF;--k-bg:#343B45;--k-ink:#AFBDD0}
+:root[data-night-mode="true"] [data-k="div"]{--k:#BC9660;--k-bg:#4F3E25;--k-ink:#CEB28A}
+:root[data-night-mode="true"] [data-k="seq"]{--k:#6F9F9B;--k-bg:#30413D;--k-ink:#95B9B6}
+:root[data-night-mode="true"] [data-k="rule"]{--k:#B8826F;--k-bg:#4D362B;--k-ink:#D5B5AA}
+:root[data-night-mode="true"] [data-k="aim"]{--k:#9E9B6B;--k-bg:#43402A;--k-ink:#B7B693}
+:root[data-night-mode="true"] [data-k="cmp"]{--k:#9B83A0;--k-bg:#42363F;--k-ink:#C5B6C7}
+@media print{[data-k="def"]{--k-bg:#EDF0F4!important}[data-k="div"]{--k-bg:#F6F1EA!important}[data-k="seq"]{--k-bg:#ECF2F2!important}[data-k="rule"]{--k-bg:#F6EEEC!important}[data-k="aim"]{--k-bg:#F2F2EB!important}[data-k="cmp"]{--k-bg:#F2EEF2!important}}
+.kchip{display:inline-block;font-family:var(--ui);font-size:.74rem;font-weight:600;line-height:1.6;padding:0 .65em;border-radius:99px;background:var(--k-bg);color:var(--k-ink);border:1px solid color-mix(in srgb,var(--k) 35%,transparent);vertical-align:middle;margin-inline:0 6px;white-space:nowrap}
+.khead{display:flex;flex-wrap:wrap;align-items:center;gap:6px}.khead .kchip{margin:0}
+.khead .kchip:first-of-type{margin-inline-start:auto}
+.panel.kinded{border-inline-start:4px solid var(--k)}
+.lvn p>.kchip{margin-inline-end:8px;position:relative;top:-1px}
+table.ktable thead th{background:var(--k-bg);color:var(--navy);border-bottom-color:var(--k)}
+:root[data-night-mode="true"] table.ktable thead th{background:var(--k-bg)!important;color:var(--k-ink)!important;border-bottom-color:var(--k)!important}
+.klegend{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:4px 0 14px}.klegend .kchip{margin:0}
+@media print{.kchip,.panel.kinded,table.ktable thead th{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
