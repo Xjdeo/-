@@ -4,7 +4,7 @@
 
 ## أين كل شيء
 - **المصدر:** هذا المجلد `masar-tarbawi/` في المستودع `Xjdeo/-`، الفرع `ccr-abd46f40-rzjsnq`. لا نسخة أحدث في مكان آخر.
-- **الموقع المنشور:** https://claude.ai/artifact/EFdXuQVaryPoarRMteexRC، آخر إصدار **v67**. الرابط خاص بصاحب المشروع.
+- **الموقع المنشور:** https://claude.ai/artifact/EFdXuQVaryPoarRMteexRC، آخر إصدار **v68**. الرابط خاص بصاحب المشروع.
 - **المهارة:** `skills/masar-project/` (والحزمة `skills/masar-project.skill` لرفعها في إعدادات الحساب). حُدّثت للكتب التسعة وقرارات v54–v58.
 - **سجل كل كتاب:** `books/<id>/STRUCTURE.md`، وتقارير المراجعة في `books/<id>/review/`.
 
