@@ -8,8 +8,6 @@ MASAR.kinds = {
   "t": [
    "def",
    {
-    "استراتيجية التدريس": "def",
-    "العملية التعليمية": "def",
     "أركان العملية التعليمية": "div"
    },
    "def",
@@ -53,7 +51,7 @@ MASAR.kinds = {
   "c": {
    "classes": "div",
    "lecture": "seq",
-   "demo": "div"
+   "demo": "cmp"
   }
  },
  "u4": {
@@ -76,7 +74,8 @@ MASAR.kinds = {
   ],
   "c": {
    "coop": "cmp",
-   "roleplay": "div"
+   "roleplay": "cmp",
+   "psexamples": "seq"
   }
  },
  "u5": {
@@ -98,7 +97,8 @@ MASAR.kinds = {
   ],
   "c": {
    "tps": "seq",
-   "mcprinc": "rule"
+   "mcprinc": "rule",
+   "kwl": "seq"
   }
  },
  "u6": {

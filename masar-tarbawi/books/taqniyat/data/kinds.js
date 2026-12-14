@@ -18,7 +18,7 @@ MASAR.kinds = {
    null
   ],
   "c": {
-   "defs": "cmp",
+   "defs": "def",
    "techVsMedia": "cmp",
    "studentTeacher": "aim",
    "goalsFunctions": "aim",
@@ -30,7 +30,7 @@ MASAR.kinds = {
    "def",
    "aim",
    "aim",
-   null,
+   "def",
    null,
    null,
    null,
@@ -65,13 +65,15 @@ MASAR.kinds = {
   ],
   "c": {
    "procedures": "seq",
-   "principlesVsProcedures": "cmp",
    "systems": "div"
   }
  },
  "u5": {
   "t": [
-   "def",
+   {
+    "التعريف": "def",
+    "الغاية": "aim"
+   },
    "div",
    {
     "تعريفه": "def"

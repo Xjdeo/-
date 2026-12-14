@@ -18,7 +18,7 @@ MASAR.kinds = {
   ],
   "c": {
    "tradVsModern": "cmp",
-   "termsChain": "def",
+   "termsChain": "cmp",
    "islamVsPhilosophies": "cmp",
    "abstractionLevels": "div"
   }
@@ -51,8 +51,6 @@ MASAR.kinds = {
  "u3": {
   "t": [
    {
-    "في التربية القديمة": "def",
-    "في التربية الحديثة": "def",
     "المعايير ١–٤": "rule",
     "المعايير ٥–٨": "rule",
     "المعايير ٩–١١": "rule"
@@ -93,7 +91,6 @@ MASAR.kinds = {
    "oldVsNewMethods": "cmp",
    "methodClassification": "div",
    "latestClassification": "div",
-   "sevenMethods": "def",
    "stepsCompare": "seq"
   }
  },
@@ -138,16 +135,20 @@ MASAR.kinds = {
     "تعريف الاختبارات الموضوعية": "def"
    },
    "div",
-   null,
-   null,
-   null,
+   {
+    "الغرض الأساسي منه": "aim"
+   },
+   "div",
+   "div",
    null
   ],
   "c": {
    "evalImportance": "aim",
    "objectiveTests": "div",
    "essayVsObjective": "cmp",
-   "writtenTests": "div"
+   "writtenTests": "div",
+   "skillTests": "div",
+   "affectiveMethods": "div"
   }
  }
 };

@@ -7,7 +7,7 @@ MASAR.kinds = {
  "u1": {
   "t": [
    null,
-   null,
+   "aim",
    "def"
   ],
   "c": {
@@ -28,8 +28,12 @@ MASAR.kinds = {
    null,
    null,
    null,
-   null,
-   null,
+   {
+    "وظيفتها": "aim"
+   },
+   {
+    "ما يتطلبه التعلم الفعال": "rule"
+   },
    null,
    {
     "أهميته": "aim"
@@ -40,9 +44,16 @@ MASAR.kinds = {
  "u4": {
   "t": [
    "aim",
-   null,
-   null,
-   null,
+   {
+    "معناه": "def"
+   },
+   {
+    "معناه": "def"
+   },
+   {
+    "معناه": "def",
+    "شرطه": "rule"
+   },
    "aim"
   ],
   "c": {
@@ -61,10 +72,18 @@ MASAR.kinds = {
  },
  "u6": {
   "t": [
-   null,
+   {
+    "تصنيفات البحوث التربوية": "div",
+    "التصنيف بحسب الزمن": "div"
+   },
    "div",
-   null,
-   null,
+   {
+    "غايتها": "aim"
+   },
+   {
+    "شكلاها": "div",
+    "أيهما أدق": "cmp"
+   },
    null,
    {
     "معنى التجريب": "def",
@@ -75,7 +94,9 @@ MASAR.kinds = {
   "c": {
    "timeMethods": "div",
    "longVsCross": "cmp",
-   "groups": "cmp"
+   "groups": "cmp",
+   "studyTypes": "div",
+   "variables": "div"
   }
  }
 };

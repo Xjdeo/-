@@ -66,7 +66,9 @@ MASAR.kinds = {
    null,
    null
   ],
-  "c": {}
+  "c": {
+   "decisions": "div"
+  }
  },
  "u4": {
   "t": [
@@ -129,7 +131,11 @@ MASAR.kinds = {
     "مفهوم الإدارة المالية": "def",
     "أهميتها في المؤسسة (المدرسة)": "aim"
    },
-   null,
+   {
+    "المرحلة الأولى: التأسيس": "seq",
+    "المرحلة الثانية: التنفيذ": "seq",
+    "المرحلة الثالثة: التطوير": "seq"
+   },
    {
     "مفهوم التربية": "def"
    },
@@ -146,9 +152,7 @@ MASAR.kinds = {
   ],
   "c": {
    "finneeds": "seq",
-   "funding": "div",
-   "budgetStages": "seq",
-   "schoolBudget": "cmp"
+   "budgetStages": "seq"
   }
  },
  "u6": {
@@ -177,10 +181,9 @@ MASAR.kinds = {
   ],
   "c": {
    "misElements": "div",
-   "decisionTypes": "div",
+   "decisionTypes": "cmp",
    "hrSystems": "div",
-   "dbComponents": "div",
-   "mgmtRel": "aim"
+   "dbComponents": "div"
   }
  },
  "u7": {
@@ -207,7 +210,8 @@ MASAR.kinds = {
   ],
   "c": {
    "timePrinciples": "rule",
-   "timeKinds": "div"
+   "timeKinds": "div",
+   "timeMatrix": "div"
   }
  },
  "u8": {
@@ -234,7 +238,7 @@ MASAR.kinds = {
    }
   ],
   "c": {
-   "commKinds": "cmp",
+   "commKinds": "div",
    "formalInformal": "cmp",
    "commDirections": "div",
    "commElements": "div",
@@ -255,7 +259,8 @@ MASAR.kinds = {
   "c": {
    "makeVsTake": "cmp",
    "decisionSteps": "seq",
-   "progNon": "cmp"
+   "progNon": "cmp",
+   "decisionDims": "div"
   }
  },
  "u10": {

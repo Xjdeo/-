@@ -20,7 +20,7 @@ MASAR.kinds = {
   "c": {
    "goals": "aim",
    "schools": "div",
-   "confusable-fields": "div",
+   "confusable-fields": "cmp",
    "methods": "div",
    "observation": "div"
   }
@@ -67,11 +67,12 @@ MASAR.kinds = {
    null,
    null,
    "div",
-   null,
+   "div",
    null
   ],
   "c": {
-   "primary-secondary": "cmp"
+   "primary-secondary": "cmp",
+   "needs": "div"
   }
  },
  "u6": {
@@ -84,8 +85,10 @@ MASAR.kinds = {
    {
     "أنواع الانتباه": "div"
    },
-   null,
-   null
+   {
+    "من شروط الإدراك": "rule"
+   },
+   "div"
   ],
   "c": {
    "intelligence": "cmp",
@@ -108,7 +111,8 @@ MASAR.kinds = {
   ],
   "c": {
    "stages": "seq",
-   "tests": "cmp"
+   "tests": "cmp",
+   "qualities": "rule"
   }
  }
 };

@@ -6,12 +6,12 @@ window.MASAR = window.MASAR || {};
 MASAR.kinds = {
  "u1": {
   "t": [
-   null,
+   "aim",
    "def",
    "aim"
   ],
   "c": {
-   "diffTypes": "div",
+   "diffTypes": "cmp",
    "measureGoals": "aim"
   }
  },
@@ -21,7 +21,9 @@ MASAR.kinds = {
    null,
    "seq"
   ],
-  "c": {}
+  "c": {
+   "precisionFields": "cmp"
+  }
  },
  "u3": {
   "t": [
@@ -36,6 +38,7 @@ MASAR.kinds = {
   "t": [
    null,
    {
+    "الأمور الواجب مراعاتها عند تصميم الاستبانة": "rule",
     "خطوات تصميم الاستبانة": "seq"
    },
    "rule",
@@ -60,18 +63,21 @@ MASAR.kinds = {
    {
     "تعريف الملاحظة": "def"
    },
-   null
+   {
+    "الاختبار (The Test): تعريفه": "def"
+   }
   ],
   "c": {
    "interviewVsQuest": "cmp",
-   "interviewProsCons": "cmp"
+   "measureTools": "def"
   }
  },
  "u6": {
   "t": [
    {
     "تعريف التقويم التربوي": "def",
-    "تعريف آخر": "def"
+    "تعريف آخر": "def",
+    "ما يسهم فيه التقويم": "aim"
    },
    "cmp",
    null,
