@@ -7,6 +7,9 @@
 const LIB = MASAR.library, BOOKS = {}; LIB.books.forEach(b => { BOOKS[b.id] = b; });
 const LEGACY = LIB.books.find(b => b.legacy) || LIB.books[0];   // روابط النسخة الأولى (دون معرّف كتاب) تفتح هذا الكتاب
 let BOOK = null, C, UNITS, QS, CATS, U, Q, ALL;                  // الكتاب المفتوح وبياناته
+/* اسم نص الكتاب في عبارات الموقع: «المذكرة» افتراضًا، أو course.docWord (مثل «الفصل») مع course.docMasc للمذكر */
+const DW = () => (C && C.docWord) || 'المذكرة';
+const DG = (f, m) => (C && C.docMasc) ? m : f;   // صيغة المؤنث أو المذكر
 let EX = [], EXI = {};                                            // تمارين الترتيب والتوصيل للكتاب المفتوح
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -24,10 +27,10 @@ function bindData(d) {
   U = {}; UNITS.forEach(u => { U[u.id] = u; });
   Q = {}; QS.forEach(q => { Q[q.id] = q; });
   UNITS.forEach(u => { u.topics.forEach((t, i) => { t.unitId = u.id; t.idx = i; }); u.comparisons.forEach(c => { c.unitId = u.id; c.key = u.id + ':' + c.id; }); u.figures.forEach(f => { f.unit = u.id; }); });
-  /* نطاق «المقرر كاملًا»: يجمع محاور الوحدات ومقارناتها وأعلامها بترتيب المذكرة */
+  /* نطاق «المقرر كاملًا»: يجمع محاور الوحدات ومقارناتها وأعلامها بترتيب نص الكتاب */
   const from = Math.min(...UNITS.map(u => u.from)), to = Math.max(...UNITS.map(u => u.to));
-  ALL = { id: 'all', number: '', name: 'المقرر كاملًا', title: 'المذكرة كاملة: ' + allUnitsLabel() + ' معًا', isAll: true,
-    subject: 'جميع المحاور والمقارنات والأعلام والأسئلة، بترتيب المذكرة من ص ' + AR(from) + ' إلى ص ' + AR(to), from, to,
+  ALL = { id: 'all', number: '', name: 'المقرر كاملًا', title: DW() + DG(' كاملة: ', ' كاملًا: ') + allUnitsLabel() + ' معًا', isAll: true,
+    subject: 'جميع المحاور والمقارنات والأعلام والأسئلة، بترتيب ' + DW() + ' من ص ' + AR(from) + ' إلى ص ' + AR(to), from, to,
     topics: UNITS.flatMap(u => u.topics), comparisons: UNITS.flatMap(u => u.comparisons), figures: UNITS.flatMap(u => u.figures) };
   U.all = ALL;
 }
@@ -405,7 +408,7 @@ function paintChrome() {
 }
 function rerender() { const y = window.scrollY; render(false); window.scrollTo({ top: y }); }
 
-const foot = () => `<footer>المرجع: ${esc(C.reference)}، ${esc(C.author)}، ${esc(C.institution)}. ${esc(C.pageNote || 'أرقام الصفحات هي أرقام المذكرة المطبوعة، وهي مطابقة لترتيب صفحات ملف PDF.')} المحتوى ملخص تعليمي للمذاكرة، والأسئلة والتعليلات صياغات تعليمية مبنية على المذكرة، وليست أسئلة رسمية ولا توقعات مؤكدة للاختبار. الصياغات الموسومة «تعليمية» من إعداد الموقع.</footer>`;
+const foot = () => `<footer>المرجع: ${esc(C.reference)}، ${esc(C.author)}، ${esc(C.institution)}. ${esc(C.pageNote || 'أرقام الصفحات هي أرقام ' + DW() + DG(' المطبوعة', ' المطبوع') + '، وهي مطابقة لترتيب صفحات ملف PDF.')} المحتوى ملخص تعليمي للمذاكرة، والأسئلة والتعليلات صياغات تعليمية مبنية على ${DW()}، وليست أسئلة رسمية ولا توقعات مؤكدة للاختبار. الصياغات الموسومة «تعليمية» من إعداد الموقع.</footer>`;
 const head = (k, title, desc) => `<div class="eyebrow">${k}</div><h1>${title}</h1>${desc ? `<p class="muted">${desc}</p>` : ''}`;
 
 /* ---------- الترحيب والمكتبة وعن الكتاب ---------- */
@@ -472,9 +475,9 @@ function libraryView() {
   // تابع من حيث توقفت: بطاقة مختصرة لآخر كتاب فتحه الطالب، إن كان جاهزًا
   const resumeBook = lastId && LIB.books.find(b => b.id === lastId && b.status === 'ready');
   const resumeHtml = resumeBook ? `<section class="resume-card" aria-label="تابع من حيث توقفت"><p><span>آخر كتاب فتحته</span><strong>${esc(resumeBook.title)}</strong></p><button class="primary" onclick="M.openBook('${resumeBook.id}')">تابع الكتاب</button></section>` : '';
-  // تجميع: المذكرات المقررة أولًا، ثم الملخصات والمقالات
+  // تجميع: المذكرات المقررة أولًا، ثم الملخصات والفصول والمقالات
   const isMemo = b => /^مذكرة/.test(b.kind || '');
-  const groupsHtml = [['مذكرات مقررة', LIB.books.filter(isMemo)], ['ملخصات ومقالات', LIB.books.filter(b => !isMemo(b))]]
+  const groupsHtml = [['مذكرات مقررة', LIB.books.filter(isMemo)], ['ملخصات وفصول ومقالات', LIB.books.filter(b => !isMemo(b))]]
     .filter(([, list]) => list.length)
     .map(([title, list]) => `<h2 class="lib-group-h">${title}</h2><ol class="books" aria-label="${title}">${list.map(card).join('')}</ol>`).join('');
   $('#main').innerHTML = `<section class="course-hero library-hero">
@@ -511,14 +514,14 @@ function aboutView() {
    <p>يضم بنك هذا الكتاب ${countQ(QS.length)} اختيار من متعدد (أربعة بدائل وإجابة صحيحة واحدة)، انتُقيت لقياس التعريفات الأساسية وشروط المفاهيم والفروق التي يسهل الخلط بينها. لكل سؤال تعليل يبين سبب صحة الإجابة، وسبب استبعاد أقرب بديل، وإحالة إلى الصفحة. التفاصيل الدقيقة الأخرى في الخرائط والمقارنات والخلاصات.</p>
    <p class="small">لا تمثّل الأسئلة ولا توزيعها ولا صعوبتها الاختبار الرسمي؛ لا يوجد دليل على ذلك.</p></section>
   <section class="panel"><h2>سجل التغطية</h2>
-   <p class="small">${esc(C.unitNote)} حالة «مدقق»: راجع المحتوى والأسئلة ثلاثة مراجعين مستقلين من نماذج الذكاء الاصطناعي على صور صفحات المذكرة الأصلية، ولم يراجعها صاحب الموقع مراجعة نهائية بعد. فإن وجدت ما يخالف المذكرة فالمذكرة هي المرجع.</p>
+   <p class="small">${esc(C.unitNote)} حالة «مدقق»: راجع المحتوى والأسئلة ثلاثة مراجعين مستقلين من نماذج الذكاء الاصطناعي على صور صفحات ${DW()}${DG(' الأصلية', ' الأصلي')}، ولم يراجعها صاحب الموقع مراجعة نهائية بعد. فإن وجدت ما يخالف ${DW()} ف${DW()}${DG(' هي', ' هو')} المرجع.</p>
    <div class="scroll"><table class="cov"><thead><tr><th scope="col">الوحدة</th><th scope="col">الصفحات</th><th scope="col">المحاور</th><th scope="col">محاور ممثلة في البنك</th><th scope="col">الأسئلة</th><th scope="col">الحالة</th></tr></thead><tbody>${cov}</tbody></table></div>
    <p class="tbl-note">${esc(C.outsideNote)}</p></section>
-  <section class="panel"><h2>ملاحظات التدقيق على نص المذكرة</h2>
+  <section class="panel"><h2>ملاحظات التدقيق على نص ${DW()}</h2>
    <p class="small">مواضع نُقلت كما وردت دون تصحيح أو استكمال بالتخمين؛ يُستحسن مراجعتها مع أستاذ المقرر.</p>
    <ul class="issues">${DATA[BOOK.id].auditNotes.map(n => `<li>${n}</li>`).join('')}</ul></section>
-  ${DATA[BOOK.id].memoRefs.length === 0 ? '' : `<section class="panel"><h2>مراجع المذكرة</h2>
-   <p class="small">${esc(C.refsNote)} الإحالات بين الأقواس في المحتوى هي نسبة المذكرة القول إلى هذه المراجع.</p>
+  ${DATA[BOOK.id].memoRefs.length === 0 ? '' : `<section class="panel"><h2>مراجع ${DW()}</h2>
+   <p class="small">${esc(C.refsNote)} الإحالات بين الأقواس في المحتوى هي نسبة ${DW()} القول إلى هذه المراجع.</p>
    <ul class="issues">${DATA[BOOK.id].memoRefs.map(r => `<li>${esc(r)}</li>`).join('')}</ul>${C.refsPage ? srcBtn(C.refsPage) : ''}</section>`}${foot()}`;
 }
 
@@ -587,7 +590,7 @@ function startSteps(all) {
       btns: b("M.go('#unit-all-summary')", tabLabel(ALL, 'summary')) },
     { t: 'افهم المفاهيم وعلاقاتها', d: 'الخرائط تربط المحاور بفروعها، والمقارنات تميّز المتشابه.', done: !!(seen.maps || seen.compare), go: "M.go('#unit-all-maps')",
       btns: b("M.go('#unit-all-maps')", 'خرائط المفاهيم') + b("M.go('#unit-all-compare')", 'المقارنات') + (tabs.includes('figures') ? b("M.go('#figures')", 'الأعلام والنظريات') : '') },
-    { t: 'تدرّب وصحّح أخطاءك', d: all.answered ? `أجبت عن ${AR(all.answered)} من ${AR(all.total)} سؤالًا، والأسئلة الخاطئة تعود إليك في المراجعة.` : 'أسئلة على المقرر كله، مع تعليل كل إجابة من نص المذكرة.',
+    { t: 'تدرّب وصحّح أخطاءك', d: all.answered ? `أجبت عن ${AR(all.answered)} من ${AR(all.total)} سؤالًا، والأسئلة الخاطئة تعود إليك في المراجعة.` : 'أسئلة على المقرر كله، مع تعليل كل إجابة من نص ' + DW() + '.',
       done: all.total > 0 && all.answered === all.total, go: practiceGo,
       btns: b(practiceGo, 'التدريب الموضوعي') + drills.map(id => b(`M.go('#unit-all-${id}')`, tabLabel(ALL, id))).join('') },
     { t: 'قِس نفسك', d: hist.length ? `آخر نتيجة في الاختبار الشامل: ${AR(hist[0].s)} من ${AR(hist[0].t)}.` : 'اختبار بوقت محدد، لا يظهر تصحيحه إلا بعد التسليم.', done: hist.length > 0, go: "M.go('#mock')",
@@ -619,7 +622,7 @@ function guidance(rows) {
 function renderAside() {
   if (R.mode !== 'unit') { $('#chapterContext').innerHTML = ''; $('#nav').innerHTML = ''; return; }
   const u = scopeU(), s = unitStats(u.id);
-  $('#chapterContext').innerHTML = `<button class="back-link" onclick="M.go('#course')">لوحة المقرر</button><span class="ctx-num" style="font-size:1rem">كل</span><span class="ctx-name">نطاق المذكرة كاملة · ص ${pagesOf(ALL)}</span><strong>المقرر كاملًا</strong>`;
+  $('#chapterContext').innerHTML = `<button class="back-link" onclick="M.go('#course')">لوحة المقرر</button><span class="ctx-num" style="font-size:1rem">كل</span><span class="ctx-name">نطاق ${DW()}${DG(' كاملة', ' كاملًا')} · ص ${pagesOf(ALL)}</span><strong>المقرر كاملًا</strong>`;
   const vis = tabsFor(u), has = id => vis.some(t => t[0] === id);
   const btn = t => `<button class="${R.tab === t[0] ? 'active' : ''}" ${R.tab === t[0] ? 'aria-current="page"' : ''} onclick="M.go('#unit-${u.id}-${t[0]}')"><span class="nav-glyph" aria-hidden="true">${ic(t[2], '')}</span>${tabLabel(u, t[0])}</button>`;
   $('#nav').classList.toggle('open', actsOpen);
@@ -684,8 +687,8 @@ function allHome() {
   const u = ALL, s = unitStats('all'), n = s.total;
   const label = !s.answered ? 'ابدأ التدريب' : s.answered < n ? 'تابع التدريب' : 'أعد التدريب';
   const ex = store.get('exam:all', null);
-  $('#main').innerHTML = `<section class="hero"><div class="eyebrow">المقرر كاملًا · ص ${pagesOf(u)}</div><h1>المذكرة كلها في مكان واحد</h1>
-  <p>هذا النطاق يعرض أنشطة ${allUnitsGen()} متصلة بترتيب المذكرة: ${AR(u.topics.length)} محورًا، و${AR(u.comparisons.length)} مقارنة، و${AR(u.figures.length)} مدخلًا للأعلام، و${AR(n)} سؤالًا.</p>
+  $('#main').innerHTML = `<section class="hero"><div class="eyebrow">المقرر كاملًا · ص ${pagesOf(u)}</div><h1>${DW()}${DG(' كلها', ' كله')} في مكان واحد</h1>
+  <p>هذا النطاق يعرض أنشطة ${allUnitsGen()} متصلة بترتيب ${DW()}: ${AR(u.topics.length)} محورًا، و${AR(u.comparisons.length)} مقارنة، و${AR(u.figures.length)} مدخلًا للأعلام، و${AR(n)} سؤالًا.</p>
   <div class="actions"><button class="primary has-ic" data-ic="play" onclick="M.startPractice('all', ${s.answered === n ? 'true' : 'false'})">${ic('play')}${label}</button><button onclick="M.go('#mock')">${ex && !ex.submitted ? 'تابع الاختبار الشامل' : 'الاختبار الشامل'}</button></div>
   <p class="resume">${!s.answered ? 'لم تبدأ بعد.' : `أجبت عن ${AR(s.answered)} من ${AR(n)}، منها ${AR(s.correct)} صحيحة${s.wrong ? ' و' + AR(s.wrong) + ' خاطئة' : ''}.`} التقدم هنا هو تقدمك نفسه في الوحدات؛ السؤال الواحد يُحسب مرة واحدة أينما أجبت عنه.</p></section>
   ${actMap(u)}
@@ -899,7 +902,7 @@ function drillsView(u) {
   DRI[key] = i;
   const x = list[i], st = drState(x), total = drTotal(x), r = res[x.id], done = list.filter(e => res[e.id]).length;
   let h = head(scopeName(u) + (u.isAll ? '' : ' · ص ' + pagesOf(u)), isO ? 'تمارين الترتيب' : 'تمارين التوصيل',
-    (isO ? 'رتّب عناصر كل تسلسل كما ورد في المذكرة، بزرّي أعلى وأسفل.' : 'صِل كل عنصر بما يقابله في المذكرة، باختيار المقابل من القائمة.') + ' لا يظهر التصحيح قبل أن تضغط «تحقق». نتائج التمارين تُحفظ مستقلة، ولا تدخل في إحصاءات الأسئلة.');
+    (isO ? 'رتّب عناصر كل تسلسل كما ورد في ' + DW() + '، بزرّي أعلى وأسفل.' : 'صِل كل عنصر بما يقابله في ' + DW() + '، باختيار المقابل من القائمة.') + ' لا يظهر التصحيح قبل أن تضغط «تحقق». نتائج التمارين تُحفظ مستقلة، ولا تدخل في إحصاءات الأسئلة.');
   h += `<div class="dr-bar"><label class="small" for="drsel">التمرين</label><select id="drsel" onchange="M.drSel('${u.id}','${kind}',this.value)">${list.map((e, j) => { const rr = res[e.id];
       return `<option value="${j}" ${j === i ? 'selected' : ''}>${esc(AR(j + 1) + '. ' + (u.isAll ? U[e.unit].name + ' — ' : '') + e.title + (rr ? ' (آخر نتيجة ' + AR(rr.last) + ' من ' + AR(rr.total) + ')' : ''))}</option>`; }).join('')}</select>
     <p class="small" style="margin:0">ما حللته من هذه التمارين: ${AR(done)} من ${AR(list.length)}.</p></div>
@@ -912,7 +915,7 @@ function drillsView(u) {
   } else {
     const sc = drScore(x, st), all = sc === total;
     h += `<div class="quiz-feedback ${all ? 'feedback-correct' : 'feedback-wrong'}" role="status" tabindex="-1" id="drfb"><p class="fb-h">${all ? 'كل العناصر في موضعها الصحيح' : 'صحيح ' + AR(sc) + ' من ' + AR(total)}</p>
-      ${isO && !all ? `<p style="margin:.4em 0 .2em"><strong>الترتيب الصحيح كما في المذكرة</strong></p><ol class="ar-list" style="margin:0;padding-inline-start:1.4em">${x.items.map(t => `<li>${esc(t)}</li>`).join('')}</ol>` : ''}
+      ${isO && !all ? `<p style="margin:.4em 0 .2em"><strong>الترتيب الصحيح كما في ${DW()}</strong></p><ol class="ar-list" style="margin:0;padding-inline-start:1.4em">${x.items.map(t => `<li>${esc(t)}</li>`).join('')}</ol>` : ''}
       ${x.note ? `<p class="small" style="margin:.6em 0 0">${esc(x.note)}</p>` : ''}
       <div class="actions" style="margin-bottom:0">${(x.pages || [x.page]).map(p => srcBtn(p)).join('')}${x.topic != null ? `<button class="has-ic" data-ic="pin" onclick="M.openMap('${x.unit}',${x.topic})">${ic('pin')}خريطة المحور</button>` : ''}<button class="has-ic" data-ic="retry" onclick="M.drReset('${x.id}')">${ic('retry')}أعد التمرين</button>${i < list.length - 1 ? `<button class="primary" onclick="M.drStep('${u.id}','${kind}',1)">التمرين التالي</button>` : ''}</div></div>`;
   }
@@ -1041,7 +1044,7 @@ function mapsView(u) {
   const crossNote = u.isAll && nextT && nextT.unitId !== t.unitId ? `<p class="small">آخر محاور ${tu.name}؛ «المحور التالي» ينقلك إلى ${U[nextT.unitId].name}.</p>` : '';
   $('#main').innerHTML = head('خريطة تفاعلية، ' + AR(ti + 1) + ' من ' + AR(u.topics.length) + (u.isAll ? '، ' + tu.name : ''), 'خرائط ' + scopeName(u), 'اختر محورًا ثم اضغط فروعه لقراءة الشرح. حاول إعادة بناء الخريطة من ذاكرتك بعد قراءتها.') +
   `<div class="toolbar"><select class="topic-pick" aria-label="اختر محور الخريطة" onchange="M.mapTopic(+this.value)">${opts}</select>${srcBtn(t.from)}</div>
-  <div class="panel"><div class="small">${u.isAll ? tu.name + ': ' + esc(tu.title) + ' · ' : ''}المذكرة ص ${tPages(t)}</div><p>${esc(t.intro)}</p>
+  <div class="panel"><div class="small">${u.isAll ? tu.name + ': ' + esc(tu.title) + ' · ' : ''}${DW()} ص ${tPages(t)}</div><p>${esc(t.intro)}</p>
    ${tPath(t)}<div class="maproot"><strong>${esc(t.title)}</strong></div>
    <div class="branches">${t.nodes.map((n, i) => `<button class="branch lv${nLv(n)}" aria-expanded="${b === i}" aria-controls="branchdetail" onclick="M.mapBranch(${i})"><span>${nMark(n)}${esc(n[0])}</span>${nParent(t.nodes, i) ? `<small class="under">فرع من: ${esc(nParent(t.nodes, i)[0])}</small>` : ''}<small>${b === i ? 'الفرع مفتوح' : 'اضغط لقراءة العلاقة والشرح'} ←</small></button>`).join('')}</div>
    ${b >= 0 ? `<div class="detail" id="branchdetail" tabindex="-1">${nParent(t.nodes, b) ? `<div class="tpath">فرع من: ${esc(nParent(t.nodes, b)[0])}</div>` : ''}<h3>${esc(t.nodes[b][0])}</h3><p>${esc(t.nodes[b][1])}</p><div class="src-row">${srcBtn(t.nodes[b][2], 'راجع الأصل · ص ' + nPage(t.nodes[b]))}</div></div>` : '<p class="small" style="text-align:center;margin-top:20px" id="branchdetail">تتفرع الفكرة الرئيسة إلى المفاهيم المرتبطة بها</p>'}
@@ -1062,9 +1065,9 @@ function compareView(u) {
   const opt = x => `<option value="${x.key}" ${x.key === key ? 'selected' : ''}>${esc(x.title)}</option>`;
   const opts = u.isAll ? UNITS.map(x => `<optgroup label="${x.name}">${x.comparisons.map(opt).join('')}</optgroup>`).join('') : u.comparisons.map(opt).join('');
   const prev = u.comparisons[ci - 1], next = u.comparisons[ci + 1];
-  $('#main').innerHTML = head('الفهم بالمقارنة، ' + scopeName(u) + (u.isAll ? '، ' + AR(ci + 1) + ' من ' + AR(u.comparisons.length) : ''), 'افصل بين الأفكار المتشابهة', 'قارن وفق معيار ثابت، ثم استرجع الفرق مع مثال من المذكرة.') +
+  $('#main').innerHTML = head('الفهم بالمقارنة، ' + scopeName(u) + (u.isAll ? '، ' + AR(ci + 1) + ' من ' + AR(u.comparisons.length) : ''), 'افصل بين الأفكار المتشابهة', 'قارن وفق معيار ثابت، ثم استرجع الفرق مع مثال من ' + DW() + '.') +
   `<div class="toolbar"><select aria-label="اختر المقارنة" onchange="M.cmp('${u.id}',this.value)">${opts}</select>${srcBtn(firstNum(c.ref))}</div>
-  <p class="small">${u.isAll ? '<strong>' + U[c.unitId].name + '</strong> · ' : ''}${esc(c.desc)} الإحالة: ${esc(c.ref)}.</p>${tableHtml(c)}${c.note ? `<p class="tbl-note">${esc(c.note)}</p>` : '<p class="tbl-note">محتوى الجدول من المذكرة، بصياغة مختصرة.</p>'}
+  <p class="small">${u.isAll ? '<strong>' + U[c.unitId].name + '</strong> · ' : ''}${esc(c.desc)} الإحالة: ${esc(c.ref)}.</p>${tableHtml(c)}${c.note ? `<p class="tbl-note">${esc(c.note)}</p>` : '<p class="tbl-note">محتوى الجدول من ' + DW() + '، بصياغة مختصرة.</p>'}
   <div class="actions nav-row"><button class="has-ic" data-ic="prev" ${prev ? '' : 'disabled'} onclick="M.cmp('${u.id}','${prev ? prev.key : ''}')">${ic('prev')}المقارنة السابقة</button><button class="primary has-ic" data-ic="next" ${next ? '' : 'disabled'} onclick="M.cmp('${u.id}','${next ? next.key : ''}')">المقارنة التالية${ic('next')}</button></div>` + foot();
 }
 
@@ -1080,7 +1083,7 @@ function figTable(list) {
 }
 function unitFigures(u) {
   const list = u.figures;
-  $('#main').innerHTML = head('الأعلام والنظريات · ' + scopeName(u), u.isAll ? 'الأعلام والنظريات في المقرر' : 'الأعلام والنظريات في الوحدة', (u.isAll ? 'جميع الأسماء والنظريات الواردة في المذكرة، مرتبة بترتيب ورودها' : 'الأسماء والنظريات الواردة في هذه الوحدة') + ' كما عرضتها المذكرة، دون إضافة تواريخ أو معلومات من خارجها.') + figTable(list) +
+  $('#main').innerHTML = head('الأعلام والنظريات · ' + scopeName(u), u.isAll ? 'الأعلام والنظريات في المقرر' : 'الأعلام والنظريات في الوحدة', (u.isAll ? 'جميع الأسماء والنظريات الواردة في ' + DW() + '، مرتبة بترتيب ورودها' : 'الأسماء والنظريات الواردة في هذه الوحدة') + DG(' كما عرضتها ', ' كما عرضها ') + DW() + '، دون إضافة تواريخ أو معلومات من خارجها.') + figTable(list) +
    (u.isAll ? '<p class="tbl-note">' + esc(C.figNoteShort || '') + ' للبحث بالاسم والتصفية بالوحدة استخدم صفحة «الأعلام والنظريات» العامة.</p><div class="actions"><button onclick="M.go(\'#figures\')">البحث في الأعلام</button></div>' : `<div class="actions"><button onclick="M.go('#figures')">كل الأعلام في المقرر</button></div>`) + foot();
 }
 let figF = { unit: 'all', q: '', sort: 'unit' };
@@ -1088,7 +1091,7 @@ function figuresView() {
   const all = allFigures();
   const filt = () => { const r = all.filter(f => (UF === 'all' || f.unit === UF) && (!figF.q || (f.name + f.idea + f.explain + f.field).includes(figF.q))); return figF.sort === 'name' ? r.slice().sort((a, b) => a.name.localeCompare(b.name, 'ar')) : r; };
   const list = filt();
-  $('#main').innerHTML = head(UF === 'all' ? 'المقرر كله' : U[UF].name, 'الأعلام والنظريات', 'جدول بالأعلام والنظريات التي وردت في المذكرة فعلًا: اسم العلم، ونظريته أو فكرته، وسياق ورودها، وشرح مركز، والوحدة والصفحة. لم تُضف تواريخ أو معلومات من خارج المذكرة؛ وما ورد من تواريخ فهو كما في المذكرة.') +
+  $('#main').innerHTML = head(UF === 'all' ? 'المقرر كله' : U[UF].name, 'الأعلام والنظريات', 'جدول بالأعلام والنظريات التي وردت في ' + DW() + ' فعلًا: اسم العلم، ونظريته أو فكرته، وسياق ورودها، وشرح مركز، والوحدة والصفحة. لم تُضف تواريخ أو معلومات من خارج ' + DW() + '؛ وما ورد من تواريخ فهو كما في ' + DW() + '.') +
   `<div class="fig-tools">
    <input type="search" aria-label="ابحث باسم العلم أو النظرية" placeholder="ابحث باسم العلم أو النظرية…" value="${esc(figF.q)}" oninput="M.figSet('q',this.value)">
    <div class="seg" role="group" aria-label="ترتيب الجدول"><button class="${figF.sort === 'unit' ? 'on' : ''}" aria-pressed="${figF.sort === 'unit'}" onclick="M.figSet('sort','unit')">حسب الوحدة</button><button class="${figF.sort === 'name' ? 'on' : ''}" aria-pressed="${figF.sort === 'name'}" onclick="M.figSet('sort','name')">حسب الاسم</button></div></div>
@@ -1106,7 +1109,7 @@ function summaryBlocks(u, hl) {
 }
 function summaryView(u) {
   $('#main').innerHTML = `<div class="print-head">مسار · ${esc(C.title)} — ${u.isAll ? 'المقرر كاملًا' : u.name + ': ' + esc(u.title)} · ${esc(C.reference)} ص ${pagesOf(u)}</div>` +
-  head('مراجعة قبل الاختبار', 'خلاصة ' + (u.isAll ? 'المقرر' : u.name), (u.isAll ? 'خلاصات ' + allUnitsGen() + ' متتابعة بترتيب المذكرة. ' : '') + 'مرّ على المحاور جميعها، ثم أغلق الشرح واختبر قدرتك على استحضار العناوين والأفكار. الخلاصة تحتفظ بالشروط والقيود كما وردت.') +
+  head('مراجعة قبل الاختبار', 'خلاصة ' + (u.isAll ? 'المقرر' : u.name), (u.isAll ? 'خلاصات ' + allUnitsGen() + ' متتابعة بترتيب ' + DW() + '. ' : '') + 'مرّ على المحاور جميعها، ثم أغلق الشرح واختبر قدرتك على استحضار العناوين والأفكار. الخلاصة تحتفظ بالشروط والقيود كما وردت.') +
   `<div class="toolbar">${FRAMED ? '' : `<button class="has-ic" onclick="M.print()">${ic('print')}طباعة الخلاصة</button>`}<button class="primary" ${unitStats(u.id).wrong ? '' : 'disabled'} onclick="M.practiceWrong('${u.id}')">راجع أخطائي في الأسئلة</button></div>
   ${FRAMED ? '<p class="small print-hint">الطباعة غير متاحة داخل هذا العرض المضمَّن. للطباعة شغّل الموقع من ملفاته أو افتحه في نافذة مستقلة؛ الخلاصة مهيأة للطباعة.</p>' : ''}<p id="printHint" class="small print-hint" hidden>إن لم تظهر نافذة الطباعة، استخدم Ctrl+P على الحاسوب، أو قائمة المتصفح ثم «طباعة» على الهاتف.</p>
   ${kLegend(u)}
@@ -1124,13 +1127,13 @@ function source(p) {
   const L = pageList(), lo = L[0], hi = L[L.length - 1];
   srcPage = Math.max(lo, Math.min(hi, p | 0));
   const d = $('#sourceDialog'), img = $('#sourceImage'), miss = missingOf(srcPage);
-  $('#sourceTitle').textContent = 'المذكرة · ص ' + AR(srcPage);
-  $('#sourceNote').textContent = 'صورة الصفحة ' + AR(srcPage) + ' من المذكرة' + (C.pageNote ? '.' : ' (رقم الصفحة المطبوع مطابق لرقمها في ملف PDF).');
+  $('#sourceTitle').textContent = DW() + ' · ص ' + AR(srcPage);
+  $('#sourceNote').textContent = 'صورة الصفحة ' + AR(srcPage) + ' من ' + DW() + (C.pageNote ? '.' : ' (رقم الصفحة المطبوع مطابق لرقمها في ملف PDF).');
   $('#sourceMissing').hidden = true; img.hidden = false; img.classList.remove('zoom');
   img.alt = 'صفحة ' + AR(srcPage) + ' من ' + C.reference + (C.anon ? '' : ' لـ' + C.author);
   img.onerror = () => { $('#sourceMissing').hidden = false; img.hidden = true; };
   if (miss) { $('#sourceMissing').textContent = miss.note; $('#sourceMissing').hidden = false; img.hidden = true; img.removeAttribute('src'); }
-  else { $('#sourceMissing').textContent = 'صورة هذه الصفحة غير متاحة في هذه النسخة؛ راجع الصفحة نفسها في المذكرة المطبوعة أو ملف PDF.'; img.src = BOOK.dir + 'pages/p-' + String(srcPage).padStart(2, '0') + '.webp'; }
+  else { $('#sourceMissing').textContent = 'صورة هذه الصفحة غير متاحة في هذه النسخة؛ راجع الصفحة نفسها في ' + DW() + DG(' المطبوعة', ' المطبوع') + ' أو ملف PDF.'; img.src = BOOK.dir + 'pages/p-' + String(srcPage).padStart(2, '0') + '.webp'; }
   $('#srcPrev').disabled = srcPage <= lo; $('#srcNext').disabled = srcPage >= hi;
   if (!d.open) d.showModal();
 }

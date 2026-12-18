@@ -1,0 +1,1128 @@
+# ملاحظات المدققين على نص المرجع (تصحيح نص التعرف الضوئي على صور الصفحات)
+
+أحد عشر وكيلًا مستقلًا، كل واحد ٣–٤ صفحات، ١٧ ديسمبر ٢٠٢٦. التعليمات في /tmp/zu/briefs/proofread.md (منقولة في STRUCTURE.md). ما وُسم ⟦?⟧ في ملاحظاتهم أُزيلت علامته من reference/p-NN.txt وبقيت القراءة.
+
+# p-77
+- printed page number: none (chapter title page; no number and no running header anywhere on the page; the only ink on the page is the title block)
+- running header: none
+- figures: none
+- book printing errors (as printed → likely intended), only errors visible in the IMAGE, not OCR errors:
+  - «GUIDANÇE» → «GUIDANCE» (English subtitle, line 3: «THEORIES OF GUIDANÇE AND COUNSELLING»). The C of GUIDANCE has a short dark tail joined to the middle of its bottom curve, about 4 px wide and 5 px deep in the enlarged image. At normal size it reads as a cedilla, Ç. The C of COUNSELLING has no tail. The tail has no hook, so it could also be an ink spur; for that reason the word is marked ⟦?⟧ (see below).
+- internal oddities in the text (e.g. "says five concepts but lists six", a list whose numbering skips, a sentence that breaks off), with the exact printed words:
+  - The seven contents items are marked by small ornamental stars, not by numbers; transcribed as «* ».
+  - There is one extra dot below the calligraphic title, under «التوجيه», in addition to the word's own dots for ج and ي. It is a stray mark and is not transcribed.
+  - «النفسى» is printed with a dotless final ى in the title and in all the list items.
+- uncertain readings (word ⟦?⟧ and why):
+  - «GUIDANÇE⟦?⟧»: the mark under the C is small and straight, so it may be a cedilla (a wrong letter, Ç) or an ink blemish. I read it as Ç because that is how it looks at normal size.
+- OCR corrections made: 5. These were «النفسي»→«النفسى» ×3, «المحال»→«المجال» ×1 (the jeem dot is clearly printed) and «GUIDANCE»→«GUIDANÇE⟦?⟧» ×1. Layout: I deleted the OCR's junk lines («* / * / * / . / .»), which were the star markers misread, and put a «* » marker at the start of each of the 7 list items.
+
+# p-78
+- printed page number: none (full-page figure; no number and no running header)
+- running header: none
+- figures: one full-page halftone photograph of two faces: an elderly bearded man in a head-cloth, with a younger face in front of him. The caption printed below it is exactly «شكل (١٣)». It is a number only, with no title text, so there is no name or subject to check against the text. Pages 77, 79 and 80 do not refer to «شكل (١٣)». The figure stands between the chapter title page (p. 77) and the start of the chapter text (p. 79), so its link to the surrounding text cannot be checked from these pages.
+- book printing errors (as printed → likely intended), only errors visible in the IMAGE, not OCR errors:
+  - none seen
+- internal oddities in the text (e.g. "says five concepts but lists six", a list whose numbering skips, a sentence that breaks off), with the exact printed words:
+  - The caption is a bare figure number («شكل (١٣)») with no title, and the neighbouring text does not refer to the figure.
+- uncertain readings (word ⟦?⟧ and why):
+  - none. The digits are clearly ١ and ٣, and a 2×2 px speck next to the parenthesis is not punctuation.
+- OCR corrections made: 2. These were the Persian «ک» in «شکل» → «شكل» and the Persian digits «۱۳» → Arabic-Indic «١٣».
+
+# p-79
+- printed page number: none. I checked the whole page: the top margin, the bottom margin below the last line and both sides. No page number is printed anywhere, and there is no running header. The only mark above the first heading is a speck of about 3×2 px. This is the first page of the chapter's text, and it is p. 79 only by its position in the sequence.
+- running header: none
+- figures: none
+- book printing errors (as printed → likely intended), only errors visible in the IMAGE, not OCR errors:
+  - none found
+- internal oddities in the text (e.g. "says five concepts but lists six", a list whose numbering skips, a sentence that breaks off), with the exact printed words:
+  - The last paragraph breaks off at the foot of the page («... وكيفية تعديله . وتفيد دراسة») and continues on p. 80 («نظريات الإرشاد النفسى فى فهم العملية الإرشادية نفسها ...»).
+  - The citations are styled differently. Here it is «( روسيكرانس وهيدين Rosecrance and Hayden ١٩٦٠) .», with no comma before the year and no space before «)». On p. 80 it is «( تيلور Taylor ، ١٩٧١ )».
+  - The cross-reference «( راجع ص ٣٩ )» points outside my pages, so I did not check it.
+  - Some word pairs are printed with no visible space between them; I transcribed them with a normal space: «نظرياتالتوجيه» (main heading), «نظرياتعلمية», «نعرفأنه», «يوجدأشباه», «نظرياتأو», «أنالمرشد», «والتنبؤالدقيق».
+  - Two periods sit tight against the word before them and are kept that way: «أيضاً.» and «وتغييره.».
+  - There are three headings: «أهمية نظريات التوجيه والإرشاد النفسى» (centred, large type), «التوجيه والإرشاد النفسى علم قائم على نظريات متطورة :» and «أهمية دراسة النظريات :». The colons are printed, with a wide gap before them.
+- uncertain readings (word ⟦?⟧ and why):
+  - No word is marked ⟦?⟧. One punctuation mark is uncertain: the mark in «التاريخية فقط ، وسوف» is transcribed as «،». In the enlarged image it is 10 px tall. Periods on this page are 6–9 px and commas 12–17 px, so its size falls between the two. It has the comma's short tail at the upper left, and a comma fits the sentence. If it is a period, the text would read «فقط . وسوف».
+- OCR corrections made: 26, plus 1 spacing fix.
+  - Final «ي»→«ى» ×21: فى ×7, التى ×5, العلمى ×4, النفسى ×3, تعطى ×1, وهى ×1. All final ى on the page are dotless in the print.
+  - «عجب»→«يجب» ×1 (the ي dots are printed).
+  - «و هیدین»→«وهيدين» ×1 (the OCR used a Persian ی and split the word).
+  - 2 missing periods added: «تلخصها نظرية .» and «للبحث العلمى المستمر .».
+  - «...»→«. . .» ×1 (printed as spaced dots).
+  - Spacing «النظرية.»→«النظرية .» ×1.
+  - I checked «المجال» and «مجال» on the image: the jeem dots are printed.
+  - Layout: the OCR had merged paragraphs. I split them at «وليس معنى», «وهكذا تظهر», the heading «أهمية دراسة النظريات :» and «والإرشاد النفسى يهتم». I also joined the OCR's false breaks at «ذمة / التاريخ» and «إمكانات / الكشف».
+
+# p-80
+- printed page number: ٨٠ (top right, in the running header)
+- running header: «٨٠» at the right, «نظرية الذات» in the centre and «نظريات التوجيهوالإرشاد» at the left, with a rule below. The print has no visible space between «التوجيه» and «والإرشاد»; I transcribed it with a space.
+- figures: none
+- book printing errors (as printed → likely intended), only errors visible in the IMAGE, not OCR errors:
+  - «التوجه» → «التوجيه» (the last paragraph, first words: «يتضمن التوجه والإرشاد النفسى دراسة الذات»). The print has «التوج», a small break, then «ه». There is no ي tooth and there are no dots below between ج and ه. The ج dot and the ت dots are present. Kept in the text as «التوجه».
+- internal oddities in the text (e.g. "says five concepts but lists six", a list whose numbering skips, a sentence that breaks off), with the exact printed words:
+  - The page starts mid-sentence, continuing p. 79 («وتفيد دراسة» → «نظريات الإرشاد النفسى فى فهم العملية الإرشادية نفسها ...»).
+  - The running header already reads «نظرية الذات», although most of the page is still the chapter introduction (ending with «ملاحظات :»). The section «نظرية الذات / SELF THEORY» only starts near the foot of the page.
+  - A colon is printed in the middle of a sentence: «آخذين من كل نظرية ما يفيد : إن اتباع نظرية واحدة ...». Kept.
+  - The citations are styled differently: «( تيلور Taylor ، ١٩٧١ )» has a comma before the year; «ألبورت Allport (١٩٣٧)» has the year in brackets and no comma; compare p. 79 «Rosecrance and Hayden ١٩٦٠)».
+  - The print has «الأسلوب الخيارى», not «الاختيارى». Kept as printed.
+  - Some word pairs are printed with no visible space between them; I transcribed them with a normal space: header «التوجيهوالإرشاد», «نظرياًوعملياً», «نوعاًمن», «غيرالمرغوب.», «السلوكالبشرى».
+  - Stray marks, not transcribed: a pen-like underline under «عملية الإرشاد ككل»; a small curved mark under «من» in «نوعاً من»; a speck between «على» and «النقد»; a tick above «واحدة»; a blob above «أنفسهم».
+  - I checked for shaddas: marks that look like a shadda over «التركيز», «فالاهتمام», «والتمسك» and «التى» are only the merged ت dots. None of these words has a printed shadda.
+- uncertain readings (word ⟦?⟧ and why):
+  - No word is marked ⟦?⟧. The quotation marks around «الذات» («مفهوم «الذات» مفهوم أساسى») are printed as small solid blobs; I read them as « ».
+- OCR corrections made: 24, plus 1 spacing fix.
+  - Final «ي»→«ى» ×13: فى ×4, التى ×3, النفسى ×2, أى, هى, الذى, أساسى.
+  - «الحمود»→«الجمود» ×1 (the jeem dot is printed).
+  - «تعلم»→«نعلم» ×1.
+  - Persian «کامل»→«كامل» ×1.
+  - Persian digits → Arabic-Indic ×3: ٨٠, ١٩٧١, ١٩٣٧.
+  - «البورت»→«ألبورت» ×1.
+  - « » added around «الذات» ×1.
+  - 2 missing periods added: «بين طرق الإرشاد .» and «بطرق الإرشاد النفسى .».
+  - «...»→«. . .» ×1.
+  - Spacing «النفسى.»→«النفسى .» ×1.
+  - I checked every «بين» and «غير» on the image: this font's بين/غير ligatures look like «بن»/«غبر» at small size, but the ي dots are printed.
+  - Layout: the 3 OCR header lines went into the header line. I joined the false breaks «حول / العميل», «والتوليف / بين» and «ويقول / ألبورت». I split the merged paragraphs at «ونحن نعلم أنه», «وهكذا تتعدد» and «وفيما يلى».
+
+# p-81
+- printed page number: ٨١
+- running header: «نظريات التوجيه والإرشاد» (right) · «نظرية الذات» (centre) · «٨١» (left); transcribed as `[رأس الصفحة: ٨١ | نظرية الذات | نظريات التوجيه والإرشاد]`
+- figures:
+  - «شكل (١٤) كارل روجرز». This is a photograph at the left of the first two paragraphs, with the caption printed under it. In the .txt it is placed after the paragraph «ونظرية الذات لكارل روجرز…» and before «وقد بدأ تاريخ…». The caption fits the text, which is about Carl Rogers' self theory.
+- book printing errors (as printed → likely intended), only errors visible in the IMAGE, not OCR errors:
+  - «وخبرة روجرز فى فى الإرشاد» → «وخبرة روجرز فى الإرشاد» (end of paragraph «ونظرية الذات لكارل روجرز…»; one «فى» ends a printed line and the other starts the next)
+  - «nondirectivc» → «nondirective» (same paragraph). The last letter is a «c», with a ball terminal and no crossbar; compare the «e» of the same word and the «c»/«e» of «centred». This was checked at pixel level. The OCR had silently "corrected" the word to «nondirective».
+- internal oddities in the text, with the exact printed words:
+  - The same Latin term is spelled two ways, both as printed: «Client - centred» (paragraph «ونظرية الذات…») and «Client - Centered Therapy» (paragraph «وقد بدأ تاريخ…»).
+  - «Rogers' Self-» ends a printed line and «Theory» begins the next. They are joined as «Self-Theory», keeping the hyphen.
+  - «الممركز» (client-centred) appears 4 times. «الشامل المركز للنظرية» is a genuine «المركز». Both are as printed; the glyph widths and the second meem were checked.
+  - The page ends mid-sentence («…واقتبسه المفكرون اليونان مثل») and continues on p. 82.
+- uncertain readings: none (no ⟦?⟧ on this page).
+- OCR corrections made: 34 changed spans against the OCR body (the header is excluded; 43 OCR tokens are affected). In addition, the two OCR header lines were replaced by the header line, and the paragraphs were re-split as printed: the OCR merged «ونظرية الذات…» and «وهناك مكونات…» into the preceding paragraphs and broke the «وقد بدأ تاريخ…» paragraph into pieces. Recurring patterns:
+  - final «ي» → «ى» ×18 (في→فى ×5, النفسي→النفسى ×5, هي/وهي→هى/وهى ×3, الذي→الذى ×2, نفسي/ديني/فلسفي→…ى ×3)
+  - guillemets that the OCR read as «(», «)», «:», «،» or dropped → « » ×12
+  - Persian letters «شکل», «کارل» → «شكل», «كارل» ×2 (in the figure caption)
+  - «المحال» → «المجال» ×1 («المجال الظاهرى»)
+  - one-off corrections:
+    - «-Rogers' Self Theory» → «Rogers' Self-Theory»
+    - «off ،» → «of» (Organization of / Personality)
+    - «و عندما» → «، وعندما»
+    - «Person A» → «Person : A»
+    - «وفى كتابه :» moved back before «On Becoming a Person…»
+    - full stop restored after «والعلاج النفسى» at the end of paragraph «ونظرية الذات…»
+    - «الذات،» → «الذات ،»
+    - «nondirective» → «nondirectivc», the printed form
+  - conventions: the kashida is not transcribed (for example «عـــدداً» → «عدداً»). Words printed without a visible space (for example «الذىطرأ») are written with a normal space. The printed ’ is written as '.
+
+# p-82
+- printed page number: ٨٢
+- running header: «٨٢» (right) · «نظرية الذات» (centre) · «نظريات التوجيه والإرشاد» (left); transcribed as `[رأس الصفحة: ٨٢ | نظرية الذات | نظريات التوجيه والإرشاد]`
+- figures: none
+- book printing errors (as printed → likely intended), only errors visible in the IMAGE, not OCR errors:
+  - none found
+- internal oddities in the text, with the exact printed words:
+  - The page begins mid-sentence («أفلاطون وسقراط وأرسطو وفلسفوه ،…»), continuing «…اليونان مثل» from p. 81.
+  - The dates in brackets are of two kinds:
+    - life spans: «ابن سينا (٩٨٠ – ١٠٣٧ )», «Locke ( ١٦٣٢ – ١٧٠٤)», «Berkeley ( ١٦٨٥ – ١٧٥٣ )», «Brown ( ١٧٧٨ – ١٨٢٠ )»
+    - single years: «Hume (١٧٤٠)», «Mill ( ١٨٢٩)», «Kant (١٨٣٨)»
+    - Kant died in 1804, so these single years must be years of works, not lives. Each digit was checked on the image, and all are printed exactly so.
+  - The spaces inside the date brackets are irregular in the print. They are kept as printed: «(٩٨٠ – ١٠٣٧ )», «( ١٦٣٢ – ١٧٠٤)», «( ١٨٢٩)».
+  - «الواجهات الأربع الأولى … أما الأخيرة» gives 5 items, and five «النفس…» are listed, so the count is consistent (no problem).
+- uncertain readings: none (no ⟦?⟧ on this page).
+- OCR corrections made: 49 changed spans against the OCR body (the header is excluded; 54 OCR tokens are affected). In addition, the three OCR header lines were replaced by the header line, and the paragraph breaks were set as printed: the OCR merged «وقد وجد علماء النفس…» and «الذات هى كينونة…» into the preceding paragraphs. Recurring patterns:
+  - final «ي» → «ى» ×20 (في/وفي→فى/وفى ×9, النفسي/نفسي ×3, الغزالي, الحادي, فهي, هي, الحالي, العلمي, الإدراكي, الذي)
+  - guillemets that the OCR read as «و», «:», «،», «(» or dropped → « » ×11
+  - Persian digits/letters → Arabic ×7 (۹۸۰, ۱۰۳۷, ۱۸۲۰, ۱۸۲۹, ۱۸۳۸, ۱۸۹; «برکیلی» → «بركيلى»)
+  - «المحال» → «المجال» ×1 («المجال الإدراكى»)
+  - mangled years and names:
+    - Locke «١٦ (١٧)» → «١٦٣٢ – ١٧٠٤)»
+    - Hume «(١٤)» → «(١٧٤٠)»
+    - Brown «- ۱۸۲۰ )» → «( ١٧٧٨ – ١٨٢٠ )»
+    - Kant «۱۸۳۸)» → «(١٨٣٨)»
+    - James «(۱۸۹)» → «(١٨٩٠)»
+    - «III» → «Mill»
+  - words the OCR displaced from the line above were put back in place: «مفهوم الذات على», and the two «self» («الذات self تارة», «« الذات » self أو»).
+  - punctuation:
+    - «بالسوء ،» → «بالسوء .»
+    - full stops restored after «Self Psychology» and «الخبرات»
+    - space before «.» as printed (×3)
+    - «و على» → «وعلى»; «و توماس» → «وتوماس»
+    - hyphen → en dash in date ranges
+
+# p-83
+- printed page number: ٨٣
+- running header: «نظريات التوجيه والإرشاد» (right) · «نظرية الذات» (centre) · «٨٣» (left); transcribed as `[رأس الصفحة: ٨٣ | نظرية الذات | نظريات التوجيه والإرشاد]`
+- figures: none. The text refers to «شكل (١٥)» («ويلخص المؤلف نظرية للذات فى شكل (١٥).»), which is not on this page.
+- book printing errors (as printed → likely intended), only errors visible in the IMAGE, not OCR errors:
+  - «وأنه عبارة كل ( جشطلت )» → «وأنه عبارة عن كل ( جشطلت )» (last paragraph, start of its 2nd printed line; no «عن» is printed)
+  - «حول العميل ) حامد زهران Zahran ، ١٩٦٦ ) ؛» → «حول العميل ) ( حامد زهران Zahran ، ١٩٦٦ ) .» (end of paragraph «ووظيفة مفهوم الذات…»)
+    - The citation has no opening bracket. Both printed brackets, after «العميل» and after «١٩٦٦», are closing brackets; the glyph shapes were checked at pixel level.
+    - The paragraph ends with «؛» instead of a full stop.
+  - «كذلك فان الفرد» → «كذلك فإن الفرد» (last paragraph). No hamza is printed, although «ولذا فإنه» earlier on the page has one. This is minor and may be the book's habit.
+- internal oddities in the text, with the exact printed words:
+  - Spelling of the term, all as printed:
+    - heading «Self — Concept»: long dash with spaces
+    - text «perceived self - concept» and «social self - concept»: spaced hyphen
+    - «ideal self-concept»: no spaces
+  - There is no stop between sentences in «…حول العميل وقد وصفت…» or in «…لذاته ويتكون…»; this is as printed.
+- uncertain readings: none marked ⟦?⟧. Two points to know:
+  - «روث ويلى» is printed with almost no gap (≈2 px) before «ويلى». The «ث» is in its final/isolated form, so these are two words, and they are transcribed with a space. The OCR had «روشویلی»; the letter is «ث» (a bowl with three dots), not «ش».
+  - The «؛» closing paragraph «ووظيفة…» is small but clear: a comma-shaped hook over one dot. It is not «:» or «،».
+- OCR corrections made: 38 changed spans against the OCR body (the header is excluded; 45 OCR tokens are affected). In addition, the three OCR header lines were replaced by the header line. Recurring patterns:
+  - final «ي» → «ى» ×22 (في→فى ×10, التي/والتي ×4, النفسي ×2, الاجتماعي ×2, الذي, المثالي, الداخلي, شعوري)
+  - guillemets that the OCR read as «(», «)», «،», «:», «و» or dropped → « » ×7
+  - «روشویلی» → «روث ويلى» (ش→ث, Persian «ی», and a missing word space)
+  - «وحلت» → «وحللت»
+  - the displaced «perceived self-concept ، والمدركات والتصورات التى» was put back in its printed place, as «perceived self - concept ، والمدركات والتصورات التى»
+  - the full stop after «ideal self-concept» was restored
+  - the spurious «، و» in «لتأكيد الذات ، وبالرغم» was deleted
+  - «( حامد» → «) حامد» (a closing bracket, as printed)
+  - «: -» → «؛»
+  - dashes: heading «-» → «—»; the dashes in «( الأمن – الحب – احترام الذات – تحقيق الذات )» «-»/«ـ» → «–» ×3
+  - convention: words printed without a visible space («كذلكفانالفرد», «مفهومالذاتأنهأهممن», «والاتجاهاتوالأخلاقيات») are written with normal spaces
+
+# p-84
+- printed page number: ٨٤ (top right)
+- running header: ٨٤ | نظرية الذات | نظريات التوجيه والإرشاد (right → left as printed)
+- figures: one large boxed diagram filling the top two thirds of the page. Caption printed under it: «شكل (٢٥) نظرية الذات». The caption fits the text. The diagram has «مفهوم الذات» / «الذات» in the centre and boxes for الخبرة, الفرد, السلوك, المجال الظاهرى, البيئة and الوراثة. Four of these (الخبرة, الفرد, السلوك, المجال الظاهرى) are the sub-headings that follow on pp. 84–85. The figure line is placed after the header and before the heading «الخبرة :». The text inside the diagram is not transcribed.
+- book printing errors (as printed → likely intended), only errors visible in the IMAGE, not OCR errors:
+  - none found.
+- internal oddities in the text (e.g. "says five concepts but lists six", a list whose numbering skips, a sentence that breaks off), with the exact printed words:
+  - figure numbering: this page has «شكل (٢٥) نظرية الذات», but the next figure (p. 86) is «شكل (١٦) فيليب فيرنون», so the numbers run backwards. One of the two is probably misnumbered (I did not check the neighbouring pages).
+  - the page ends mid-sentence: «... يدركها الفرد على أنها تهديد ويضفى عليها». It continues on p. 85 with «قيمة سالبة .».
+  - typographic only (transcribed with plain letters and normal spacing): the heading is printed with kashida «الخـــبرة :» and transcribed «الخبرة :». «الفرد فى زمان» is printed with almost no space («الفردفى»).
+- uncertain readings (word ⟦?⟧ and why):
+  - none.
+- OCR corrections made: about 16 in the body text. In addition, 81 OCR lines of garbled text from inside the diagram were deleted (OCR lines 4–82 and 84–85) and replaced by the caption line; in the caption, «شکل» (Persian kaf) → «شكل».
+  - final ي→ى ×9: في→فى ×3, وفي→وفى, هي→هى, شيء→شىء, التي→التى ×2, والتي→والتى. Each was checked on the image: no dots under the final letter.
+  - the heading «الخبرة :» was missing from the OCR and has been restored.
+  - deleted the stray «L» line and a stray «.» in «متطابقة. مع».
+  - restored the missing «،» after «والخبرة متغيرة».
+  - fixed the wrong-way bracket «ببنية الذات ( أو ينكرها» → «ببنية الذات ) أو ينكرها».
+  - «كثيرة.» → «كثيرة .»: the period is spaced in print.
+  - restored the paragraph break before «والخبرات التى تتفق».
+
+# p-85
+- printed page number: ٨٥ (top left)
+- running header: نظريات التوجيه والإرشاد. | نظرية الذات | ٨٥ (right → left as printed). In the .txt header line the page number is put first and the other two parts follow in printed order.
+- figures: none
+- book printing errors (as printed → likely intended), only errors visible in the IMAGE, not OCR errors:
+  - running header «نظريات التوجيه والإرشاد.» → «نظريات التوجيه والإرشاد». A period-sized dot follows the word, and no other running header on pp. 84–87 has one; it could also be a speck. It is kept in the header line.
+- internal oddities in the text (e.g. "says five concepts but lists six", a list whose numbering skips, a sentence that breaks off), with the exact printed words:
+  - the page starts mid-sentence: «قيمة سالبة .» continues p. 84. It also ends mid-sentence: «... المتغير باستمرار ، وهو» continues on p. 86.
+  - «self — centred» is printed with a long (em) dash between spaced words, about three times the length of the hyphen in «non - phenomenal» on p. 86. It is transcribed «—».
+  - speck, no effect on the text: in «ومن داخل إطاره المرجعى», a stray dot well above the «د» makes the word look like «ذاخل». It sits much higher than this font's ذ-dot (compare «هذا» on the same page), so I read «داخل».
+  - typographic only (transcribed with plain letters and normal spacing): the heading is printed with kashida «الفـــرد :». Word spaces are tight or absent in «يوجدالفرد», «التغيرفى مفهوم» and «متطابق معبنية».
+  - quotation marks are printed as small solid double strokes; they are transcribed « » («مع « واقعه » فى»).
+- uncertain readings (word ⟦?⟧ and why):
+  - none. The only doubtful mark is the period in the running header (see above).
+- OCR corrections made: about 35.
+  - final ي→ى ×18: في/وفي→فى/وفى ×8, النفسي→النفسى ×3, التي→التى ×2, هي→هى, الإدراكي→الإدراكى, الظاهري→الظاهرى (heading), and Persian «ی» in «مرجعی خارجی» ×2. Each was checked on the image.
+  - «المحال»→«المجال» ×3: «كما يخبرها فى المجال الظاهرى», the heading «المجال الظاهرى», and «ككل فى المجال». The ج dot is printed far below the letter, which the OCR read as a separate «•».
+  - «بخيرها»→«يخبرها».
+  - the OCR scrambled «ويتفاعل واقعه في مع إطار»; it reads «ويتفاعل مع « واقعه » فى إطار» (quotes restored).
+  - displaced words put back in reading order: «متبادل» (OCR put it on its own line) and «self reports» (OCR put it on its own line before its line).
+  - missing «.» restored ×4: after «سلوكه», «وسوء التوافق النفسى», «مرجعى خارجى» and «self — centred».
+  - «حياته.» → «حياته .»: the period is spaced in print.
+  - «self - centred» → «self — centred». Deleted the stray «•» line.
+  - restored two paragraph breaks: before «والفرد لديه» and before «وأحسن طريقة».
+
+# p-86
+- printed page number: ٨٦ (top right)
+- running header: ٨٦ | نظرية الذات | نظريات التوجيه والإرشاد (right → left as printed)
+- figures: one photograph in the left column, beside the heading «تطورات نظرية الذات :» and the paragraph under it. Caption printed under the photo: «شكل (١٦) فيليب فيرنون». The caption fits the text: the paragraph next to it introduces «فيليب فيرنون Vernon (١٩٦٤)». The figure line is placed before that heading, where the photo starts. In print, the caption sits just above the list «الذوات الاجتماعية ...».
+- book printing errors (as printed → likely intended), only errors visible in the IMAGE, not OCR errors:
+  - «( سنيج وكومبس Snygg and Combs ، ١٩٤٩) :» → «... ، ١٩٤٩) .» (2nd paragraph, end of its 2nd line). A colon is printed where a full stop belongs, since a new sentence «ويختلف المجال الظاهرى ...» follows. The colon's upper dot is printed small (about 3×2 px, against 5×5 for the lower dot). Its position matches the other colons on this page exactly: 9 px above the lower dot, as in «هى :», «البصيرة :» and «العميقة :». It is therefore transcribed «:» and not treated as a speck.
+  - print defect, not an error: in «ويعتبر – على الأقل من وجهة نظر الفرد – « واقعاً » وحقيقة», the first dash is printed broken into four faint dots, so it looks like «....». It has the same length and height as the solid closing dash, so it is transcribed «–».
+- internal oddities in the text (e.g. "says five concepts but lists six", a list whose numbering skips, a sentence that breaks off), with the exact printed words:
+  - figure numbering: «شكل (١٦) فيليب فيرنون» comes after «شكل (٢٥) نظرية الذات» on p. 84, so the numbers are out of sequence.
+  - Vernon's four levels are not numbered.
+  - items 1–2 have no colon after the Arabic term: «الذوات الاجتماعية أو العامة Social or Public Selves التى ...» and «الذات الشعورية الخاصة Conscious Private Self كما ...». Items 3–4 do have one: «الذات البصيرة : Insightful Self» and «الذات العميقة : Depth Self ( أو المكبوتة ) :».
+  - item 3 ends without a period: «... أو العلاج النفسى الممركز حول العميل».
+  - p. 87 later refers to «الذات الفعالة», which is not one of the four levels listed here.
+  - typographic only: the Arabic dashes are long (about 2½ times the Latin hyphen) and are transcribed «–». Quotation marks are printed as small double strokes and transcribed « ». «للناس.» is printed with the period attached. The kashida in «مختلفـة» and «تـكشف» is not transcribed.
+- uncertain readings (word ⟦?⟧ and why):
+  - none marked ⟦?⟧.
+  - «فى» in «مثل ما يحدث فى عملية» (item 3, 2nd line): one dot is printed just under the right end of the ى bowl. A dotted ي would show two dots side by side under the middle of the bowl, and every other «فى» on pp. 84–87 is dotless, so the dot is read as a stray mark and the word as «فى».
+- OCR corrections made: about 38.
+  - final ي→ى ×15: في→فى ×4, التي→التى ×3, الظاهري→الظاهرى ×2, أي→أى ×2, النفسي→النفسى ×2, الذي→الذى, هي→هى. Each was checked on the image.
+  - «المحال»→«المجال» ×4. «خيره»→«يخبره».
+  - citations: the mangled «(1924» → «، ١٩٤٩) :». In «( هيلجارد Hilgard . (», the missing «، ١٩٤٩» was restored and the brackets fixed: «( هيلجارد Hilgard ، ١٩٤٩) .».
+  - bracket spacing matched to print: «(سنيج» → «( سنيج» and «( ١٩٦٤)» → «(١٩٦٤)».
+  - quotation marks: «« ذات مركزية ، أو ذات خاصة ، تختلف عن « الذات الاجتماعية :» → «« ذات مركزية » أو « ذات خاصة » تختلف عن « الذات الاجتماعية »», and «« واقعاً،» → «« واقعاً »».
+  - dashes «....» and «-» → «–».
+  - «phenomenal self» and «أى الذات» (OCR put each on its own line) put back in reading order.
+  - restored the missing «.» after «وسلوكه».
+  - bracket «) أو المكبوتة )» → «( أو المكبوتة )».
+  - caption «شکل» (Persian kaf) → «شكل». The OCR placed the caption after «هى :»; the figure line was moved to before the heading.
+
+# p-87
+- printed page number: ٨٧ (top left)
+- running header: نظريات التوجيه والإرشاد | نظرية الذات | ٨٧ (right → left as printed). In the .txt header line the page number is put first and the other two parts follow in printed order.
+- figures: none
+- book printing errors (as printed → likely intended), only errors visible in the IMAGE, not OCR errors:
+  - none in the wording. Two print defects are transcribed as the intended letters:
+  - «النفسى !لممركز» (2nd paragraph, 2nd line): the alif of «الممركز» is cracked, so it looks like «!». Transcribed «الممركز».
+  - «أو تعتمد غلى» (1st paragraph, end of 2nd line): a small speck makes «على» look like «غلى». The speck is about 3×4 px and sits 10 px above the head of the ع. A real غ dot in this font is larger and sits about 2 px above the head (compare «غير» on this page), so I read «على».
+- internal oddities in the text (e.g. "says five concepts but lists six", a list whose numbering skips, a sentence that breaks off), with the exact printed words:
+  - «وعندما يحقق اقتراباً كبيراً من الذات الفعالة»: «الذات الفعالة» is not one of the four levels listed on p. 86 (social/public, conscious private, insightful, depth), and «يحقق» has no stated subject.
+  - «سىء» is printed with a dotless ى followed by ء, like «شىء» on p. 84. Kept as printed.
+  - spacing: the brackets touch the word in «وجد المؤلف( حامد» and «١٩٦٧)بدراسة», and are transcribed that way, as printed. Word spaces are almost absent in «حدكبير» and «والعلاجموضحاً»; these are transcribed with normal spaces («حد كبير», «والعلاج موضحاً»).
+  - speck, no effect: a speck high above «مفهوم» in «وأن مفهوم الذات لدى الفرد».
+  - the page ends mid-sentence: «... ولا يجوز إظهاره».
+- uncertain readings (word ⟦?⟧ and why):
+  - none.
+- OCR corrections made: about 33.
+  - final ي→ى ×16: في→فى ×6, النفسي→النفسى ×3, التي→التى ×2, الشخصي→الشخصى ×2, التصوري→التصورى, هي→هى, المرجعي→المرجعى. Also «سيء»→«سىء». Each was checked on the image.
+  - «abran»→«Zahran»; the truncated «الـ»→«الذات» in «وأثبتت الدراسة أن مفهوم الذات يعتبر».
+  - Persian digits «۱۹۷۲» and «۸۷» → «١٩٧٢» and «٨٧»; bracket «١٩٧٢ (» → «١٩٧٢ )».
+  - spacing matched to print: «١٩٦٦،» → «١٩٦٦ ،», «والمراهقين.» → «والمراهقين .», «وجد المؤلف ( حامد» → «وجد المؤلف( حامد», and «١٩٦٧) بدراسة» → «١٩٦٧)بدراسة».
+  - restored the missing opening quote: «أو « العورى »».
+  - deleted spurious marks that are not on the page: «.» in «وتأكد أن . مفهوم», «!» in «لفهم ! السلوك», and «!» in «مفهوم ! الذات».
+  - restored the missing final «.» after «أهمية مفهوم الذات الخاص».
+  - «و محتوى»→«ومحتوى».
+  - dropped the stray OCR line «الذات» under the header.
+
+# p-88
+- printed page number: ٨٨ (printed at the right end of the running head; the OCR gave it in Persian digits «۸۸»)
+- running header: «٨٨» (right) | «نظرية الذات» (centre) | «نظريات التوجيه والإرشاد» (left), with a rule under it
+- figures: none
+- book printing errors (as printed → likely intended), only errors visible in the IMAGE, not OCR errors:
+  - «lzard» → «Izard» (paragraph «يجمع الكتاب…», sentence «وقد وجد هافينر وإيزارد Haviner and lzard (١٩٦٢)»): the first letter is a lowercase «l» with the same wedge top as the «l» of «realistic» and «self» on this page, not a capital «I» (the capital «H» of «Haviner» has flat serifs). Kept «lzard» in the .txt.
+  - possibly «Haviner» → «Havener» (same sentence): the 1962 study is usually cited as Havener & Izard. The Arabic «هافينر» matches the printed «Haviner», so this is only a suspicion; kept as printed.
+- internal oddities in the text (e.g. "says five concepts but lists six", a list whose numbering skips, a sentence that breaks off), with the exact printed words:
+  - The page starts mid-sentence («أو كشفه أو ذكره…», continuing p. 87) and breaks off at «…والتوافق النفسى وأن سوء»; it continues on p. 89 with «النوافق» (sic, see p-89 notes).
+  - «شذوذ» («ناتجة عن شذوذ العلاقات الجنسية»): in this typeface a «ذ» joined to the letter before it is drawn exactly like «ل» (compare every «الذات» on the page), so the word looks like «شلوذ», as the OCR read it. Transcribed «شذوذ».
+  - «مرضى الذهان»: same «ذ»/«ل» shape («اللهان» to the eye); the letter after it is the initial-form «ه» (teardrop), so the word is «الذهان» (OCR: «اللعان»).
+  - «( الشعورى العورى )» (paragraph «وهكذا يهتم…»), as printed.
+  - «وتناقش ويوضع خطة لعلاجها»: masculine «ويوضع» with «خطة», as printed (the dots of «ي» are visible).
+  - «أن يقول العميل أن له زوجاً» and «أن يقول أن له عشيقة»: «أن», not «إن», after «يقول», as printed.
+  - Spacing in print: run together «والمدركوالاجتماعى», «تتلاءممعه», «عنالواقع», and «محتواه .وهكذا» with the full stop set against the next word. «النفسى و تناقش» has a small gap after «و» (the same in «والبحوث»). Transcribed with normal spacing: «والمدرك والاجتماعى», «تتلاءم معه», «عن الواقع», «محتواه . وهكذا», «وتناقش», «والبحوث».
+  - The book's double quotation marks around «عاهة نفسية مستديمة» are transcribed as « ».
+  - «realistic self — concept»: printed with a long dash with spaces on both sides; transcribed «—» with spaces. The Arabic parenthetical dashes around «إذا لم تظهر … لعلاجها» are shorter; transcribed «–».
+  - Bold in print (not marked in the .txt): «العورة النفسية للفرد», «من الصعب جداً الكشف عن مفهوم الذات الخاص», «عاهة نفسية مستديمة», «هو تنمية مفهوم واقعى عن الذات», «زيادة التطابق».
+- uncertain readings (word ⟦?⟧ and why): none marked. Closest calls, all checked on the enlarged image: «شذوذ» and «الذهان» (see above); «الممركز» («والعلاج النفسى الممركز حول العميل»): the two «م» are squeezed and can look like «المركز», but the base from «ل» to «ر» is about 25 px, as in «الممركز» on p. 89, against about 8–16 px in «المرشد»/«المرشدين».
+- OCR corrections made: about 34 (plus layout fixes). Final «ي» → «ى» ×20 («في» ×4, «الذي» ×3, «التي» ×2, «العلاجي» ×2, «النفسي» ×2, «الواقعي», «والاجتماعي», «العوري», «أي», «هي», «ينمي», «رئيسي»). Also: «شلوذ»→«شذوذ»; «اللعان»→«الذهان»; «عامة»→«عاهة»; quotation marks read as «و … )» → «« … »»; «-»→«–»; «(1)»→«(١٩٦٢)»; «مشکلات» (Persian ک)→«مشكلات»; «۸۸»→«٨٨»; stray «ا» removed; «realistic self-concept 6», which the OCR had placed in the previous paragraph, moved back as «realistic self — concept ،»; «مفهوم» and «بين» restored from debris lines («مفهوم ) بين», «. المرشد» → «بين المرشد»); «و تناقش»→«وتناقش». Layout: stray «.» lines removed, paragraph break restored before «يجمع».
+
+# p-89
+- printed page number: ٨٩ (printed at the left end of the running head)
+- running header: «نظريات التوجيه والإرشاد» (right) | «نظرية الذات» (centre) | «٨٩» (left), with a rule under it. In the .txt first line the number is put first, as in the brief's example.
+- figures: none
+- book printing errors (as printed → likely intended), only errors visible in the IMAGE, not OCR errors:
+  - «النوافق» → «التوافق» (first word of the page, continuing «وأن سوء» from p. 88): the first letter carries one small dot; every «التوافق» on pp. 88–89 shows the larger two-dot mark of «ت».
+  - «القابلة» → «المقابلة» (last line, «عن طريق القابلة ، ونسى أن»): there is no «م» between «ال» and «قابلة». Where «م» is hidden in «لمق»/«لمف» on this page («والمقاييس» twice, «لمفهوم»), it leaves extra ink right of the lam foot; that ink is absent here.
+  - closing bracket after «١٩٧٠» («( نوردبيرج Nordberg ، ١٩٧٠ )»): printed broken, with an ink blot that makes it look like «؛». Transcribed «)».
+- internal oddities in the text (e.g. "says five concepts but lists six", a list whose numbering skips, a sentence that breaks off), with the exact printed words:
+  - «حول المشكلة. problem - centred .»: a full stop is printed both after «المشكلة» (set against the word) and after the English gloss. Both are kept (spacing normalised to «المشكلة . problem - centred .»).
+  - «ممركز حول الشخص» (no alif or tanween) next to «ممركزا حول المشكلة», as printed.
+  - «تصوراً كاملا»: no tanween sign on «كاملا», as printed.
+  - «فى المجال الظاهرى»: the dot of «ج» is printed unusually low, about 23 px below the baseline in the enlarged image, which is why the OCR read «المحال».
+  - «ومفهوم الذات» (end of the first list item): «الذات» again looks like «اللات» because of the joined «ذ».
+  - Spacing in print: run together «أوكلاهما», «تصوراًكاملا», «أنالفرد», «فىالسلوك», «عليهاالمرشدفيها». Transcribed with normal spacing.
+  - «Vocational self—concept»: the English term is split across a line end, and the dash is printed without spaces. «(١٩٦٠)» after «Englander» starts the next line.
+  - A small speck between «لكى» and «Luckey»; not transcribed.
+  - The list «ومن هذه الانتقادات ما يلى :» has four items, each marked with a round bullet, transcribed «•». «ومن هذه الانتقادات ما يلى :» (bold) belongs to the «يوجه إلى نظرية الذات…» paragraph.
+  - The page ends mid-sentence: «…عن طريق القابلة ، ونسى أن», which continues with «على المرشد أن يستخدم…» on p. 90.
+  - Bold in print (not marked): «مجال الإرشاد المهنى», «الإرشاد الزواجى», «مجال الإرشاد العلاجى», the heading «نقد نظرية الذات :», «ومن هذه الانتقادات ما يلى :».
+- uncertain readings (word ⟦?⟧ and why): none marked. The two printing errors above («النوافق», «القابلة») were checked dot by dot and kept as printed. «الممركز» («والعلاج الممركز حول العميل») has two «م» squeezed together: the base from «ل» to «ر» is about 25 px, against about 8 px for the single «م» of «المرشد» on p. 88.
+- OCR corrections made: about 35. Final «ي» → «ى» ×16 («في»/«وفي» ×7, «الذاتي» ×2, «الظاهري», «لكي», «الزواجي», «العلاجي», «نسي», «النفسي», «التي»), plus «الخاطيء»→«الخاطىء». Also: «المحال»→«المجال»; «المبوح»→«البوح»; «Lucky»→«Luckey»; «نورد بیرج» (Persian ی, split)→«نوردبيرج»; «self---concept (١٩٦٠) .» put back in place as «self—concept» … «(١٩٦٠)»; «، ١٩٧٠ )» restored; garbage «FITY.» and «|» removed; bullets restored ×3, with the run-on «أهميتها . يضع» split into a new item; «-»→«–» ×2; full stops restored after «لذاته» and «centred»; stray «.» removed.
+
+# p-90
+- printed page number: ٩٠ (printed at the right end of the running head; the OCR could not read it and gave «་་»)
+- running header: «٩٠» (right) | «النظرية السلوكية» (centre; changes here from «نظرية الذات») | «نظريات التوجيه والإرشاد» (left), with a rule under it
+- figures: none
+- book printing errors (as printed → likely intended), only errors visible in the IMAGE, not OCR errors:
+  - «إن إكل سلوك» → «إن كل سلوك» (paragraph «المثير والاستجابة :…», «تقول النظرية إن إكل سلوك ( استجابة ) له مثير»): a superfluous «إ» is printed before «كل». It is the same glyph as the «إ» of «إن» (tall alif, hamza below), stands a full word space after «إن», and is set tight against «كل».
+  - «« نظرية المثير والاستجابة» »» → «« نظرية المثير والاستجابة »» (paragraph «يطلق على النظرية…»): the closing quotation mark is printed twice. The first is set against «والاستجابة», the second follows after a space, then the full stop. Both kept.
+  - «وأبرز الرواد . .» (end of the «ترتكز…» paragraph): two full stops are printed. The first is bold, as the end of the bold run «أهم المفاهيم وأبرز الرواد»; the second is a normal one. Likely intended: one stop. Both kept.
+- internal oddities in the text (e.g. "says five concepts but lists six", a list whose numbering skips, a sentence that breaks off), with the exact printed words:
+  - The page starts by finishing the last list item of p. 89 («…ونسى أن» + «على المرشد أن يستخدم…») and ends mid-sentence: «وقد تكون المسافة» (continues «بينه وبين التلميذ…» on p. 91).
+  - «فان نظرية الذات» is printed without hamza (checked: no hamza under the alif), while the same page has «فإن الاستجابة» with hamza. Both kept as printed.
+  - «مثلا» (twice) without a tanween sign, next to «سوياً», «مدرساً», «تلميذاً», «منخفضاً» with it. As printed.
+  - The question «ما الجذر التربيعى للعدد ٢٥» has no question mark, as printed.
+  - In «والاهتمام» and «اهتمام» the dots of «ت» over the «تم» ligature look like a shadda; there is only the one mark, so no shadda is transcribed.
+  - Kashida in print: «وهـذا», «ترتـكز». Written without tatweel.
+  - Run-in bold sub-headings at paragraph start, kept inline as printed: «معظم سلوك الإنسان متعلم :» and «المثير والاستجابة : Stimulus and Response». The heading «النظرية السلوكية», the line «BEHAVIOUR THEORY» (British spelling, letter-spaced) and «مفاهيم النظرية السلوكية :» stand on their own lines.
+  - Spacing in print: run together «معظمسلوك», «والاستجابةسليمة», and «غير السوى،» with the comma set against the word at the line end. Transcribed with normal spacing.
+  - Specks, not transcribed: in the indent before «ترتكز», after «الإرشاد النفسى .» in the first paragraph, between «بين» and «المثير», between «ليبحث» and «عن».
+  - Bold in print (not marked): «ورغم هذه الانتقادات», «نظرية المثير والاستجابة», «نظرية التعلم», «عملية تعلم ومحو تعلم وإعادة تعلم», «أهم المفاهيم وأبرز الرواد», the two run-in sub-headings, the heading «مفاهيم النظرية السلوكية :».
+- uncertain readings (word ⟦?⟧ and why): none marked. «إكل», the doubled «»», «. .» and «فان» were each checked on the enlarged image. «الجذر» (OCR «الحذر»), «مجال» and «مجسات» all show the low single dot of «ج».
+- OCR corrections made: about 31 (plus layout fixes). Final «ي» → «ى» ×11 («في» ×3, «التي» ×3, «هي», «النفسي», «الرئيسي», «رئيسي», «يلي»). Quotation marks misread or dropped ×11: the OCR read them as «(», «و», «.», «:», «،» or «)», and dropped the opening mark of «« نظرية التعلم »». Also: «الحذر»→«الجذر»; «ه»→«٥»; page number «་་»→«٩٠»; full stops restored after «النفسى» and «تعديله», and «نظرية التعلم :» → «« نظرية التعلم » .»; «....» specks removed; «..»→«. .»; «المثير», displaced to the end by the OCR, put back after «عند مصدر». Layout: paragraphs split before «والاهتمام» and «معظم سلوك…»; the three OCR lines «المثير والاستجابة :», «Stimulus and Response», «تقول النظرية إن إكل» joined into their paragraph.
+
+# p-91
+- printed page number: ٩١ (printed at the left end of the running head; the OCR could not read it and gave «་་»)
+- running header: «نظريات التوجيه والإرشاد» (right) | «النظرية السلوكية» (centre) | «٩١» (left), with a rule under it. In the .txt first line the number is put first, as in the brief's example.
+- figures: none
+- book printing errors (as printed → likely intended), only errors visible in the IMAGE, not OCR errors:
+  - «فالتاميذ» → «فالتلميذ» (first paragraph, «وقد يكون العيب انفعالياً فالتاميذ يخجل»): the second tall letter is not joined to the following «م». There is a 2–5 px gap at the baseline, as after an alif, while in «فالتلميذ» two lines above the lam runs on into the «م». Read as alif, as the OCR also did. Kept «فالتاميذ».
+- internal oddities in the text (e.g. "says five concepts but lists six", a list whose numbering skips, a sentence that breaks off), with the exact printed words:
+  - The page starts mid-sentence («بينه وبين التلميذ طويلة…», continuing «وقد تكون المسافة» of p. 90) and ends mid-sentence: «…وبطبيعة الحال يجب أن ترتب الخطوات».
+  - «كذلك فان قانون التعلم» is printed without hamza (checked), as on p. 90 «فان نظرية الذات». Kept.
+  - «وقال أن تعلم أى سلوك»: «أن» after «قال», as printed.
+  - Semicolons «؛» (inverted-comma shape over a dot, clearly different from the round-dot colons on this page): «فى عملية التعلم ؛ فلا تعلم» and «الاقتران الشرطى ؛كذلك». The second is set against «كذلك» in print.
+  - Parentheses checked: «أولى ( موروث فسيولوجى مثل الجنس ) أو ثانوى ( متعلم مثل الخوف )» are correctly paired in print (the OCR had «أولى )»).
+  - Parenthetical dashes around «الذى يعتبر أبا علم النفس السلوكى» are the same length as the «–» dashes on pp. 88–89; transcribed «–».
+  - Spacing in print: run together «فلايسمع», «هناكنقصمعرفىفىمعلوماتالتلميذالحسابية», «يساعدفىتصحيحه.», «البقاء.ويرتبط». There are also wide gaps inside «فو صل», «المد رس» and «و قد» (justification). All transcribed with normal word spacing («فوصل», «المدرس», «وقد»).
+  - Kashida in print: «ترتـكز», «مثـــل», and before «ك» in «يتـكرر», «التـكرار», «الـكامنة». Written without tatweel.
+  - The dots of «ت» look like a shadda in «حتى», «الاحتمالات», «اجتماعى», «ويهتم», «تم», «الاقتران», «التربوى», «تميز»; each has only that one mark, so no shadda is transcribed.
+  - Specks, not transcribed: between «وقد» and «وضع»; a small blob under the end of «إلى» in «يقسم إلى خطوات», too small to be the two dots of «ي».
+  - Run-in bold sub-headings at paragraph start, kept inline: «الشخصية :», «الدافع :», «التعزيز : reinforcement».
+- uncertain readings (word ⟦?⟧ and why): none marked. «فالتاميذ» (see above) and «التنظيمات» were checked closely: the OCR had «التنظمات», but the two dots of «ي» are printed low under the word, about 20 px below the baseline, as with «ج» in this typeface. All final «ى» on the page were checked for dots: none have any.
+- OCR corrections made: about 36 (plus layout fixes). Final «ي» → «ى» ×22 («في» ×10, «خارجي», «معرفي», «اجتماعي», «النفسي», «التي», «زكي», «فسيولوجي», «الشرطي» ×2, «الرئيسي», «الذي», «السلوكي»). Also: «التنظمات»→«التنظيمات»; «:»→«؛» ×2; «أولى )»→«أولى (»; «۱۹۷۲» (Persian digits)→«١٩٧٢»; «إسهاما»→«إسهاماً»; «-»→«–»; stray «ال» removed from «أبا علم ال النفس»; page number «་་»→«٩١». Words the OCR displaced put back: «الأولية» after «الدوافع الفسيولوجية», «حين» in «بين مثير حين يتكرر» (the OCR had «،»), «Watson –» after «واطسون», the comma after «زملائه», and the full stop after «وانفعالياً». Layout: paragraphs split before «الشخصية :» and «التعزيز :».
+
+# p-92
+- printed page number: ٩٢
+- running header: «٩٢» (right) | «النظرية السلوكية» (center) | «نظريات التوجيه والإرشاد» (left), with a rule under it
+- figures: four portrait photos in a 2×2 grid below the text, transcribed in reading order (top right, top left, bottom right, bottom left):
+  - «شكل (١٧) كلارك هل»: Hull is not mentioned in this page's text, which is about Skinner. He is a behaviorist, so the caption fits the section (النظرية السلوكية).
+  - «شكل (١٨) إيفان بافلوف»: same as above (not named on this page, but fits the section).
+  - «شكل (١٩) جون واطسون»: same as above (not named on this page, but fits the section).
+  - «شكل (٢٠) سكينر»: fits; Skinner is the subject of the text above it. The photo is very dark, so I cannot say who it shows.
+- book printing errors (as printed → likely intended), only errors visible in the IMAGE, not OCR errors:
+  - none found
+- internal oddities in the text:
+  - The page starts mid-sentence («الواحدة تلو الأخرى ...», continued from p. 91). It ends mid-sentence with «... فى المستقبل ، ويتجنب»; the sentence continues at the top of p. 93 («العقاب والإصغاء ...»). See p-93 notes for the run-on sentence across the page break.
+  - The print has a wide space in «إعدادا  لها». It is transcribed as a single space.
+- uncertain readings (word ⟦?⟧ and why): none
+- OCR corrections made: 9 in total
+  - dotted final «ي» → dotless «ى» as printed ×5: «الذي»→«الذى», «في»→«فى» ×2, «وفي»→«وفى», «السلوكي»→«السلوكى». I checked each at pixel level; every final ya on the page is dotless.
+  - Persian letters or digits ×4: «۹۲»→«٩٢» in the header, and captions 18–20 («شکل»→«شكل», «۱۸/۱۹/۲۰»→«١٨/١٩/٢٠», «سکینر»→«سكينر»).
+  - Checked and confirmed as printed (no change): «الأخرى» (the mark above it is the dot of «خ», not a diacritic), «إعدادا» (no tanween), «وآلات».
+
+# p-93
+- printed page number: ٩٣
+- running header: «نظريات التوجيه والإرشاد» (right) | «النظرية السلوكية» (center) | «٩٣» (left), with a rule under it. Written in the file in the brief's order: number | section | book.
+- figures: none
+- book printing errors (as printed → likely intended), only errors visible in the IMAGE, not OCR errors:
+  - The sentence across p. 92/93 runs on, missing a sentence break or a preposition: «... فى المستقبل ، ويتجنب العقاب والإصغاء والتقبل يعزز المرشد محاولات العميل ...» → probably «ويتجنب العقاب . وبالإصغاء والتقبل يعزز المرشد ...». Kept as printed.
+- internal oddities in the text:
+  - The run-in bold terms are inconsistent:
+    - «الانطفاء :», «العادة :» and «التعلم ومحو التعلم وإعادة التعلم :» have a colon.
+    - «التعميم generalization إذا تعلم ...» has none. I checked the image: no colon at all.
+    - In «وإعادة التعلم :التعلم» the colon is set tight against the next word. It is transcribed «: التعلم».
+  - The English term is printed «delearning», not the usual «unlearning». Kept as printed.
+  - The list after «ويركز الإرشاد النفسى على ما يأتى :» has 5 bullet items: 2 on this page and 3 on p. 94. The second item («مساعدة العميل ... غير مرغوب ،») continues at the top of p. 94 («ومساعدته فى تعلم ...»). No count of items is stated in the text.
+- uncertain readings (word ⟦?⟧ and why): none
+- OCR corrections made: 27 in total
+  - Dotted final «ي» → dotless «ى» ×13:
+    - «في»→«فى» ×7 (including the heading), «التي»→«التى», «الذي»→«الذى», «أي»→«أى», «النفسي»→«النفسى» ×2 (heading and «ويركز»), «يأتي»→«يأتى».
+  - Missing printed punctuation restored ×6: «.» after «التهديد», «الانطفاء», «المتعلمة», «بصفة عامة», «من جديد», and «:» after «وإعادة التعلم».
+  - The «التعميم» paragraph was scrambled by the OCR ×2:
+    - first line rebuilt as «التعميم generalization إذا تعلم الفرد استجابة ، وتكرر الموقف فإن»;
+    - a stray «:» replaced the word «تعميم» in «ينزع إلى تعميم الاستجابة».
+  - Missing word «أو» restored in «تجنب مواقف أو خبرات» ×1.
+  - Latin «sipo» → «Osipow» ×1.
+  - Persian digits ×2: «۱۹۷۰»→«١٩٧٠», «۹۳»→«٩٣».
+  - Bullets printed as solid round dots, which the OCR read as «.», → «•» ×2.
+  - Verified at pixel level and left as the OCR had them:
+    - «بين» ×2 (the dots of «ي» are present, though it looks like «بن» at low zoom);
+    - «فمثلا»;
+    - «habit» (the h is broken in print);
+    - «لن يتكلم» (two words, tight space);
+    - «بها» (faint «ب»);
+    - «هو تغير السلوك» (printed with tight spacing).
+  - Marks that look like a shadda over «التى», «وحتى», «التربية», «ثم» are only the merged dots of «ت/ث». No diacritics were added.
+- layout decisions:
+  - Run-in bold terms («الانطفاء :», «العادة :», «التعميم», «التعلم ومحو التعلم وإعادة التعلم :») are printed inline at the start of their paragraph, so they are kept inline. They are not set as separate heading lines.
+  - The true heading «تطبيقات النظرية السلوكية فى الإرشاد النفسى :» is on its own line.
+
+# p-94
+- printed page number: ٩٤
+- running header: «٩٤» (right) | «النظرية السلوكية» (center) | «نظريات التوجيه والإرشاد» (left), with a rule under it.
+  - The «ة» of «السلوكية» in the header shows only one dot (print wear), so at a glance it reads «السلوكيه». A dot is present, so it is transcribed «ة».
+  - «نظريات التوجيه» is set with a very narrow space; the words are not joined.
+- figures: two portrait photos side by side, between the bullet list and the paragraph «ومن أبرز ...»:
+  - «شكل (٢١) جون دولارد» (right) and «شكل (٢٢) نيل ميلر» (left). Both fit: the paragraph right below them introduces «دولارد وميلر Dollard and Miller».
+- book printing errors (as printed → likely intended), only errors visible in the IMAGE, not OCR errors:
+  - «... على مثيرات جديدة :» → «... جديدة .»:
+    - The 4th bullet (2nd on this page) ends with a colon-like mark; the other items end with «.».
+    - The lower dot is a full dot at the baseline. The upper dot is faint and broken, but sits exactly at the height of a colon's upper dot.
+    - Transcribed «:⟦?⟧».
+  - «... نظرية التعلم الشرطى ٥» → «... الشرطى .»:
+    - Where the sentence's full stop belongs, the print has a ring-shaped glyph, not the small solid dot the book uses for «.».
+    - It matches a text digit «٥» in size and height (about 20×26 px at scan resolution; the digit «٥» in «١٩٦٥» is 20×25), and also resembles an isolated «ه».
+    - Transcribed «٥⟦?⟧».
+    - The paragraph continues on p. 95 without indentation («وهما يعتبران ...»).
+  - Type defects, transcribed as the intended letters:
+    - In «Miller» the final «r» is raised and broken.
+    - In «مفهوم» the «ه» is broken (its lower loop is detached), which is why the OCR read «مفروم». The letters present match «مفهوم».
+- internal oddities in the text:
+  - The page starts inside the 2nd bullet item of p. 93 («ومساعدته فى تعلم ...»).
+  - The list's items end inconsistently: «.» for most, «:» (see above) for «الحيلولة ...».
+- uncertain readings (word ⟦?⟧ and why):
+  - «جديدة :⟦?⟧»: the mark may be a colon with a badly inked upper dot (my reading), or a full stop with two specks of dirt above it.
+  - «الشرطى ٥⟦?⟧»: the glyph is certainly not the book's full stop. By size and shape it is the digit «٥» (an isolated «ه» or an ornament is less likely).
+- OCR corrections made: 27 in total
+  - Dotted final «ي» → dotless «ى» ×9: «في»→«فى» ×3, «التي»→«التى» ×2, «قهري», «النفسي», «العملي», «الشرطي».
+  - Wrong letters ×3:
+    - «ممكن»→«يمكن» (the two dots under the first letter are clear);
+    - «مفروم»→«مفهوم»;
+    - «يصوغاتها»→«يصوغانها» (a single dot above: «ن»).
+  - Bullets «•» missing or misread ×3.
+  - Parenthesis direction ×3: «) جو دشتین»→«( جودشتين», «) ١٩٥٠ )»→«( ١٩٥٠ )», and the Warters citation.
+  - Split words or Persian letters ×2: «جو دشتین»→«جودشتين», «و میلر»→«وميلر».
+  - Spurious fragment «قـ» deleted ×1.
+  - Phrase «أنماطاً مفيدة من», displaced by the OCR to before the list, put back in place ×1.
+  - The Warters citation was scrambled; restored as «( وارترز Warters ، ١٩٦٤ ) .» ×1.
+  - End punctuation: «.»→«:⟦?⟧» and «.»→«٥⟦?⟧» ×2.
+  - Captions: «شکل»→«شكل», «۲۱/۲۲»→«٢١/٢٢», «نیل میلر»→«نيل ميلر» ×2.
+  - Verified at pixel level and kept:
+    - «بين العميل وبين» and «زاوجا بين» (the dots of «ي» are present);
+    - «مجال» (the dot of «ج» is present);
+    - «الجلسات» (the dot of «ج» is present);
+    - «التغير» (one «ي»);
+    - «جودشتين» (with «ي»);
+    - «يمكن».
+- layout decisions:
+  - Bullet markers are solid round dots. Two of them show small ink gaps, which make them look like «ه» at low zoom. All are transcribed «•».
+  - The speck between «فى» and «تعلم» in line 1 is dirt and is ignored.
+
+# p-95
+- printed page number: ٩٥
+- running header: «نظريات التوجيه والإرشاد» (right) | «النظرية السلوكية» (center) | «٩٥» (left), with a rule under it. Written in the file in the brief's order: number | section | book.
+- figures: none
+- book printing errors (as printed → likely intended), only errors visible in the IMAGE, not OCR errors:
+  - none certain (see oddities)
+- internal oddities in the text:
+  - «وحيث أن الكبت يعفى الفرد من التعبير عن مشاعره»:
+    - The print clearly has «يعفى» ('exempts/relieves'). The OCR read «يعنى».
+    - Contextually one might expect «يمنع» ('prevents'), but «يعفى» is what is printed. Kept.
+  - Lines 1–18 form one paragraph. Every line runs to both margins, and the first line continues the last sentence of p. 94 without indentation. Several sentences happen to end exactly at a line end; there is no paragraph break.
+  - The list of techniques in «ويوجد عدد من أساليب الإرشاد السلوكى منها : ...» has 8 items, and the steps of «خطوات عملية الإرشاد» are 5. No count is stated, so there is no conflict.
+  - Not printed, so not transcribed:
+    - a reader's handwritten pen stroke «//» between «بدلا من ذلك» and «فإن الإرشاد» (line 13);
+    - a handwritten vertical scribble after «المحيط به .» (line 18).
+  - The stroke in line 13 could hide a printed comma; none is visible, so none is transcribed.
+- uncertain readings (word ⟦?⟧ and why): none marked. These were checked at pixel level against other glyphs on the page:
+  - «يعفى»: the letter before «ى» is a filled loop about 12 px wide with its dot raised about 20 px. It is identical to the «ف» of «ينطفىء» on this page, not the thin tooth of «ن» in «انفعالى».
+  - «يهيىء»: initial «ي» + «ه» (with its descending stroke) + medial «ي» tooth (dots pushed below the bowl) + dotless «ى» + «ء». This follows the book's «ىء» convention, as in «ينطفىء» and «السىء».
+  - «المجال»: the dot under «ج» is present but set low (the OCR had «المحال»).
+- OCR corrections made: 38 in total
+  - Dotted final «ي» → dotless «ى» ×21:
+    - «في»→«فى» ×6, «وفي»→«وفى», «الذي»→«الذى» ×3, «السلوكي»→«السلوكى» ×5, «التي»→«التى»;
+    - «العصابي», «التجنبي», «ولكي», «النفسي», «التدريجي».
+    - Every final ya on the page was confirmed dotless. Dots seen under «العصابى» and «التجنبى» belong to «ب».
+  - Wrong or missing letters, or split words ×4: «يعنى»→«يعفى», «يهيء»→«يهيىء», «منا خا»→«مناخا», «السيء»→«السىء».
+  - «المحال»→«المجال» ×1.
+  - Quotation marks misread ×4: «و»→«« ×2, «،»→«» ×2.
+  - «السلوكى » Behavioural Counselling» was out of order in the OCR; put back after «« الإرشاد» ×1.
+  - Punctuation ×4:
+    - stray «.» in «وأن . يعى» deleted;
+    - missing final «.» after «المحيط به» restored;
+    - missing «،» after «( الثواب )» and after «( الانطفاء )» restored.
+  - Dash: «-»→«–», so both dashes around «كما سنرى فى الفصل السابع» are the same glyph ×1.
+  - Persian digits ×2: «(۱۹۵۸)»→«(١٩٥٨)», «۹۵»→«٩٥».
+  - Spacing-only fixes (e.g. «الخوف،», «ينخفض.», «(العقاب») are not counted.
+- layout decisions:
+  - Kashida (tatweel) used for justification is not transcribed: «وعنـــدما»→«وعندما», «العقـاب»→«العقاب».
+  - Tight spacing in the print is normalized, e.g. «يعتبر ان», «يهيىءمناخانفسياً», «السىءالذىكانفيهالخوف», «الإرشادالنفسى».
+  - Tanween is kept only where printed: «نفسياً» but «مناخا», «صحيا», «بدلا», «مشغولا».
+
+# p-96
+- printed page number: ٩٦
+- running header: ٩٦ | نظرية المجال | نظريات التوجيه والإرشاد (page number at the outer/right edge, «نظرية المجال» in the centre, «نظريات التوجيه والإرشاد» at the left; «المجال» is set with kashida «المجـال» and its jeem dot sits deep under the line — it is «المجال», not «المحال»)
+- figures: none
+- book printing errors (as printed → likely intended), only errors visible in the IMAGE, not OCR errors:
+  - «يتكرون» → «ينكرون» (last paragraph, next-to-last line: «ولكن الجشطلتيين يتكرون مثل هذه « الذرة النفسية »»). The mark over the 2nd tooth is a two-lobed pair (≈10×8 px, about twice the ink of a single dot), so the print has ت, not ن. Kept as printed; the OCR read the same.
+- internal oddities in the text, with the exact printed words:
+  - The second item of the list, «تتغاضى النظرية السلوكية عن النظر للفرد ككل وتهمل العناصر الذاتية فى السلوك .», has no bullet (all the other items have one). Transcribed on its own line without a marker.
+  - The bullet before «المفاهيم الأساسية للنظرية السلوكية …» is damaged (only part of it is printed); transcribed as «•».
+  - «ولقد ظهر أول تأثير لنظرية فى الطبيعة على علم النفس»: possibly a word (e.g. «المجال») is missing after «لنظرية», but the sentence is grammatical as printed; not counted as an error.
+  - Specks, not transcribed: a speck above the bullet of «يركز …»; a stray dot in the right margin beside «الأصلية» (second line of the «يقول البعض» item); tiny specks between «النفس» and «مثل» in «علماء النفس مثل السلوكيين».
+  - Tight setting (no visible space; transcribed with a normal space): «بعضعلماء», «تحليلالسلوك».
+  - Kashida dropped in «الطبيعـــة» (letters unchanged).
+  - As printed: «Koffka.» (period attached to the Latin word) and «١٩٧٠ ).» (period right after the closing bracket).
+  - Checked and not errors: «تتفق» (two ta-pairs, merged into one blob), «وتهمل» (the mark above is the ta-pair, no shadda), «الانتقادات» (no hamza, correct), «الذرة» (dhal dot merged with the stroke), «الجذرى», «فيرتايمر» (one word).
+- uncertain readings (word ⟦?⟧ and why): none
+- OCR corrections made: about 52 token-level corrections. Patterns: final «ي»→«ى» ×21 (في، الذي، التي، السلوكي، النفسي، الظاهري، الموضوعي، سيأتي …); header «المحال»→«المجال» ×1 (the 3 body occurrences were already right; all 4 have the jeem dot); Persian digits «۱۹۷۰»→«١٩٧٠»; «تنفق»→«تتفق»; split names joined: «فير تايمر»→«فيرتايمر», «نور دبيرج»→«نوردبيرج»; bullets read as «.», «،», «ه» restored to «•» (×5); quotation marks restored and the displaced «عليه « علاج التعلم »» put back before «learning therapy»; opening «« الذرة» restored; comma after «بطبيعة الكل» added; «الذى» moved back to the start of its line; «) نور دبيرج» → «( نوردبيرج»; final «.» restored; stray «.», «..», «1» removed.
+
+# p-97
+- printed page number: ٩٧
+- running header: نظريات التوجيه والإرشاد | نظرية المجال | ٩٧ (book title at the right, «نظرية المجال» in the centre, page number at the outer/left edge; «المجال» has its jeem dot)
+- figures:
+  - Photograph (portrait) at the top left of the page, beside the first paragraph. Caption as printed: «شكل (٢٣) كيرت ليفين». The caption fits: the paragraph beside it is about Kurt Lewin («وتؤكد نظرية المجال لكيرت ليفين …»). Transcribed as `[شكل (٢٣) كيرت ليفين]` after that paragraph.
+  - Figure number «(٢٣)» is clearly printed. Possible cross-page check (not verified, outside my pages): the brief's sample caption «شكل (٢٥) نظرية الذات» refers to an earlier page; if that is a real caption, the figure numbers run backwards.
+- book printing errors (as printed → likely intended), only errors visible in the IMAGE, not OCR errors:
+  - «نظربة» → «نظرية» (paragraph after the heading: «يرسم ليفين خريطة عقلية معرفية توضح نظربة المجال ومفاهيمها الأساسية»). Only one dot (≈5×5 px) under the 4th letter, where every other «نظرية» on pp. 96–99 has a pair. The OCR silently printed «نظرية».
+  - «بحير» → «بحيز» (last line of the page: «ويحيط بحير الحياة « غلاف غريب »»). No dot over the last letter; the other «حيز» on the page have it. The OCR also read «بحير».
+- internal oddities in the text, with the exact printed words:
+  - «ويبدأ التحليل بالموقف ككل»: the «با» of «بالموقف» is faintly printed (only the dot of ب and traces of the alif). Read from those traces; the OCR dropped it («الموقف»).
+  - The page ends mid-sentence with no punctuation: «… تؤثر فى البيئة النفسية فى حيز الحياة» (continues on p. 98: «فتؤثر بدورها فى الشخص»).
+  - Run-in headings «الشخص :», «المجال النفسى :», «حيز الحياة :» are printed in bold at the start of their paragraphs; kept inline. «مفاهيم نظرية المجال :» is a heading on its own line.
+  - Dashes in «وهما - أى الشخص والمجال النفسى - يعتمدان» are long dashes in print; written «-».
+  - Tight setting (transcribed with a normal space): «لكيرتليفين», «بعضهاالبعض», «و« التكامل».
+  - Kashida dropped in «لـه».
+  - Checked and not errors: «يلى» (two dots under the first letter), «جماع», «ويذهب» (dhal dot merged with the stroke), «والذى», «التمايز» (stacked dots, no shadda), «لقوى» (the speck under it is a broken waw tail), year «١٩٧١».
+- uncertain readings (word ⟦?⟧ and why): none
+- OCR corrections made: about 62 token-level corrections. Patterns: «المحال»→«المجال» ×10 (header 1 + body 9, incl. «ومحاله»→«ومجاله», «والمحال»→«والمجال»; all 18 body occurrences of «مجال» on the page have the jeem dot); final «ي»→«ى» ×22; Persian «ولندزی»→«ولندزى»; Persian digits ×3 («۱۹۷۱», «۹۷», «۲۳»); «إلى»→«يلى» («وفيما يلى»); «الموقف»→«بالموقف»; «نظرية»→«نظربة» (back to the print); quotation marks ×5 (OCR had «( الوصل )», a lost opening «« التفاضل», a lost closing «التكامل »», «حيز الحياة )», «ه غلاف غريب ،»); «الآخر ) انظر» → «الآخر . ( انظر»; «الأكبر.» → «الأكبر .»; the misplaced «منه .» put back after «الأكبر»; header rebuilt from scattered lines.
+
+# p-98
+- printed page number: ٩٨
+- running header: ٩٨ | نظرية المجال | نظريات التوجيه والإرشاد (page number at the outer/right edge, «نظرية المجال» in the centre, «نظريات التوجيه والإرشاد» at the left; «المجال» has its jeem dot)
+- figures: none
+- book printing errors (as printed → likely intended), only errors visible in the IMAGE, not OCR errors:
+  - none found
+- internal oddities in the text, with the exact printed words:
+  - Doubled period: «تنقسم منطقة العمل إلى منطقتين جزئيتين . . وهكذا بالنسبة لمنطقة اللعب» (two separate period marks; kept as printed).
+  - The page begins mid-sentence: «فتؤثر بدورها فى الشخص» (continues from p. 97).
+  - «مفاجىء» is printed with a dotless ى followed by ء (old spelling); kept.
+  - «وتحتوى كل منطقة على وقائع facts.»: the sentence period follows the Latin word directly (it prints at the far left of the line).
+  - In this font final «ـين» is a ligature that looks like «ـن» at low magnification («بين», «ليفين», «واقعتين», «منطقتين», «فرعيتين», «جزئيتين», «عاملين»); the two dots of the ي are printed under it in every case checked.
+  - Run-in headings «المجال الموضوعى :», «المناطق :», «الاتصال بين المناطق :» are bold at the start of their paragraphs; kept inline. Dashes in «القرب - البعد», «المرونة - الجمود» are long dashes in print; written «-».
+  - A stray comma-like mark in the right margin beside the line that begins «تخرج من المجال السلوكى»; not transcribed (the OCR had read it as «،» after «التى»).
+  - Tight setting (transcribed with a normal space): «جزءاًمن», «فىكل», «واقعةوالشخص».
+  - Kashida dropped in «الحـــدود», «المدرســة».
+  - Checked and not errors: «غير», «تغيير», «البيئة الموضوعية», «تؤثر» (ta-pair merged with the hamza), «الكتاب», «فالكتاب» (ta-pair merged with the kaf stroke), «التى» (ta dots touch the lam).
+- uncertain readings (word ⟦?⟧ and why): none
+- OCR corrections made: about 61 token-level corrections. Patterns: «المحال»→«المجال» ×4 (header + «والمحال» + «المحال» ×2; all 13 body occurrences of «مجال» have the jeem dot); final «ي»→«ى» ×31; «الحمود»→«الجمود» (jeem dot present, ≈20 px under the line); «جزء»→«جزءاً» (hamza and tanween printed); «مفاجيء»→«مفاجىء»; Persian digits «۹۸»→«٩٨»; quotation marks restored in 7 places («« العالم المادى »», «« النفاذية »» ×2, «« الحاجات »», «« حدث »», «« القرب - البعد »», «« المرونة - الجمود »»; the OCR had «(», «)», «و», «،», «:», «.»); stray «،» after «التى» removed; «..»→«. .»; «الحياة.», «للفزع.» → «الحياة .», «للفزع .» (space as printed); «و يحدث»→«ويحدث»; missing «.» after «المدرسة» restored; the heading «الاتصال بين المناطق» rejoined.
+
+# p-99
+- printed page number: ٩٩
+- running header: نظريات التوجيه والإرشاد | نظرية المجال | ٩٩ (book title at the right, «نظرية المجال» in the centre, page number at the outer/left edge; «المجال» has its jeem dot)
+- figures: none
+- book printing errors (as printed → likely intended), only errors visible in the IMAGE, not OCR errors:
+  - «منقطة» → «منطقة» (last paragraph: «وقد تتحول منطقة مرنة إلى منقطة جامدة أو منطقة جامدة إلى مرنة»): ق and ط are swapped; checked letter by letter against «منطقة» two words earlier. The OCR read the same.
+  - «المدرس :» → «المدرس .» (probable): the paragraph «الشخص فى المجال : …» ends «… فى حجرة الدراسة مثل شرح المدرس :» with a colon (two clear dots) and nothing follows it; a period is expected.
+- internal oddities in the text, with the exact printed words:
+  - «فاذا كانت الحدود صعبة النفاذية» is printed without hamza (nothing over the alif), while the parallel phrases have «وإذا» / «فإذا»; kept as printed.
+  - «فمن الممكن»: ف sits on top of م in a ligature, so it can look like «فن»; the م is printed.
+  - The dots over «تقترب» (both occurrences) and «يتزايد» are stacked high and look like a shadda at low magnification; no shadda is printed.
+  - The jeem dots of «مجاله» (3rd line) and «والمجال» (6th line) are small/faint but present. In «للمجال» the dot sits just under the letter instead of deep under the line.
+  - Run-in headings «الشخص فى المجال :», «الحركة والاتصال :», «إعادة بناء حيز الحياة :» are bold at the start of their paragraphs; kept inline. Dashes in «الاتصال - وبالتالى التأثير المتبادل - بين» are long dashes in print; written «-».
+  - Tight setting (transcribed with a normal space): «وإذاكانت», «فإذاكانت», «حيزالحياة», «تقتربمنطقتان».
+  - Checked and not errors: «يحدث» (two dots under the ي), «الجامدة» (jeem dot present), «تتحول» (both ta-pairs), «هذه» (dhal dot merged with the stroke), «دائماً» followed directly by «من وإلى» (no period), comma after «أو أكثر», tanween on all «ـاً» words.
+- uncertain readings (word ⟦?⟧ and why): none
+- OCR corrections made: about 43 token-level corrections. Patterns: «المحال»→«المجال» ×6 (header + «والمحال» ×2, «ومحاله», «محاله», «المحال»; all 10 body occurrences of «مجال» have the jeem dot); final «ي»→«ى» ×19; «الحامدة»→«الجامدة»; «محدث»→«يحدث»; «د»→«دائماً» and a stray «ا» removed («نظام الاتصال»); «دائماً.»→«دائماً» (no period printed); comma after «أكثر» restored and the stray «،» line removed; «« مبدأ الارتباط )»→«« مبدأ الارتباط »»; «الشخصية.»→«الشخصية .»; final «.» restored; the first line rebuilt from the OCR's scattered fragments («ة دائماً», «-», «نظرية المحال», «۹۹»); Persian digits «۹۹»→«٩٩».
+
+# p-100
+- printed page number: ١٠٠
+- running header: «١٠٠» (top right) · «نظرية المجال» (centre) · «نظريات التوجيه والإرشاد» (top left), above a rule. Written in the .txt in the brief's order: `[رأس الصفحة: ١٠٠ | نظرية المجال | نظريات التوجيه والإرشاد]`.
+- figures: none
+- book printing errors (as printed → likely intended), only errors visible in the IMAGE, not OCR errors:
+  - «هى « الطاقة النفسية » » وهى» → «هى « الطاقة النفسية » وهى» (bullet «• الطاقة», first sentence: one opening guillemet but two identical closing guillemets are printed)
+  - «الجهاز النفسى « الشخص » » العودة» → «الجهاز النفسى « الشخص » العودة» (same bullet, second sentence: the closing guillemet is doubled again)
+- internal oddities in the text, with the exact printed words:
+  - SAYS FIVE, LISTS SIX: the page prints «ويحدد ليفين خمسة مفاهيم رئيسية فى دينامية الشخصية هى :». Six bulleted run-in items follow: «• الطاقة :», «• التوتر :», «• الحاجة :» (this page), then «• القيمة :», «• القوة الموجهة :», «• التحرك :» (p-101). After them comes the unbulleted paragraph «تغيير البناء الدينامى للمجال النفسى :» (p-101).
+  - The «• الحاجة :» item breaks off at the foot of the page with «ويلاحظ» and continues at the top of p-101 («أن مفهوم الحاجة هو ...»). This is an ordinary page break.
+  - Layout: «الواقع :», «الزمن :» and «ديناميات الشخصية :» are bold run-in headings at the start of their paragraphs (printed on the same line as the text), so they are kept inline. The three concept items carry filled bullets, transcribed «•».
+  - Spacing: tight justification runs some words together in print (e.g. «التوترفى», «معينةتتجه»). They are written as separate words, and no letters were changed.
+- uncertain readings: none (no ⟦?⟧ in the text). The following were checked on the image: «ومجاله» and the header «المجال» (ج dot present); «المجاورة» (ج dot present; OCR «المحاورة»); «الذى» (this font draws the ذ as an upright stroke, so it looks like «اللذى»); «يحل» (OCR «محل»).
+- OCR corrections made: about 42 in total (40 token-level edits in the body by word diff + 2 in the header). Recurring patterns:
+  - final «ي» → «ى» ×23 (فى ×6, النفسى ×5, التى ×4, هى ×3, بالماضى, أى, الذى, خارجى, دافعى)
+  - «المحال» → «المجال» ×1 (header); «المحاورة» → «المجاورة» ×1
+  - «محل» → «يحل» ×1
+  - header page number: Persian digits «۱۰۰» → «١٠٠»
+  - punctuation:
+    - removed the spurious «:» in «يستطيع الشخص أن» and the spurious «.» in «إلى حد كبير»
+    - restored the final «.» ×3 («يقظة .», «النفسى .», «الراحة .»)
+    - restored the opening «« » ×2, and changed «الشخص : :» → «« الشخص » »»
+    - spacing: «الذات.» → «الذات .»
+  - restored the bullets «•» ×3 (one had been OCR'd as «.») and removed the stray «•» and «.» lines
+  - put back words the OCR had left on stray lines: «النفسى» (end of «الزمن») and «حالة» («حين تطرأ عليه حالة انعدام التوازن»)
+
+# p-101
+- printed page number: ١٠١
+- running header: «نظريات التوجيه والإرشاد» (top right) · «نظرية المجال» (centre) · «١٠١» (top left), the odd-page arrangement. Written in the .txt as `[رأس الصفحة: ١٠١ | نظرية المجال | نظريات التوجيه والإرشاد]`.
+- figures: none
+- book printing errors (as printed → likely intended), only errors visible in the IMAGE, not OCR errors:
+  - «مثل المنطقة التى تحتوى على على حيوان مخيف» → «... تحتوى على حيوان مخيف» (end of bullet «• القيمة»: «على» ends one line and is printed again at the start of the next)
+- internal oddities in the text, with the exact printed words:
+  - The list announced on p-100 as «خمسة مفاهيم رئيسية» continues here with items 4–6: «• القيمة :», «• القوة الموجهة :», «• التحرك :». That makes six bulleted concepts in all. The following paragraph, «تغيير البناء الدينامى للمجال النفسى : ...», has no bullet.
+  - First paragraph: «فالحاجة تطلق القوة وتزيد التوتر ، وتعطى القيمة». Elsewhere on the page the need releases «الطاقة» («بحاجة تطلق الطاقة», «وهذه الحاجة تطلق الطاقة»). It is kept as printed and may not be an error.
+  - The «• التحرك» item closes with «وهكذا يمكن تفسير التحرك فى ضوء مفاهيم الحاجة والتوتر والقيمة والقوة», which names four concepts.
+  - Latin «vector» is printed right after «• القوة الموجهة :».
+  - The first line continues the «• الحاجة» item of p-100 (page break).
+  - Spacing: tight justification runs some words together in print (e.g. «عندالشخص», «يضفىعليهاالشخص», «العبورفيتحققالإشباع», «الجاذبية.أما»). They are written as separate words. «الجاذبية.» is kept with no space before the full stop, as printed.
+- uncertain readings: none (no ⟦?⟧ in the text). The following were checked on the image: all 7 «المجال / مجاله / للمجال», header included, have the ج dot (the OCR had «المحال» ×3); «تغيير» ×2 and «تغييرات» are printed with a double ي (two separate dot marks below); «جانبى» has a dotless final ى; «على على» is really printed twice.
+- OCR corrections made: about 38 in total (36 token-level edits in the body by word diff + 2 in the header). Recurring patterns:
+  - final «ي» → «ى» ×23 (فى ×6, التى ×5, النفسى ×4, الذى, الرئيسى, المركزى, فهى, هى, الهضمى, جانبى, الدينامى)
+  - «المحال» → «المجال» ×3 (header + 2 in the text: «من خصائص المجال», «ديناميات المجال النفسى»)
+  - header page number: Latin digits «101» → «١٠١»
+  - «الجائع :» → «الجائع ،»; «و تضفى» → «وتضفى»; «التوتر.» → «التوتر .»
+  - restored the bullets «•» ×3 (the OCR had a stray «•» line and a «.» in their place)
+  - restored or re-attached the final «.» ×3 («الأخرى .», «الطرد .», «والقوة .») and removed the stray «.» lines
+
+# p-102
+- printed page number: ١٠٢
+- running header: «١٠٢» (top right) · «نظرية المجال» (centre) · «نظريات التوجيه والإرشاد» (top left). Written in the .txt as `[رأس الصفحة: ١٠٢ | نظرية المجال | نظريات التوجيه والإرشاد]`.
+- figures: none
+- book printing errors (as printed → likely intended), only errors visible in the IMAGE, not OCR errors:
+  - «أو تذكر حدث منسى إو إدراك شىء جديد» → «... منسى أو إدراك ...» (first paragraph: the hamza is printed below the alif)
+  - «وبين المنطقة الإدراكية – الحركية . . وإذا تكرر» → «... الحركية . وإذا تكرر» (paragraph «فقد التوازن»: two full stops are printed)
+- internal oddities in the text, with the exact printed words:
+  - In the list after «بالطرق الآتية :», the first item («تغيير قيمة المنطقة كمياً ...») has no bullet. The other three items have one: «• تغيير شدة القوى الموجهة ...», «• تغيير الحدود الفاصلة ...», «• تغيير الخصائص المادية ...». The first item is kept on its own line, without a bullet.
+  - «وعلاقاته الاجتماعية التى تتزايد مع نموه : ومع النمو يتزايد» has a colon where a full stop would be expected. The colon's upper dot is faint, but both dots are there.
+  - «الدينا مى» is printed with a wide justification gap inside the word («تغير البناء الدينا مى للمجال النفسى»). It is transcribed «الدينامى».
+  - «شىء» and «مفاجىء» are printed with a dotless «ى» + «ء» and are kept that way.
+  - «تغير البناء» in the first line has a single ي, while «تغيير» elsewhere on the page has a double ي. Both are as printed.
+  - Page-break continuations:
+    - The first line continues the paragraph «تغيير البناء الدينامى للمجال النفسى» of p-101 (no indent).
+    - The paragraph «نمو الشخصية» breaks off with «وتمتد مناطق النشاط مع النمو» and continues on p-103 («فيستطيع الشخص ...»).
+  - The dashes in «الشخصية – الداخلية» and «الإدراكية – الحركية» are printed as a long rule, transcribed «–».
+- uncertain readings: no word is uncertain (no ⟦?⟧ in the text). One punctuation mark is uncertain:
+  - The mark after «إلى منطقة أكثر إيجابية» (end of the first list item) is small and sits close to the word.
+  - It is read as «،», written «إيجابية، وتغيير»: it has the same small comma shape as the mark in «الشخصية – الداخلية ، يحدث» and is larger than the full stops on the page.
+  - The OCR read it as «.».
+- OCR corrections made: about 45 in total (44 token-level edits in the body by word diff + 1 in the header). Recurring patterns:
+  - final «ي» → «ى» ×12 (فى ×5, النفسى ×4, التى ×2, هياجى); «شيء» → «شىء»; «مفاجيء» → «مفاجىء»
+  - «المحال» → «المجال» ×2 (header + «ديناميات المجال النفسى»); «الحمود» → «الجمود»
+  - «الدينا فى» → «الدينامى»
+  - put back words the OCR had dropped or left on stray lines:
+    - «الفاصلة بين» («الحدود الفاصلة بين المنطقة»)
+    - «– الداخلية ،» («حدود المنطقة الشخصية – الداخلية ، يحدث»)
+    - «–» («الإدراكية – الحركية يؤدى»)
+    - «مع» («وتمتد مناطق النشاط مع النمو»)
+  - punctuation:
+    - «إيجابية. و تغيير» → «إيجابية، وتغيير»
+    - «..» → «. .»
+    - restored the final «.» ×3 («سلبية .», «العكس .», «خلال النمو .»)
+  - restored the bullets «•» ×6 (the OCR had none or «.»); removed the stray «·» and «A» lines
+
+# p-103
+- printed page number: ١٠٣
+- running header: «نظريات التوجيه والإرشاد» (top right) · «نظرية المجال» (centre) · «١٠٣» (top left), the odd-page arrangement. Written in the .txt as `[رأس الصفحة: ١٠٣ | نظرية المجال | نظريات التوجيه والإرشاد]`.
+- figures: none
+- book printing errors (as printed → likely intended), only errors visible in the IMAGE, not OCR errors:
+  - none found
+- internal oddities in the text, with the exact printed words:
+  - The page ends partway through a list: «• عند الاستقصاء عن أسباب الاضطرابات والمشكلات النفسية يوجه الاهتمام إلى أمور هامة مثل :». It continues on p-104.
+  - The first line continues the paragraph «نمو الشخصية» of p-102 («وتمتد مناطق النشاط مع النمو / فيستطيع الشخص ...»).
+  - Latin terms are printed inside the lines: «النكوص regression», «الارتداد retrogression», «فرتز بيرلز Perls», «علاج الجشطلت Gestalt Therapy منذ سنة ١٩٥١ .». The OCR had put «regression» on a line of its own; it is moved back to where it is printed («ويشير ليفين إلى أن النكوص regression قد يحدث فى النمو»).
+  - «مدرسة» looks like «ملرسة» because this font prints final ـد as a tall upright stroke (compare «ميدان» on the same line). It is read «مدرسة».
+  - Spacing:
+    - «سلوك كلى.» and «والمستقبل،» are printed with no space before the mark and are kept so.
+    - «مصطلحعلاج» is printed run together and is written «مصطلح علاج».
+- uncertain readings: none (no ⟦?⟧ in the text). The following were checked on the image:
+  - all 9 «المجال / ومجاله / والمجال» in the text, and the header «المجال», have the ج dot (OCR «المحال»-type ×6 in the text + header)
+  - «الجشطلت» ×2, «الجماعة», «جماعات» (ج dot present; OCR «الحشطلت» once)
+  - «النسبى»: the only dot below belongs to the ب, so the final ى is undotted
+  - «تغيرات» and «تغير السلوك» have a single ي
+  - «الاجتماعى» has no hamza (the ت dots sit above the lam-alif)
+- OCR corrections made: about 52 in total (50 token-level edits in the body by word diff + 2 in the header). Recurring patterns:
+  - final «ي» → «ى» ×26 (فى ×12, النفسى ×7, ذى ×2, النسبى, التى, الدينامى, الاجتماعى, الذى)
+  - «المحال / ومحاله / والمحال» → «المجال / ومجاله / والمجال» ×7 (header + 6 in the text); «الحشطلت» → «الجشطلت» ×1
+  - header page number: Persian digits «۱۰۳» → «١٠٣»
+  - put back words the OCR had left on stray lines: «ومع» («. ومع النمو يتزايد عدد الحدود») and «الحدود بين» («وتصبح الحدود بين الشخص»). The OCR's stray «بین» also had a Persian ی.
+  - moved «regression» back into its line
+  - punctuation:
+    - restored the final «.» ×2 («بالإرشاد النفسى .», «١٩٥١ .»)
+    - spacing: «النمو.» → «النمو .» ×2 and «واللاواقع،» → «واللاواقع ،»
+    - «ما يلى : . عند» → bullet line «• عند»
+
+# p-104
+- printed page number: ١٠٤
+- running header: «١٠٤» (right) / «نظرية المجال» (centre) / «نظريات التوجيه والإرشاد» (left), rule below. Transcribed in the brief's order: number | section | book.
+- figures: none
+- book printing errors (as printed → likely intended), only errors visible in the IMAGE, not OCR errors:
+  - none found
+- internal oddities in the text (e.g. "says five concepts but lists six", a list whose numbering skips, a sentence that breaks off), with the exact printed words:
+  - The page opens mid-list: «- شخصية العميل ...», «- خصائص حيز الحياة ...» and «- أسباب اضطرابه ...» continue a list that begins on p. 103.
+  - Spacing only, transcribed with normal word division: «الهدف» in «تحقيق الهدف .» (item «- أهمية تغيير مفاهيم الفرد») has a 15 px gap between «الهد» and «ف». Word spaces on that line are 22–24 px, so it is read as one word. «بتكامل» and «تنظيم» touch each other.
+- uncertain readings (word ⟦?⟧ and why): none
+- OCR corrections made: 42 (25 words + 17 punctuation or list markers), plus 3 spacing normalisations; header and line structure rebuilt.
+  - «المحال/محال/محاله» → «المجال/مجال/مجاله» ×7, including the header. The ج dot was checked on every instance.
+  - final «ي» → «ى» ×17: «في»→«فى» ×8, «التي»→«التى» ×2, «الإدراكي»→«الإدراكى» ×2, «النفسي», «والثقافي», «والاقتصادي», «هي», «تدريجي».
+  - «فما هي» → «مما هى» (no ف dot in the image).
+  - missing list dashes «-» ×8; bullets misread as «،» and «. .» → «•» ×2.
+  - missing final «.» ×5 (after «له», «المرض», «الإدراك» before «والإدراك», «أهدافه», «تدريجى»).
+  - reversed bracket after «لإكمال نفسها»: «(» → «)».
+  - junk «1» and a header «-» removed.
+  - spacing: «إدراكه،» → «إدراكه ،», «(أى» → «( أى», «ونوعه.» → «ونوعه .».
+
+# p-105
+- printed page number: ١٠٥
+- running header: «نظريات التوجيه والإرشاد» (right) / «نظرية المجال» (centre) / «١٠٥» (left), rule below. Transcribed in the brief's order: number | section | book.
+- figures: none
+- book printing errors (as printed → likely intended), only errors visible in the IMAGE, not OCR errors:
+  - «شبكة من التغيرات المتفاعلة» → probably «شبكة من المتغيرات المتفاعلة» (paragraph «قدمت نظرية المجال», line 3). The print clearly has no م: the word is 141 px wide against 158 px for «المتغيرات» later in the same sentence. The parallel «أزواج من المتغيرات» suggests the م was dropped. «التغيرات» still makes sense, so this is a likely error, not a certain one.
+- internal oddities in the text (e.g. "says five concepts but lists six", a list whose numbering skips, a sentence that breaks off), with the exact printed words:
+  - Run-on with no stop: «حتى يتم التوصل إلى الحل ويتطلب الوصول إلى حل بالاستبصار ... إلى فترة « حضانة »». The «إلى» before «فترة» is superfluous after «يتطلب». Both are as printed.
+  - Tight setting (normal spaces used): «يوجهإلى», «انتقاداتأهمها».
+  - Specks after «تاريخياً .» and in the left margin near «بمفهومها»; not transcribed.
+- uncertain readings (word ⟦?⟧ and why): no uncertain words. The quotation marks around «حضانة» and «المثير والاستجابة» are printed as small, degraded filled marks. They are rendered « » (the OCR read them as «و … ،» and «و … )»).
+- OCR corrections made: 49 (35 words + 14 punctuation or list markers); heading «نقد نظرية المجال :» split onto its own line.
+  - «المحال/محالا» → «المجال/مجالا» ×7, including the header. All 14 «مجال» forms on the page have the ج dot.
+  - «۱۰۵» (Persian digits) → «١٠٥».
+  - final «ي» → «ى» ×24 («في»→«فى» ×13; also «الإدراكي», «التي» ×2, «النفسي» ×2, «العلمي», «الشرطي», «اجتماعي», «الماضي», «الطبيعي», «والرياضي»).
+  - «الاختبار» → «الاختيار» (two dots below in the image).
+  - «و هذا» → «وهذا».
+  - «هذا ورغم» → «ورغم هذا» (word order). A stray «•» before it was removed; no bullet is printed there.
+  - quotation marks ×4.
+  - bullets ×5 (missing or read as «.»).
+  - missing «.» ×2 (after «والاستجابة», after «والرياضى»).
+  - spurious marks removed ×2 («معقداً .», «تستجيب ،»).
+
+# p-106
+- printed page number: ١٠٦
+- running header: «١٠٦» (right) / «نظرية السمات والعوامل» (centre) / «نظريات التوجيه والإرشاد» (left), rule below. Transcribed in the brief's order: number | section | book.
+- figures: none
+- book printing errors (as printed → likely intended), only errors visible in the IMAGE, not OCR errors:
+  - «الفردية .و تستند» → «الفردية . وتستند» (first paragraph, line 2). The و of «وتستند» is set as a separate word: there is a 16 px gap before «تستند», and word spaces on that line are 16–23 px. The period sits 6 px from the و and 23 px from «الفردية». Kept as printed.
+- internal oddities in the text (e.g. "says five concepts but lists six", a list whose numbering skips, a sentence that breaks off), with the exact printed words:
+  - «لنوع معين من السلوك : وتقول نظرية السمات والعوامل» has a colon where a full stop is expected before a new sentence.
+  - The first «T» of «TRAIT AND FACTOR THEORY» is damaged but legible.
+  - The page ends mid-sentence («حول منتصف هذا المتصل»); the sentence continues on p. 107 («أو البعد»).
+  - Specks, not transcribed: one below «أجزائها . أى» (the OCR read it as «.»), and one between «وتعبر» and «عن». The extra blobs at «( الجسمية» are the ends of the bracket.
+- uncertain readings (word ⟦?⟧ and why): none
+- OCR corrections made: 22 (17 words + 4 punctuation + 1 spacing); paragraphs and run-in headings («السلوك :», «الشخصية :») put back on their own lines.
+  - final «ي» → «ى» ×16: «في»→«فى» ×4, «التي»→«التى» ×4, «النفسي»→«النفسى» ×3, «العاملي»→«العاملى» ×2, «دينامي», «غبي», «ذهاني».
+  - «عصاني» → «عصابى» (one dot below, no ن).
+  - «، ،» → «،» after «بطريق مباشر».
+  - missing «.» after «تحديد سمات الشخصية» (end of paragraph 2).
+  - stray «.» line removed (a speck).
+  - «...» moved from the page end to its printed place: «ذهانى ... الخ».
+  - spacing: «. و تستند» → «.و تستند», to match the print.
+
+# p-107
+- printed page number: ١٠٧
+- running header: «نظريات التوجيه والإرشاد» (right) / «نظرية السمات والعوامل» (centre) / «١٠٧» (left), rule below. Transcribed in the brief's order: number | section | book.
+- figures:
+  - «شكل (٢٤) بعض أبعاد وسمات الشخصية»
+    - Placement: the caption is printed under a boxed diagram on the left half of the page. «وتقسم السمات ...» down to «الآخرين .» runs beside the diagram. The caption line is in the .txt where it is printed, between the «سمات فريدة» item and the «سمات سطحية» item.
+    - Contents (not transcribed): a circle on introversion–extraversion and stability axes, with the four classical temperaments and trait words around it. This is an Eysenck-type scheme.
+    - Fit: yes. The caption names no person. Its subject matches the text: the sentence just before ends «وحصلوا عن طريقه على السمات العامة . (انظر شكل ٢٤)», and the number matches. The text around it is about traits lying on a dimension («متصل أو بعد», p. 106–107).
+    - Neither the caption nor the text attributes the diagram to anyone. «هولولندزى ، ١٩٧١» is cited for the trait classification that follows, not for the figure.
+- book printing errors (as printed → likely intended), only errors visible in the IMAGE, not OCR errors:
+  - «جميع الأفراد اللذين يشتركون» → «جميع الأفراد الذين يشتركون» (item «سمات مشتركة»). The print shows ا, then two separate full-height strokes, then ذ. The OCR had silently given «الذين».
+  - «( انظر هولولندزى ، ١٩٧١ )» → «( انظر هول ولندزى ، ١٩٧١ )» (Hall & Lindzey). There is no space, and the ل joins the و.
+  - «سمات وراثية : :» → «سمات وراثية :» (doubled colon).
+- internal oddities in the text (e.g. "says five concepts but lists six", a list whose numbering skips, a sentence that breaks off), with the exact printed words:
+  - The «سمات وراثية» item ends «ولا تحتاج إلى تعليم ؛». All seven other items end with «.».
+  - «تهيىء» is in the older spelling (ى + ء). It is kept and is not an error.
+  - «(انظر شكل ٢٤)» is set without the inner spaces the book usually puts inside brackets.
+  - Very tight setting in line 2 («ولقدحاول», «علماءالنفس», «الشخصيةفكان», «عددهابالآلاف») and beside the figure («الأفراداللذين», «يشتركونفى»). Normal spaces are used.
+    - In «تطرفاً . ولقد» the gaps are 12 px, then 6 px, then 8–10 px. On that compressed line this matches the و gap inside «حاول», so it is read as «. ولقد», unlike p. 106 «.و تستند».
+  - The page ends mid-sentence: «إسهامات يضيق المجال».
+- uncertain readings (word ⟦?⟧ and why): no uncertain words, so no ⟦?⟧ is used. Three punctuation marks are uncertain:
+  - «تعليم ؛»: the mark is an arch-shaped upper stroke, about 17 px wide, over a round dot. Read as «؛»; it could be «:» (the OCR read «:»).
+  - «متعلمة .»: a normal dot with a 4×5 px speck above it. Read as «.»; it could be a damaged «:» (the OCR read «:»).
+  - «( العام والخاص ) ،»: a small, faint comma-like mark set high after the bracket. Read as «،»; the OCR missed it.
+  - A tick before «factor analysis» is taken as a speck and not transcribed.
+- OCR corrections made: 40 (26 words + 14 punctuation or list markers), plus figure junk removed and 3 spacing normalisations.
+  - Persian forms: «۱۰۷» → «١٠٧», «۱۹۷۱» → «١٩٧١», «هولولندزی» → «هولولندزى».
+  - final «ي» → «ى» ×14: «العاملي»→«العاملى» ×4, «في»→«فى» ×3, «وهي»→«وهى» ×2, «التالي», «التي», «والتي», «رياضي», «الذي».
+  - «عندئذ» → «وعندئذ»; «لحأوا» → «لجأوا»; «الذين» → «اللذين» (as printed); «و عوامل» → «وعوامل».
+  - dropped word «تهيىء» restored.
+  - removed: the spurious «أ» before «أساس», the junk «سی», and a stray «و» line (nothing is printed there).
+  - «factor analysis» moved from a separate line back to its printed place after «والتحليل العاملى».
+  - 6 lines of figure-text garbage («لا مال )», «ثابت», «قمری» …) removed; the caption put in brackets.
+  - bullets ×7 (read as «.», «ه», «،» or missing).
+  - colon added after «factors»; «،» added after «( العام والخاص )».
+  - «متعلمة:» → «متعلمة .»; «تعليم :» → «تعليم ؛».
+  - citation order «( ۱۹۷۱ ،» → «، ١٩٧١ )».
+  - missing «.» after «الآخرين»; a stray «.» removed.
+  - spacing: «بالآلاف،», «معينة.», «الأهداف.» → « ، » / « . ».
+
+# p-108
+- printed page number: ١٠٨ (top right)
+- running header: «١٠٨» (right) | «نظرية السمات والعوامل» (centre) | «نظريات التوجيه والإرشاد» (left). The final «د» of «والإرشاد» has a broken stroke in print (the OCR read «والإرشان»); it is «د», with no dot.
+- figures:
+  - «شكل ( ٢٥) هانز ايزينك» (printed with a space after the opening bracket; transcribed as «[شكل (٢٥) هانز ايزينك]»). It is a portrait at the left of the paragraph «إسهام ايزينك Eysenck : من أبرز من أسهموا …». The caption FITS: that paragraph is about Hans Eysenck («هانز ايزينك»). The figure line is placed just before that paragraph.
+- book printing errors (as printed → likely intended): none found.
+- internal oddities in the text:
+  - «إسهام ايزينك Eysenck :» and «إسهام كاتيل Cattell :» are bold lead-ins at the start of their paragraphs, not separate headings, so they stay inline.
+  - «ويضاف إلى ذلك أبعاد مثل : …» is not indented in print: it continues the Eysenck paragraph below the photo (checked with pixel indents), so it is joined to that paragraph.
+  - The Cattell paragraph lists 15 «… ضد …» pairs. The text gives no number, so this is not a contradiction.
+  - The page ends mid-sentence with «… فى التوجيه والإرشاد النفسى . ومن». It continues on p.109 with «أهم ما تقرره النظرية …».
+  - All four dashes in «المحافظة – التطرف ، البساطة – التعقيد ، الصلابة – الليونة ، الديموقراطية – التسلطية» are the same printed dash (about 35 px wide; the one after «الصلابة» is at the line end). They are transcribed uniformly as «–». The OCR had «-», «-», nothing, «–».
+  - Missing or very tight word spaces in the print (from justification) are normalised to one space: «إلىالأبعاد», «ريموندكاتيل», «المخاطرةوالإقدام», «والذهانيةpsychoticism».
+- uncertain readings: none.
+- OCR corrections made: 22. Patterns:
+  - final «ي»→«ى» ×10 (فى ×3, النفسى ×2, العاملى, عاملى, العصابى, الذهانى, the second الدافعى). The dotless final ى was checked on the scan at pixel level for العاملى, the second الدافعى and the heading فى.
+  - missing full stop restored ×3 («الذهانى ) .», «التسلطية .», «السذاجة .»)
+  - «:»→«.» ×1 («وتدوير المحاور .»)
+  - dashes ×3 (2 hyphens → «–», and the missing «–» after «الصلابة»)
+  - «أو لبورت»→«أولبورت» ×1
+  - stray «-» at the end of the page deleted ×1
+  - header «۱۰۸» (Persian digits)→«١٠٨» and «والإرشان»→«والإرشاد» ×2
+  - caption «شکل» (Persian ک)→«شكل» ×1
+  - not counted: spacing «( أى»→«(أى» ×2, and line joins
+
+# p-109
+- printed page number: ١٠٩ (top left; the OCR read «1.4»)
+- running header: «نظريات التوجيه والإرشاد» (right) | «نظرية السمات والعوامل» (centre, printed tight as «نظريةالسمات») | «١٠٩» (left)
+- figures:
+  - «شكل (٢٦) جيمس كاتيل». I checked this on the scan: the caption really is printed like this and is not an OCR artefact. «جيمس» reads ج with a dot below, ي with two dots below, م, then final س. The portrait is at the top left, beside paragraph 1 and the first eight lines of paragraph 2. The caption is level with the line «Williamson (١٩٦٥) رائد طريقة الإرشاد».
+  - The caption DOES NOT FIT the text. No «جيمس كاتيل» is mentioned anywhere on pp.108–111.
+    - The text beside the photo is about trait-factor theory and names its best-known practitioner: «وأشهر من طبقوا هذه النظرية فى الإرشاد النفسى هو ويليامسون Williamson (١٩٦٥)».
+    - The Cattell treated in this chapter, on p.108, is «ريموند كاتيل» («إسهام كاتيل Cattell : وتوصل ريموند كاتيل …»).
+    - So either the caption has the wrong first name (Raymond printed as «جيمس», with the portrait moved from p.108's Cattell section), or the portrait and caption were meant to be Williamson's. The page cannot settle which; I did not try to identify the person in the photo.
+    - The figure line is placed after paragraph 1 (which continues from p.108) and before «وتعتبر».
+- book printing errors (as printed → likely intended); all are kept as printed in the .txt:
+  - «فى عملية الارشاد .» (end of paragraph 1, bold) → «الإرشاد». «الارشاد» is printed without a hamza; I checked that there is no hamza under the lam-alif. Every other «الإرشاد» on the page has the hamza.
+  - «من فرد لآخر . . وتهتم كذلك» (last paragraph) → «لآخر . وتهتم». The full stop is doubled: there are two separate dots on the baseline.
+  - The comma after «counsellor centred counselling» is printed inverted and raised; it looks like ‘ at the left of «counsellor», and the OCR read «'counsellor». It is transcribed «،».
+- internal oddities in the text:
+  - Bullet 2 has no closing full stop: «… قادراً على استخدامه فى التعلم وإعادة التعلم». The other three bullets end with « .».
+  - Kashida (tatweel) stretching is printed in «عـــلى» (bullet 2) and «الإرشـــاد» (last paragraph); both are transcribed without the tatweel.
+  - The bullets are printed as solid round dots and are transcribed «•».
+  - Paragraph 1, «أهم ما تقرره النظرية …», continues p.108's last sentence («… ومن»).
+  - Tight or merged word spacing in the print is normalised: «تحديدعوامل», «الإرشادالمباشر», «رائدطريقةالإرشاد», «وكماسنرىفىالفصل», «فإنالإرشاديتضمن», «بطريقةالإرشادالمباشر».
+- uncertain readings: none marked ⟦?⟧.
+  - «سماتهم» (start of line 2): its first letters (سم) are damaged and raised above the baseline, which is why the OCR dropped the word. The reading is certain from the remaining letters (م ا ت ه م, with no dot over the damaged head) and from «… وتقييم السمات» that follows.
+- OCR corrections made: 33. Patterns:
+  - final «ي»→«ى» ×16 (فى ×9, النفسى ×2, الذى ×2, هى, النظرى, التى)
+  - missing words restored ×3 («سماتهم» and its «،», «وأشهر»)
+  - misplaced word moved back ×1 («الموضوعية», which the OCR had put at the start of the next line)
+  - merged words split ×1 («الإرشاديتضمن»)
+  - year «(١٩)»→«(١٩٦٥)» ×1
+  - «–» after «المرشد» restored and «'»→«،» ×2
+  - bullets «•» restored ×4 (the OCR had «.» for three and nothing for one)
+  - full stops restored ×3 («معرفية .», the doubled «لآخر . .», final «والشخصية .»)
+  - garbage removed ×2 (header «1.4»→«١٠٩», stray «6»)
+
+# p-110
+- printed page number: ١١٠ (top right; the OCR read «11+»)
+- running header: «١١٠» (right) | «نظرية التحليل النفسى» (centre) | «نظريات التوجيه والإرشاد» (left)
+- figures: none
+- book printing errors (as printed → likely intended):
+  - «الذين يهتم بهم التوجه والإرشاد» → «التوجيه» (first paragraph of «نظرية التحليل النفسى»). I checked this on the scan: ج is followed directly by final ه, with no ي and no second group of dots below. It is kept as printed.
+- internal oddities in the text:
+  - The criticisms after «… بعض الانتقادات أهمها :» have no bullets or numbers.
+    - They are set as an indented block, and their text starts exactly where the text of p.109's «•» items starts, so the bullets seem to have dropped out of the print.
+    - The block has five entries, each starting a new line: «لا يوجد اتفاق …», «التحليل العاملى …», «تركز النظرية …», «لا تمكن النظرية …», «بالنسبة لوحدة وتكامل الشخصية …».
+    - The fifth entry is inside the same indented block, so it is a fifth criticism and not an ordinary paragraph (ordinary paragraphs on this page are full width).
+    - Each entry is transcribed on its own line, with no marker because none is printed.
+  - «أسىء» is printed with a dotless ى before the hamza; this is the book's convention (compare «طوارىء» on p.111). The OCR had «أسيء».
+  - «لا تمكن النظرية حتى الآن من تقديم …» is printed like this. It reads as «لا تتمكن» and is not counted as an error.
+  - The running header already says «نظرية التحليل النفسى» although the page opens with «نقد نظرية السمات والعوامل :».
+  - Specks not transcribed:
+    - a tiny dot touching «استخدامه» at the end of the first line of the second entry (about half the size of a full stop)
+    - a blot above the full stop after «الأحيان» (the source of the OCR's «..»)
+    - an isolated dot in the left margin after «أبعادها .»
+    - handwritten pen marks on «PSYCHOANALYTIC THEORY» (a stroke between C and T, plus an underline and a dot after it; the source of the OCR's «..»)
+    - a pen stroke near «من الأحوال»
+  - Tight spacing in the print is normalised: «التحليلالنفسى» (heading), «وتـكامل».
+- uncertain readings: none.
+- OCR corrections made: 20. Patterns:
+  - final «ي»→«ى» ×15 (النفسى ×6 including the header, فى ×5, العاملى, التى, بأى, أسىء). The dotless ى was checked on the scan at pixel level for «بأى» and «أسىء».
+  - page number «11+»→«١١٠» ×1
+  - «..»→«.» after «الأحيان» ×1
+  - missing full stop «السلوك .» ×1
+  - «THEORY..»→«THEORY» ×1
+  - «مع» put back in place («يتنافى مع الدين») ×1
+  - not counted: entries the OCR had run together are split onto separate lines
+
+# p-111
+- printed page number: ١١١ (top left)
+- running header: «نظريات التوجيه والإرشاد» (right) | «نظرية التحليل النفسى» (centre) | «١١١» (left). A speck before «نظريات» is ignored.
+- figures:
+  - «شكل(٢٧)سيجموند فرويد» (printed without spaces; transcribed as «[شكل (٢٧) سيجموند فرويد]»). The portrait is beside «مفاهيم نظرية التحليل النفسى :», «الشخصية :» and the first eleven lines of «يفترض فرويد Freud (١٩٢٧ ، ١٩٣٣ ) مؤسس هذه النظرية …». The caption FITS: the text is about Freud. The figure line is placed after «الشخصية :» and before «يفترض فرويد».
+  - The text also refers to «( انظر شكل ٢٨ )»; that figure is not on this page.
+- book printing errors (as printed → likely intended); both are kept as printed in the .txt:
+  - «فهو مستوع المثاليات» → «مستودع» (super-ego sentence). I checked this on the scan: و is followed directly by ع, with no د. The same page has «ومستودع الغرائز» spelled correctly.
+  - «والمشرف على الحركة والإدارة» → «والإرادة» (ego sentence). I checked the letter order on the scan: لإ, then د, ا, ر, ة.
+- internal oddities in the text:
+  - The quotation is «« الذين يستمعون القول فيتبعون أحسنه أولئك الذين هداهم الله وأولئك هم أولوا الألباب »» with «( سورة الزمر ، آية ١٨ )». «أولوا» is spelled with an alif, as in the Uthmani rasm; this is as printed and not an error.
+  - The first «أولئك» has a slightly wider gap after «أو» than usual (the OCR split it as «أو لئك»), but it is one word.
+  - Tight spacing in the print is normalised: «والأناوالأنا», «idفهو», «فهومستوع», «الأعلىsuper-ego», «١٩٣٣ )مؤسس».
+  - Digits checked on the scan: «(١٩٢٧ ، ١٩٣٣ )», «آية ١٨», «شكل ٢٨».
+  - Paragraph breaks were checked against the first-line indents: «ونحن نعلم», «وفى ضوء هذا», «يفترض فرويد» and «ويرى فرويد» each start a paragraph. «ولذلك يحاول الأنا …» continues the «ويرى فرويد» paragraph.
+- uncertain readings: none.
+- OCR corrections made: 33. Patterns:
+  - final «ي»→«ى» ×14 (النفسى ×7, فى ×3, الكلاسيكى, التى, وبأى, الخارجى)
+  - Persian/Urdu characters → Arabic ×9 («هی»→«هى»; digits «۱۸ ۱۹۲۷ ۱۹۳۳ ۲۸»→«١٨ ١٩٢٧ ١٩٣٣ ٢٨»; header «۱۱۱»→«١١١»; caption «شکل (۲۷) … فروید»→«شكل (٢٧) … فرويد»)
+  - other ×10:
+    - «أو لئك»→«أولئك»
+    - garbage «هـ ،» deleted
+    - doubled «»» deleted
+    - word order «أصلا هی من»→«هى أصلا من»
+    - «و التحويل»→«والتحويل»
+    - missing «.» after «والتحويل» restored
+    - «والأناو الأنا»→«والأنا والأنا»
+    - «ل ز»→«id»
+    - «شكل (۲۸) .»→«شكل ٢٨ ) .»
+    - «.»→«،» after «فإذا نجح كان الشخص سوياً»
+
+# p-112
+- printed page number: ١١٢ (top right)
+- running header: right «١١٢», centre «نظرية التحليل النفسى», left «نظريات التوجيه والإرشاد» (rule below). Written in the .txt as number | centre | outer title.
+- figures: one boxed diagram at the top of the page; caption printed to its left in three lines «شكل (٢٨)» / «رسم تخطيطى للشخصية» / «فى نظرية التحليل النفسى» → `[شكل (٢٨) رسم تخطيطى للشخصية فى نظرية التحليل النفسى]`. Labels inside the figure (not transcribed): الشعور، منطقة الاتصال بالعالم الخارجى، الأنا، الأنا الأعلى، الهو، اللاشعور. The caption fits the drawing (Freud's conscious/unconscious and id/ego/superego). It also fits the chapter's psychoanalysis section. The running text on this page is about the self in Jung, Adler, Horney, Rank and Sullivan, and p.113 goes on to الشعور/اللاشعور, so the figure is set beside the text rather than tied to one sentence. No name in the caption clashes with the text.
+- book printing errors (as printed → likely intended), only errors visible in the IMAGE, not OCR errors:
+  - «ذنموج» → «نموذج» (para 1: «حيث له ذنموج أصلى archetype»). Checked at full scan resolution: the isolated ذ with its dot comes first (rightmost), then «نمو», then the isolated ج.
+- internal oddities in the text:
+  - Para 1: «وفصل يونج أنا شعورياً أطلق عليه اسم الظل Shadow يغوص فى اللاشعور» describes a "conscious" ego that sinks into the unconscious. It is printed exactly so, with no «لا» before «شعورياً» (checked).
+  - The page ends mid-sentence: «ينمو بطريقة يحفظ بها». It continues on p.113 with «نفسه ضد القلق».
+- uncertain readings (word ⟦?⟧ and why):
+  - «يحفظ⟦?⟧» (last line). Under the initial tooth there is only ONE small dot (about 5×6 px at full scan resolution). A full ي pair in this book is about 13×8 px and a single ب dot about 8×9 px. The dot sits where the right-hand dot of a ي pair falls (as in «يحوى» p.113 and «يحدد» p.115), not where the ب dot of «بحث» (p.115) falls. The sense requires «يحفظ» (subject «جهاز الذات»). So this is most likely ي with one dot not printed, but the print could also be read «بحفظ». There are no dots above, so «تحفظ» is excluded. The OCR read «محفظ».
+- OCR corrections made: about 25 (body 19, header 2, caption 4). Patterns:
+  - final ي/ی → ى ×16 in the body: «في»→«فى», «التي/هي/وهي»→«التى/هى/وهى», «الدينامي»→«الدينامى», «الانبساطي، الانطوائي، والوجداني، والإلهامي» → ى forms, «هورنی»→«هورنى» (Persian ی), «هاري»→«هارى».
+  - missing final periods restored ×2: «حياة الشخص .» and «وتقبلها .».
+  - «محفظ» → «يحفظ⟦?⟧».
+  - header: «۱۱۲» (Persian digits) → «١١٢», «النفسي» → «النفسى».
+  - caption: «شکل» (Persian ک) → «شكل», «(۲۸)» → «(٢٨)», «تخطيطي» → «تخطيطى», «في» → «فى».
+  - The OCR had also read the figure's labels (الشعور / منطقة الاتصال بالعالم الخارجي / اللاشعور) as text lines. They were removed under the figure rule.
+  - Not transcribed: kashida/tatweel («لـه», «وتـكلم»). Words that run together in the bold or tight setting were separated: «مفهومالذاتومفهومالآخرين», «أنجهاز». The shadda-like marks over «وحدتها، واهتم، الاجتماعية» are the dots of ت set high, not shadda (checked at full resolution on «واهتم»). No diacritics were added. Only the printed tanween is kept («شعورياً»).
+
+# p-113
+- printed page number: ١١٣ (top left)
+- running header: right «نظريات التوجيه والإرشاد», centre «نظرية التحليل النفسى», left «١١٣» (rule below). Written in the .txt as number | centre | outer title. There is a small slanted stray mark above the ر of «والإرشاد» (above the line, not a hamza; the hamza of إ is below the lam-alif). It is not transcribed.
+- figures: none
+- book printing errors (as printed → likely intended), only errors visible in the IMAGE, not OCR errors:
+  - «الغزيرة» → «الغريزة». This is the bold first word of the paragraph under «الغرائز :»: «الغزيرة instinct كما عرفها فرويد». Checked at full scan resolution: غ, then ز with its dot (joined to غ), then ي with its two dots below, then ر without a dot, then ة. The two bold «غريزة» later in the paragraph are printed correctly.
+- internal oddities in the text:
+  - The first line continues the sentence from p.112: «...بطريقة يحفظ بها / نفسه ضد القلق».
+  - Some periods are printed tight: «مكبوت.» at a line end, and «الأمراض النفسية.وتحدث». They are transcribed as «مكبوت. ويقول» and «النفسية. وتحدث», with the period kept on the preceding word and a space added so that the words stay separate.
+- uncertain readings (word ⟦?⟧ and why): none
+- OCR corrections made: about 29. Patterns:
+  - final ي → ى ×18: «في/وفي»→«فى/وفى», «الذي»→«الذى», «التي»→«التى», «هي»→«هى», «الاجتماعي»×2, «العادي», «العصابي», «الواعي», «الجمعي»×2.
+  - Garbled end of the Fromm paragraph repaired. OCR: «...Social character ما أسماه « الخلق الفردى ) .» with «احتفاظه» on a stray line. Print: «...Social character مع احتفاظه بما أسماه « الخلق الفردى » .». This restored «مع», moved «احتفاظه» back and restored the ب of «بما».
+  - Guillemets: «)»→«»» after «الفردى»; «الواعي و»→«الواعى »».
+  - Dropped letter: «اللاشعور الشخص»→«اللاشعور الشخصى».
+  - Dotting: «تحريزة الموت»→«غريزة الموت».
+  - Missing periods restored ×2: «والتقبل .» and «المتوافق .».
+  - header: «۱۱۳» → «١١٣», «النفسي» → «النفسى».
+  - Not transcribed: kashida («الجهــاز», «الغــرائز»). Tight bold «عناللاشعور» was separated. The marks over «والتقبل», «مشترك», «نفترض» and «الاجتماعى» are the dots of ق or ت, not shadda (checked). «إلى» is printed with the hamza below (checked).
+
+# p-114
+- printed page number: ١١٤ (top right)
+- running header: right «١١٤», centre «نظرية التحليل النفسى», left «نظريات التوجيه والإرشاد» (rule below). Written in the .txt as number | centre | outer title.
+- figures: none
+- book printing errors (as printed → likely intended), only errors visible in the IMAGE, not OCR errors:
+  - «عارضو» → «عارضوا» («الذين عارضو رأيه»). There is no alif after the و: the gap before «رأيه» is empty at full scan resolution.
+- internal oddities in the text:
+  - «مشيرا» is printed without tanween (checked), although other accusatives on these pages carry it («دوراً», «حياً»). Kept as printed.
+  - The last paragraph breaks off at «« السرور». It continues on p.115 with «الأولى » فى مرحلة ما قبل الميلاد».
+  - Stray specks at the left margin, NOT transcribed. (a) A tiny speck after «على» at the end of the line «...ونقد فروم التركيز على». It is about 4×5 px against the book's periods of about 9×8 px, sits outside the text block, and the sentence runs on («على الغريزة الجنسية»). The OCR had read it as «على .». (b) A speck after «غريزة الموت .». The real period is transcribed once. The OCR had «الموت ..».
+- uncertain readings (word ⟦?⟧ and why): none
+- OCR corrections made: about 40. Patterns:
+  - final ي/ی → ى ×24 in the body, incl. «فروید»→«فرويد» with a medial Persian ی. Other cases: «في»×11→«فى», «هي/التي×2/الذي»→«هى/التى/الذى», «أي»→«أى», «الدينامي», «الجنسي», «النواحي», «أساسي», «الاجتماعي», «جنسی», and «النفسي» in the sub-heading.
+  - Guillemets misread as «، ( ( : و» restored ×5: the closing of «« جنسى »», both marks of «« اللبيدو »», the closing of «« القلق الأولى »», and the opening of «« السرور».
+  - Letters and dots: «بجلب»→«يجلب» (the ي pair is printed, checked); «إعلانها»→«إعلائها» (the mark over the tooth is a hamza, about 11×13 px, larger than a ن dot of about 7×9 px, checked); «آدار»→«آدلر»; «الحالة»→«لحالة».
+  - Spurious periods removed ×3: after «على», in «مع . الوسط», and a lone «.» after the heading «مفاهيم خاصة...». «الموت ..» → «الموت .». A missing period was restored: «الثقافى .».
+  - header: «النفسي» → «النفسى». The OCR had also put «وغرائز الأنا» before the header text (layout).
+  - Not transcribed: kashida. Tight setting was separated: «أىمرحلة», «تحدثأوتو». Spacing around colons is kept as printed («والاجتماعية:»), except «الاجتماعى :يعتبر», which is written «الاجتماعى : يعتبر» to keep the word separate. The mark over «اهتم» is the dots of ت, not shadda.
+
+# p-115
+- printed page number: ١١٥ (top left)
+- running header: right «نظريات التوجيه والإرشاد», centre «نظرية التحليل النفسى», left «١١٥» (rule below). Written in the .txt as number | centre | outer title.
+- figures: none
+- book printing errors (as printed → likely intended), only errors visible in the IMAGE, not OCR errors:
+  - «الإراة» → «الإرادة» («إن الإراة مفهوم جوهرى»). The د is missing: the print shows «الإرا» followed by a gap about one letter wide and then «ة». It is transcribed «الإراة», without the gap.
+- internal oddities in the text:
+  - «أن تكون « الإرادة الإيجابية الحقيقية » عامل هام» uses the nominative where the accusative «عاملاً هاماً» is expected after «تكون». This is the author's grammar and is kept as printed.
+  - Footnote (١) is attached after «النفسى .» at the end of the «الإرادة» paragraph. It is an unattributed verse («يقول الشاعر :») printed as two verses, each in two hemistichs: «ولم يبعد على نفس مرام | إذا ركبت له الهمم البعادا» and «ولم أر بعد قدرته تعالى | كمقدرة ابن آدم إن أرادا» («ابن آدم إن أرادا» is letter-spaced). The whole footnote is on one `[حاشية]` line, in reading order.
+  - The last paragraph breaks off at «ولكنه» (continues on p.116).
+  - There is a stray dot in the indent just before «أسلوب الحياة :», about 6×7 px and right of the paragraph's first letter. It is not transcribed.
+  - «..الخ» is printed with two periods attached to «الخ».
+- uncertain readings (word ⟦?⟧ and why): none
+- OCR corrections made: about 36. Patterns:
+  - final ي → ى ×16: «في»×8→«فى», «النفسي»×3, «الذي», «والتي», «اجتماعي», «الاقتصادي», «مليء»→«ملىء» (dotless ى + ء, checked).
+  - Guillemets misread as «، ) و : (» or missing were restored ×9. Closing marks: «الأولى »», «كبت أولى »», «مرغوب »», «الحقيقية »», «قوة الإرادة »». Opening marks: «« إرادة» (missing in the OCR), «« الإرادة الإيجابية», «« قوة». Closing of «إرادة مضادة »».
+  - Letters and dots: «الغالية»→«الغائية» (hamza seat, checked); «تحدد»→«يحدد» (the ي pair is below and there are no dots above, checked); «و عدم»→«وعدم».
+  - Missing periods restored ×2: «بالنقص .» and «تحقيقه .».
+  - Word order: «ومنهج» moved back into «وعن بناء الشخصية ومنهج بحث» (the OCR had put it among the footnote lines). The interleaved verse fragments in the footnote were put back in reading order.
+  - Digits: header «110» → «١١٥»; «(۱)» and «(1)» → «(١)». Header «النفسي» → «النفسى».
+  - Not transcribed: kashida («تحقيقـه», «الهمـم»). Tight setting was separated: «يقولألفريدآدلر», «ضوءنظرية». «هد ف» and «الفر د», split by justification, are written «هدف» and «الفرد».
+
+# p-116
+- printed page number: ١١٦
+- running header: «١١٦» (right) — «نظرية التحليل النفسى» (centre) — «نظريات التوجيه والإرشاد» (left). The small mark seen between «التحليل» and «النفسى» in the reduced image is only the dots of ن/ف, not a character.
+- figures: none
+- book printing errors (as printed → likely intended), only errors visible in the IMAGE, not OCR errors:
+  - «القاق» → «القلق» (paragraph «والعصاب Neurosis…», sentence «…الإنسان الحديث الذى يعيش فى عصر القاق .»). The letter between the two qafs is printed as a final alef: its foot turns right and it does not join the final ق. In «القلق» earlier in the same paragraph the lam does join. Kept as printed.
+- internal oddities in the text, with the exact printed words:
+  - «ويرى يونج أن العصاب محاولة غير ناضجة مع الواقع» — the phrase seems to be missing a word (perhaps «للتوافق»: «محاولة غير ناضجة للتوافق مع الواقع»). Transcribed as printed. A reader's pen underline runs under «ناضجة مع الواقع», with a pen stroke down to «التى لم تحل». It is not transcribed.
+  - «وتمثل الأعراض العصابية غالباً — تعبيرات …» — one dash only, with no closing dash.
+  - The page begins mid-sentence («يرتبط بالحاجة إلى الأمن», continued from p. 115). It ends mid-sentence («والتعليم وبناء العادات تدريجياً وإعادة تعليم وتوجيه», continued on p. 117).
+  - The Latin term is split at the end of a line as «free -», and «association» begins the next line. Joined here as «free - association».
+- uncertain readings (word ⟦?⟧ and why): no ⟦?⟧ used. Judgement calls, each checked at pixel level on the full-resolution scan:
+  - «بما يؤدى» (OCR «ما»): the first word has a single dot under its first letter, placed low because of the stacked ligature. «مما» on p. 117 has no such dot, so «بما».
+  - «فمن أهمها»: ف and م are stacked into one tall loop, which can look like «فن» at small size. There is no colon after «أهمها»; the OCR's «:» was the opening «.
+  - Punctuation: the marks after «الواقع» (يونج sentence), after «نحو الناس» and «عن الناس», and after «السلوك» (الذهان sentence) have a distinct rising tail like the commas, so they are read as «،». Those after «الأمن», «اجتماعية» and «ومحوره» are plain round periods, so «.». The OCR had these the other way round in several places.
+  - Every final ya on this page is printed dotless (ى). Possible dots under final ya were checked at pixel level. «عصابى» has the single dot of ب (stacked بى ligature), not two ya dots. The OCR read it as «عصالى».
+- OCR corrections made: about 42. Recurring patterns: final «ي»→«ى» ×18 («في»→«فى» ×9, «التي»→«التى» ×3, «العصابي» ×2, «الذي», «الاجتماعي», «التداعي», «الأساسي», «طفلي»); Persian letters «داخلی مرکزی بین»→«داخلى مركزى بين» ×3; «دورنى»→«هورنى» ×1; «المصاب»→«العصاب» ×1; «الدهان»→«الذهان» ×1; dropped final ى «الأخلاق/أخلاق»→«الأخلاقى/أخلاقى» ×2; «عصالى»→«عصابى»; «ما»→«بما»; quotation marks misread as «،» or «:» → «»» / «« ×3; period/comma swaps ×4; spurious colon after «والثالث» removed; dash «-»→«—»; stray tokens removed («L» ×2, «.» in «يكشف . عنه»); words restored to their place («free -», «الاستفادة»); missing paragraph-final periods restored ×2.
+
+# p-117
+- printed page number: ١١٧ (top left). A tiny speck (about 6×5 px) next to the number is not part of it and was ignored.
+- running header: from right to left: «نظريات التوجيه والإرشاد.» | «نظرية التحليل النفسى» | «١١٧». The right part ends with a small dot that looks like a period, so it is kept in the header line. There is a rule under the header.
+- figures: none.
+- book printing errors (as printed → likely intended), only errors visible in the IMAGE:
+  - line 3: «بن» → «بين» («التوازن بن أركان الشخصية»). There is one tooth plus ن with its dot. There is no second tooth and no dot below, so neither the ب dot nor the ي dots are printed. The «بين» on p116 has both teeth and the ي dots.
+  - line 8 (bold): «الى» → «التى» («بعض التعديلات الحديثة الى تناسب»). Only ا ل ى are printed, with no ت tooth or dots.
+  - line 20: «الحاضر :ومنها». A colon, two marks stacked vertically, stands where a period is expected → «الحاضر . ومنها». Transcribed as a colon.
+  - line 22: «معدله» → «معدلة» («أى صورة معدله»). The final letter is ه with no dots. Compare «صورة» just before it, which has its ة dots.
+  - line 23: «المتخصص ..» → «المتخصص .». A round period is followed by a second, thinner dot. This looks like a doubled period, though it could also be a speck. Transcribed «..».
+- internal oddities in the text (exact printed words):
+  - «مثل الإيحاء والارتفاع والحث والتعزيز». The letters of «والارتفاع» were checked (ر descender, ف loop with one dot above). The sense suggests «والإقناع». Kept as printed.
+  - Word spacing: line 24 prints «نظريةالتحليل» with no visible gap (3 px). Line 7 is set very tight («مماسبقأنه طرأعلى»). Both were transcribed with normal word spaces.
+  - The page begins mid-sentence: the end of p116, «وإعادة تعليم وتوجيه», continues with «العميل خطوة هامة أيضاً». The page also ends mid-sentence («والاهتمام»).
+  - Line 24 «الذى»: the dot of ذ touches its body, so the word looks like «اللى» or «اللذى». The component structure matches «الذى» on line 20.
+  - Font feature, not an error: in the ligatures لجـ and لمجـ, the dot of ج sits about 22–25 px below the baseline, well below its usual place. This was checked in «الجدد», «الجزء», «المجال» and «الجوانب». It explains the OCR readings «المحال» and «الحوانب».
+- uncertain readings (word ⟦?⟧ and why): none in the words. The punctuation after «الحاضر» (colon) and after «المتخصص» («..») is described above.
+- OCR corrections made: 39 in total.
+  - Final ي → ى: 23 (header, النفسى ×7, فى ×5, الذى ×3, التى, الاجتماعى, الكلاسيكى, التوزيعى, التدعيمى, العلاجى ×2).
+  - Persian forms: 3 («نظریات», «۱۱۷», «۱۹۷۸»).
+  - Punctuation: 8. «،» → «.» after «أيضاً». The spurious «. ،» after «ذلك» was removed. «-» → «—» in «Neo — Freudians». The two «:» became «« ». The «،» became «»», and a missing «»» was added after «التدعيمى». The final «..» was added.
+  - Words: 5. «طر أعلى» → «طرأ على». The dropped «مع» before «التركيز» was restored. «المحال» → «المجال». «الحوانب» → «الجوانب». «بين» → «بن», because the OCR had silently corrected the book.
+
+# p-118
+- printed page number: ١١٨ (top right).
+- running header: from right to left: «١١٨» | «أوجه الشبه والاختلاف» | «نظريات التوجيه والإرشاد». There is a rule under the header.
+- figures: none.
+- book printing errors (as printed → likely intended), only errors visible in the IMAGE:
+  - line 8 (second bullet): «وتدريب عملى حاويل» → «طويل».
+    - What is printed: one tall stroke (ا) with an open ح-like head attached only at its foot, then a free-standing و, then «يل».
+    - Compare «طويلة» on line 7. There the ط loop is closed against its stem and joins the و.
+    - So the word is read as «حاويل», which is also the OCR reading, and not «طاويل»: there is only one tall stroke.
+- internal oddities in the text (exact printed words):
+  - The last paragraph ends «منفردة تعلمنا شيئاً ؛». The final mark is a semicolon (a comma shape over a dot, 28 px tall), where a period is expected. The next page starts with a new heading.
+  - The page begins mid-sentence. It continues p117 «والاهتمام» with «بالسنوات الأولى من حياة العميل».
+  - «معارضة» and «ونقداً» (lines 4–5) are set in bold.
+  - The section heading «أوجه الشبه والاختلاف بين نظريات الإرشاد النفسى» is centred, set in larger type and has no colon.
+  - List markers are filled round dots, about 16 px, set at text height. They are transcribed «•».
+  - Tight spacing in «يعلوعلى» and «بين ا لمرشد» (a gap inside the word). Transcribed with normal word spacing.
+  - Checked and correct: every «بين» on this page (lines 9 ×2, 19, 22, 24 and the heading) has the ب dot, the two ي dots and the ن dot.
+- uncertain readings (word ⟦?⟧ and why): none flagged. For «حاويل», ح against ط was settled from the pixels (see above). Its spelling as printed is certain enough to keep without ⟦?⟧.
+- OCR corrections made: 40 in total.
+  - Final ي → ى: 19 (النفسى ×9, فى ×5, الاجتماعى, والثقافى, التحليلى, عملى, الكلاسيكى, صهيونى, علمى; some of these overlap in the count of 19).
+  - Persian digits in the page number: 1 («۱۱۸»).
+  - List markers: 5. Four were OCR'd as «.» and one was missing; all became «•».
+  - Dashes: 4. «-», «ـ» and «–» ×2 became «—».
+  - Missing period after «بالحياة»: 1.
+  - Split words: 2 («و نقداً», «و تدريب»).
+  - «سالياً» → «سالباً» (one dot under the tooth): 1.
+  - «مختلف بعضها» → «تختلف مع بعضها»: 2.
+  - Word order and misplaced words: 4. The OCR had «أن هو» and «أساساً» at the end; restored to «أساساً هو أن». The OCR also had «:» and «بين» at the end; restored to «والاختلاف بين النظريات».
+  - The final «؛» was added: 1.
+
+# p-119
+- printed page number: ١١٩ (top left). The OCR misread it as «114».
+- running header: from right to left: «نظريات التوجيه الإرشاد» | «أوجه الشبه والاختلاف» | «١١٩». There is a rule under the header.
+- figures: none.
+- book printing errors (as printed → likely intended), only errors visible in the IMAGE:
+  - Header: «نظريات التوجيه الإرشاد» → «نظريات التوجيه والإرشاد». No و is printed: there is a normal 22 px word gap between «التوجيه» and «الإرشاد».
+  - Line 21: «الخبرات الداخلبة» → «الداخلية».
+    - The single tooth has one dot directly under it.
+    - A second, separate dot sits about 17 px to the right, under the join after ل.
+    - A normal ي on this line has its two dots fused into one 12–14 px blob.
+    - The word reads «الداخلبة»; see the uncertain readings.
+  - Line 24: the last list item ends with «درجات الاختبارات :». There are two clear stacked dots, but a period is expected.
+  - Line 32: the page and section end with «ونظرية واحدة :», where a period is expected. The lower dot is full-size; the upper one is small and faint but sits right above it at the same spacing as the other colons, so it is read as a colon.
+- internal oddities in the text (exact printed words):
+  - «وهذا هو الأسلوب ، الخيارى eclectic .»: a comma between the noun and its adjective. The comma is at the end of line 29.
+  - «مشكلة جماعة . . .»: the ellipsis is printed as three spaced dots.
+  - Line 12 has «الذي» with a dotted final ي (two dots about 30 px below). Elsewhere the book uses dotless «الذى», including lines 18, 23 and 28 of this page.
+  - Stray vertical ticks (5 px wide, 16–20 px tall, not commas and not letters) were not transcribed. They appear:
+    - before «المستقبل» (line 9);
+    - near «لدى الفرد» (line 12);
+    - before «واللاشعورية» (line 17);
+    - next to the alef of the second «أهمية» (line 20).
+  - Line 23 «الذى»: the ل is broken into two offset pieces, so the word looks like «االذى».
+  - Specks that were not transcribed: three tiny specks in a column between «الإرشاد» and «النفسى» on line 14 (they look like a colon), and a period-like speck after «والإرشاد» on line 26.
+  - Ink smudges: on line 10 the «ال» of «التوافق» is a solid black block, so the word can look like «للتوافق»; line 6 has the same smudge. The text is «تحقيق التوافق».
+  - Very tight setting on line 8 (whole line) and line 29 («يحتاجإليهعندمايتعامل»). Transcribed with normal word spaces.
+  - Font feature, not an error: the ج dot sits 22–33 px below the baseline in «والمجال», «بالجو», «المعالجين», «الجماعة» and «جماعة». The words are correctly printed.
+  - Bold type is used for the three headings, «أهم أوجه الشبه», «أهم أوجه الاختلاف» and «اختلاف النظريات رحمة». In the heading on line 13 the first tooth of س in «النفسى» is ink-filled, so it looks like «النفصى».
+  - List markers are filled round dots, transcribed «•». There are 7 items in the first list and 5 in the second.
+- uncertain readings (word ⟦?⟧ and why):
+  - «الداخلبة⟦?⟧» (line 21). It reads as ب, with one dot under the tooth. It could also be «الداخلية» with its two dots set far apart, because a second lone dot sits to the right. Either way it is a misprint for «الداخلية».
+- OCR corrections made: 57 in total.
+  - Final ي → ى: 28 (النفسى ×9, فى/وفى ×10, التى, الماضى, الخالى, يلى, الذى ×2, أى, الخيارى, شىء).
+  - List markers restored or replaced: about 11.
+  - Stray OCR marks removed: about 4 («·», «• •», the body copy of «114», «،»).
+  - Missing periods: 4.
+  - Dashes «-» → «—»: 3.
+  - Words: 6. «ها» → «بها», «عائم» → «عالم», «فالبعان» → «فالبعض», «يصرف» → «بصرف» (one dot below), «الداخلية» → «الداخلبة» (as printed), and «الخيارى» moved back from the end of the text to its place before «eclectic».
+  - Page number in the header: 1 («114» → «١١٩»).
+

@@ -1,0 +1,159 @@
+{
+ "u1": {
+  "t": [
+   null,
+   {
+    "تعريف النظرية النفسية": "def",
+    "هدف النظرية": "aim",
+    "فائدة دراسة نظريات الإرشاد": "aim"
+   },
+   {
+    "فائدة تعدد النظريات": "aim"
+   }
+  ],
+  "c": {
+   "extremes": "cmp"
+  }
+ },
+ "u2": {
+  "t": [
+   {
+    "المكونات الرئيسية للنظرية": "div"
+   },
+   {
+    "تعريف الذات": "def"
+   },
+   {
+    "تعريف مفهوم الذات": "def",
+    "مكوناته": "div",
+    "وظيفة مفهوم الذات": "aim"
+   },
+   null,
+   "div",
+   null,
+   null,
+   null
+  ],
+  "c": {
+   "rogersHistory": "seq",
+   "selfConceptTypes": "div",
+   "experiences": "cmp",
+   "phenomenalField": "cmp",
+   "vernonLevels": "div",
+   "publicPrivate": "cmp"
+  }
+ },
+ "u3": {
+  "t": [
+   null,
+   {
+    "وظيفة الدافع في عملية التعلم": "aim"
+   },
+   null,
+   {
+    "سلسلة عمليات التعلم": "seq"
+   },
+   null,
+   {
+    "خطوات عملية الإرشاد": "seq"
+   },
+   null
+  ],
+  "c": {
+   "reinforcementPioneers": null,
+   "drivesRewards": "cmp",
+   "learningCycle": null,
+   "sqrtErrors": null
+  }
+ },
+ "u4": {
+  "t": [
+   {
+    "تعريف المجال": "def"
+   },
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null
+  ],
+  "c": {
+   "fieldTypes": "cmp",
+   "boundaries": "cmp",
+   "dynamicsConcepts": "def",
+   "valence": "cmp",
+   "regression": "cmp",
+   "contributionsCritique": null
+  }
+ },
+ "u5": {
+  "t": [
+   null,
+   null,
+   "div",
+   {
+    "هدف التحليل العاملي": "aim"
+   },
+   null,
+   null,
+   null
+  ],
+  "c": {
+   "traitTypes": "div",
+   "factorPioneers": null,
+   "eysenckCattell": "cmp"
+  }
+ },
+ "u6": {
+  "t": [
+   null,
+   "div",
+   {
+    "أهمية الذات (self)": "aim",
+    "الأنماط النفسية": "div"
+   },
+   "div",
+   {
+    "مراحل تطور الغريزة الجنسية": "seq"
+   },
+   null,
+   null,
+   null,
+   {
+    "خطوات التحليل النفسي في عملية الإرشاد": "seq"
+   },
+   null
+  ],
+  "c": {
+   "personalityStructure": "div",
+   "consciousnessLevels": "div",
+   "selfAnalysts": null,
+   "sexInstinct": null,
+   "socialAspects": null,
+   "specialConcepts": null,
+   "neurosisViews": null,
+   "modernModifications": null
+  }
+ },
+ "u7": {
+  "t": [
+   {
+    "فائدة معرفة أوجه الشبه والاختلاف": "aim"
+   },
+   "cmp",
+   "cmp",
+   {
+    "فائدة التشابه والتقارب": "aim"
+   }
+  ],
+  "c": {
+   "differences": "cmp",
+   "directNondirect": "cmp",
+   "fiveTheories": "cmp"
+  }
+ }
+}

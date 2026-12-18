@@ -6,7 +6,7 @@ function load(files) { const w = {}; w.window = w; vm.createContext(w); files.fo
 function checkBook(dir) {
   const M = load(['course.js', 'questions.js', 'notes.js'].map(f => path.join(dir, 'data', f))); const err = [];
   M.questions.forEach(q => { const u = M.units.find(x => x.id === q.unit); const t = u && u.topics[q.topic]; if (!t) { err.push(q.id + ' topic'); return; }
-    if (q.page < t.from || q.page > t.to) err.push(q.id + ' page ' + q.page + ' outside topic ' + t.from + '-' + t.to);
+    if ((q.page < t.from || q.page > t.to) && !(t.extra || []).includes(q.page)) err.push(q.id + ' page ' + q.page + ' outside topic ' + t.from + '-' + t.to);   // extra المحور يقبل صفحات من خارجه (أسئلة الوحدة السابعة الجامعة في irshad)
     if (q.options.length !== 4 || new Set(q.options).size !== 4) err.push(q.id + ' options'); if (q.near === q.correct) err.push(q.id + ' near==correct'); });
   M.units.forEach(u => u.topics.forEach(t => t.nodes.forEach(n => { if ((n[2] < t.from || n[2] > t.to) && !(t.extra || []).includes(n[2])) err.push(u.id + ' «' + t.title + '» node «' + n[0] + '» p' + n[2] + ' outside ' + t.from + '-' + t.to); })));
   const miss = p => (M.course.missingPages || []).some(m => p >= m.from && p <= m.to);
@@ -37,7 +37,8 @@ function checkBook(dir) {
       const pages = x.pages || [x.page];
       if (!Number.isInteger(x.page) || !pages.every(Number.isInteger)) { err.push(tag + ' page must be an integer'); return; }
       if (!pages.includes(x.page)) err.push(tag + ' page not in pages');
-      pages.forEach(p => { if (p < u.from || p > u.to) err.push(tag + ' page ' + p + ' outside unit ' + u.from + '-' + u.to); });
+      // extra في الوحدة: صفحات من وحدات أخرى يجوز أن يحيل إليها تمرين جامع (مثل الوحدة السابعة في irshad)
+      pages.forEach(p => { if ((p < u.from || p > u.to) && !(u.extra || []).includes(p)) err.push(tag + ' page ' + p + ' outside unit ' + u.from + '-' + u.to); });
       // المحور مطلوب لأن زر «خريطة المحور» يعتمد عليه، والصفحة الرئيسية يجب أن تقع داخله
       const t = u.topics[x.topic];
       if (!Number.isInteger(x.topic) || !t) err.push(tag + ' topic');

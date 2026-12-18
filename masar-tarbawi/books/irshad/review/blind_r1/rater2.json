@@ -1,0 +1,506 @@
+[
+ {
+  "id": "Z01",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [
+   5
+  ],
+  "flaw_notes": "أ وب يصفان حالتي توافق (تطابق الذات/خبرات تتفق مع الذات) والسؤال عن سوء التوافق، فيستبعدهما من لم يذاكر",
+  "plausibility": 1
+ },
+ {
+  "id": "Z02",
+  "bloom": "فهم",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 3
+ },
+ {
+  "id": "Z03",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 2
+ },
+ {
+  "id": "Z04",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 2
+ },
+ {
+  "id": "Z05",
+  "bloom": "فهم",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 2
+ },
+ {
+  "id": "Z06",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 2
+ },
+ {
+  "id": "Z07",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 3
+ },
+ {
+  "id": "Z08",
+  "bloom": "فهم",
+  "key_ok": true,
+  "flaws": [
+   5
+  ],
+  "flaw_notes": "علاج الجشطلت والإرشاد السلوكي يحملان اسم نظرية واحدة، والجذع ينص على أنها لا تلتزم بنظرية واحدة",
+  "plausibility": 1
+ },
+ {
+  "id": "Z09",
+  "bloom": "فهم",
+  "key_ok": true,
+  "flaws": [
+   5
+  ],
+  "flaw_notes": "مفهوم الذات المهني لا صلة له بكلام عن زملاء الصف، فيستبعده من لم يذاكر",
+  "plausibility": 1
+ },
+ {
+  "id": "Z10",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 2
+ },
+ {
+  "id": "Z11",
+  "bloom": "فهم",
+  "key_ok": true,
+  "flaws": [
+   5
+  ],
+  "flaw_notes": "الجذع ينص على أن الاسم لم يكن حاضرا في وعيه، فيستبعد «الشعور» دون مذاكرة",
+  "plausibility": 1
+ },
+ {
+  "id": "Z12",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 3
+ },
+ {
+  "id": "Z13",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 3
+ },
+ {
+  "id": "Z14",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 2
+ },
+ {
+  "id": "Z15",
+  "bloom": "تطبيق",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 3
+ },
+ {
+  "id": "Z16",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 2
+ },
+ {
+  "id": "Z17",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 2
+ },
+ {
+  "id": "Z18",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [
+   5
+  ],
+  "flaw_notes": "«حركة فعلية» نقيض اللاواقعية بمعنى اللفظ، والجواب «تخيلية أو وهمية» مكشوف لغويا لمن لم يذاكر",
+  "plausibility": 1
+ },
+ {
+  "id": "Z19",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 3
+ },
+ {
+  "id": "Z20",
+  "bloom": "فهم",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 3
+ },
+ {
+  "id": "Z21",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 2
+ },
+ {
+  "id": "Z22",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 3
+ },
+ {
+  "id": "Z23",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [
+   4
+  ],
+  "flaw_notes": "الجذع يعطي life space وترجمته الحرفية «حيز الحياة»، وهو الخيار الوحيد الذي فيه كلمة الحياة",
+  "plausibility": 1
+ },
+ {
+  "id": "Z24",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 2
+ },
+ {
+  "id": "Z25",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 3
+ },
+ {
+  "id": "Z26",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 3
+ },
+ {
+  "id": "Z27",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [
+   3
+  ],
+  "flaw_notes": "المشتت ب وحده فيه نفي مطلق «فلا تعلمنا منفردة شيئا»، والجواب خال من القيود المطلقة",
+  "plausibility": 2
+ },
+ {
+  "id": "Z28",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [
+   5
+  ],
+  "flaw_notes": "«غريزة الحياة» نقيض الحرب في المعنى، فيستبعدها من لم يذاكر ويهتدي إلى «غريزة الموت» باللفظ",
+  "plausibility": 1
+ },
+ {
+  "id": "Z29",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 3
+ },
+ {
+  "id": "Z30",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 2
+ },
+ {
+  "id": "Z31",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 2
+ },
+ {
+  "id": "Z32",
+  "bloom": "فهم",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 2
+ },
+ {
+  "id": "Z33",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 3
+ },
+ {
+  "id": "Z34",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 3
+ },
+ {
+  "id": "Z35",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 2
+ },
+ {
+  "id": "Z36",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [
+   5
+  ],
+  "flaw_notes": "نظريات «المتحف» بداهة لا يبقى لها إلا القيمة التاريخية، وأ وب ود صفات نظريات حية يستبعدها من لم يذاكر",
+  "plausibility": 1
+ },
+ {
+  "id": "Z37",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 3
+ },
+ {
+  "id": "Z38",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 3
+ },
+ {
+  "id": "Z39",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 3
+ },
+ {
+  "id": "Z40",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [
+   5
+  ],
+  "flaw_notes": "د «تهمل العناصر الذاتية» يناقض اسم نظرية الذات نفسه، فيستبعده من لم يذاكر",
+  "plausibility": 1
+ },
+ {
+  "id": "Z41",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 3
+ },
+ {
+  "id": "Z42",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 3
+ },
+ {
+  "id": "Z43",
+  "bloom": "فهم",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 2
+ },
+ {
+  "id": "Z44",
+  "bloom": "فهم",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 2
+ },
+ {
+  "id": "Z45",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 2
+ },
+ {
+  "id": "Z46",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 3
+ },
+ {
+  "id": "Z47",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 3
+ },
+ {
+  "id": "Z48",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 3
+ },
+ {
+  "id": "Z49",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 3
+ },
+ {
+  "id": "Z50",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 2
+ },
+ {
+  "id": "Z51",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 2
+ },
+ {
+  "id": "Z52",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 2
+ },
+ {
+  "id": "Z53",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 3
+ },
+ {
+  "id": "Z54",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 2
+ },
+ {
+  "id": "Z55",
+  "bloom": "فهم",
+  "key_ok": true,
+  "flaws": [
+   5
+  ],
+  "flaw_notes": "الجذع ينص على أن التلميذ يعرف الجواب وسمعه سليم، فيستبعد ب (معلوماته) ود (المستقبل) دون مذاكرة",
+  "plausibility": 1
+ },
+ {
+  "id": "Z56",
+  "bloom": "فهم",
+  "key_ok": true,
+  "flaws": [
+   5
+  ],
+  "flaw_notes": "د «اتباع نظرية واحدة» يناقض «يجمع أساليب من نظريات كثيرة» في الجذع، وج (المقارنة للتفضيل) لا صلة له بالموقف",
+  "plausibility": 1
+ },
+ {
+  "id": "Z57",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 3
+ },
+ {
+  "id": "Z58",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 3
+ },
+ {
+  "id": "Z59",
+  "bloom": "تذكّر",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 3
+ },
+ {
+  "id": "Z60",
+  "bloom": "فهم",
+  "key_ok": true,
+  "flaws": [],
+  "flaw_notes": "",
+  "plausibility": 2
+ }
+]

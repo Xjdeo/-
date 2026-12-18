@@ -25,7 +25,8 @@ for u in M['units']:
         items.append((u['id']+' محور «'+t['title']+'» مقدمة',t['intro'],(t['from'],t['to'])))
         for n in t['nodes']: items.append((u['id']+' فرع «'+n[0]+'»',n[1],(n[2],n[2])))
     for c in u['comparisons']:
-        for r in c['rows']: items.append((u['id']+' مقارنة «'+c['title']+'»',' | '.join(r),None))
+        for r in c['rows']:   # كل خلية وحدها، كي لا تُنسب صفحة خلية إلى اقتباس في الخلية التي تليها
+            for cell in r: items.append((u['id']+' مقارنة «'+c['title']+'»',cell,None))
         if c.get('note'): items.append((u['id']+' ملاحظة مقارنة «'+c['title']+'»',c['note'],None))
     for f in u['figures']: items.append((u['id']+' علم «'+f['name']+'»',f['explain'],(f['page'],f['page'])))
 for q in M['questions']:
@@ -47,14 +48,26 @@ for where,text,hint in items:
         total+=1
         found=[p for p,t in npages.items() if nq in t]
         # الصفحة المذكورة صراحة قرب الاقتباس
-        after=text[m.end():m.end()+25]; pm=re.search(r'ص ([٠-٩\d]+)',text[max(0,m.start()-40):m.end()+25])
-        cited=None
-        if pm: cited=int(pm.group(1).translate(str.maketrans('٠١٢٣٤٥٦٧٨٩','0123456789')))
+        # الصفحة المذكورة قرب الاقتباس: أول صفحة في النافذة (القاعدة الأصلية)، أو أقرب صفحة قبله، أو أول صفحة بعده قبل أي اقتباس آخر.
+        # يكفي أن تطابق إحداها؛ والمدى «ص ٨٨–٨٩» يقبل أي صفحة فيه. (المذكرات تكتب «ص ٤: «…»» و«…» (ص ٤) كلتيهما)
+        D=str.maketrans('٠١٢٣٤٥٦٧٨٩','0123456789'); PR=r'ص ([٠-٩\d]+)(?:\s*[–-]\s*([٠-٩\d]+))?'
+        def rng(pm):
+            a=int(pm.group(1).translate(D)); b=int(pm.group(2).translate(D)) if pm.group(2) else a
+            return set(range(a,b+1)) if 0<=b-a<=10 else {a}
+        cands=[]
+        pm=re.search(PR,text[max(0,m.start()-40):m.end()+25])
+        if pm: cands.append(pm)
+        bf=list(re.finditer(PR,text[max(0,m.start()-40):m.start()]))
+        if bf: cands.append(bf[-1])
+        af=re.search(PR,text[m.end():m.end()+40].split('«')[0])
+        if af and af.start()<=25: cands.append(af)   # تبدأ في أول ٢٥ حرفًا بعد الاقتباس، ولا يُقطع مداها
+        cited=int(cands[0].group(1).translate(D)) if cands else None
+        ok_pages=set().union(*[rng(c) for c in cands]) if cands else set()
         if not found:
             vp=[pg for pg,qt in VER if qt==nq]
             if vp and (not cited or cited in vp): verified_used+=1; continue
             miss.append(('غير موجود',where,quote,cited))
-        elif cited and cited not in found: miss.append((f'في ص {found} لا ص {cited}',where,quote,cited))
+        elif cited and not ok_pages.intersection(found): miss.append((f'في ص {found} لا ص {cited}',where,quote,cited))
 print('اقتباسات مفحوصة:',total,' مشكلات:',len(miss),(' (منها %d مطابقة بالعين على الصورة)'%verified_used) if verified_used else '')
 for m in miss: print(' -',m[0],'|',m[1],'|',m[2])
 # --fuzzy: لكل اقتباس لم يُعثر عليه، أقرب مقطع في النص المرجعي ونسبة التشابه (للتمييز بين خطأ النقل وخطأ التعرف الضوئي)

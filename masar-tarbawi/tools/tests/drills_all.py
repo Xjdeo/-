@@ -1,7 +1,7 @@
 """تمارين الكتب السبعة: كل تمرين يُعرض ويُحل بالترتيب الصحيح أو الأزواج الصحيحة فيعطي العلامة الكاملة، دون أخطاء في الصفحة."""
 from playwright.sync_api import sync_playwright
 B = 'http://127.0.0.1:8080/'
-BOOKS = ['harthi', 'zahrani', 'tadris', 'qiyada', 'taqniyat', 'manahij', 'madkhal', 'usul', 'muqaddima', 'qiyas']
+BOOKS = ['harthi', 'zahrani', 'tadris', 'qiyada', 'taqniyat', 'manahij', 'madkhal', 'usul', 'muqaddima', 'qiyas', 'irshad']
 fails = []
 def ok(c, m):
     if not c: fails.append(m); print('FAIL ' + m)
@@ -11,6 +11,7 @@ with sync_playwright() as p:
     total = 0
     for b in BOOKS:
         pg.goto(B + '#b/%s/course' % b); pg.wait_for_timeout(500)
+        pg.wait_for_function("window.MASAR && Array.isArray(MASAR.exercises)", timeout=15000)   # الكتاب الكبير قد لا يكتمل تحميله في نصف ثانية
         E = pg.evaluate("MASAR.exercises")
         ok(len(E) > 0, b + ' has exercises')
         for x in E:
