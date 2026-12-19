@@ -16,7 +16,7 @@ pages={int(re.search(r'(\d+)',os.path.basename(f)).group(1)):open(f,encoding='ut
 npages={k:norm(v) for k,v in pages.items()}
 # اجمع النصوص من الملفات
 data=subprocess.run(['node','-e',"""const fs=require('fs'),vm=require('vm');const w={};w.window=w;vm.createContext(w);
-['data/course.js','data/questions.js'].forEach(f=>vm.runInContext(fs.readFileSync(f,'utf8'),w));console.log(JSON.stringify(w.MASAR))"""],cwd=root,capture_output=True,text=True).stdout
+['data/course.js','data/questions.js','data/brief.js'].filter(f=>fs.existsSync(f)).forEach(f=>vm.runInContext(fs.readFileSync(f,'utf8'),w));console.log(JSON.stringify(w.MASAR))"""],cwd=root,capture_output=True,text=True).stdout
 M=json.loads(data)
 items=[]  # (where, text, page_hint)
 for u in M['units']:
@@ -29,6 +29,14 @@ for u in M['units']:
             for cell in r: items.append((u['id']+' مقارنة «'+c['title']+'»',cell,None))
         if c.get('note'): items.append((u['id']+' ملاحظة مقارنة «'+c['title']+'»',c['note'],None))
     for f in u['figures']: items.append((u['id']+' علم «'+f['name']+'»',f['explain'],(f['page'],f['page'])))
+for u in M['units']:   # الخلاصة المختصرة (data/brief.js) إن وُجدت
+    b=(M.get('brief') or {}).get(u['id'])
+    if not b: continue
+    for i,x in enumerate(b.get('t') or []):
+        if not x: continue
+        t=u['topics'][i]
+        for k in ('intro','key'): items.append((u['id']+' مختصرة «'+t['title']+'» '+k,x.get(k) or '',(t['from'],t['to'])))
+        for n in x.get('items') or []: items.append((u['id']+' مختصرة «'+n[0]+'»',n[1],(n[2],n[2])))
 for q in M['questions']:
     for k in ('q','why','nearWhy'): items.append((q['id']+' '+k,q[k],(q['page'],q['page'])))
 # اقتباسات طابقها مراجع بالعين على صورة الصفحة لأن التعرف الضوئي أفسدها (خط مشكول أو غير واضح): reference/verified.txt بصيغة «الصفحة|النص»

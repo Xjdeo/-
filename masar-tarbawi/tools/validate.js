@@ -23,6 +23,23 @@ function checkBook(dir) {
           if (!n) err.push('kinds ' + uid + ' t' + i + ' node «' + term + '» not a level-1 node'); if (!KN.includes(kk)) err.push('kinds ' + uid + ' «' + term + '» ' + kk); }); });
       Object.entries(k.c || {}).forEach(([cid, kk]) => { if (!u.comparisons.some(c => c.id === cid)) err.push('kinds ' + uid + ' table ' + cid); if (!KN.includes(kk)) err.push('kinds ' + uid + ' table ' + cid + ' ' + kk); }); });
   }
+  /* الخلاصة المختصرة (data/brief.js، اختيارية): محور لكل محور، وعناصر بصفحات داخل المحور، ومستويان فقط، وجداول موجودة */
+  const bf = path.join(dir, 'data', 'brief.js');
+  if (fs.existsSync(bf)) {
+    const B = load([bf]).brief || {}, DOT = /·\s*[٠-٩0-9]/;
+    M.units.forEach(u => { const b = B[u.id]; if (!b) { err.push('brief unit ' + u.id + ' missing'); return; }
+      if ((b.t || []).length !== u.topics.length) err.push('brief ' + u.id + ' topics ' + (b.t || []).length + ' != ' + u.topics.length);
+      (b.t || []).forEach((x, i) => { const t = u.topics[i]; if (!t) return; const w = 'brief ' + u.id + ' t' + i + ' ';
+        if (!x || typeof x.intro !== 'string' || !x.intro.trim()) err.push(w + 'intro'); if (!x || typeof x.key !== 'string' || !x.key.trim()) err.push(w + 'key');
+        if (!x || !Array.isArray(x.items) || !x.items.length) { err.push(w + 'items'); return; }
+        x.items.forEach((n, j) => { const lv = (n[n.length - 1] || {}).lv || 1;
+          if (typeof n[0] !== 'string' || typeof n[1] !== 'string' || typeof n[2] !== 'number') err.push(w + 'item ' + j + ' shape');
+          if (![1, 2].includes(lv)) err.push(w + 'item ' + j + ' lv ' + lv); if (j === 0 && lv !== 1) err.push(w + 'first item not level 1');
+          [n[2]].concat(typeof n[3] === 'number' ? [n[3]] : []).forEach(p => { if ((p < t.from || p > t.to) && !(t.extra || []).includes(p)) err.push(w + '«' + n[0] + '» p' + p + ' outside ' + t.from + '-' + t.to); });
+          if (typeof n[3] === 'number' && n[3] <= n[2]) err.push(w + '«' + n[0] + '» end page ' + n[3] + ' <= ' + n[2]); });
+        [x.intro, x.key].concat(x.items.flatMap(n => [n[0], n[1]])).forEach(z => { if (typeof z === 'string' && DOT.test(z)) err.push(w + 'middle dot before digit'); }); });
+      (b.tables || []).forEach(cid => { if (!u.comparisons.some(c => c.id === cid)) err.push('brief ' + u.id + ' table ' + cid); }); });
+  }
   /* تمارين الترتيب والتوصيل (اختيارية) */
   const exf = path.join(dir, 'data', 'exercises.js');
   if (fs.existsSync(exf)) {

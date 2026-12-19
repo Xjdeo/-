@@ -57,7 +57,7 @@ const KINDS = { def: 'تعريف', div: 'تقسيم', seq: 'مراحل وخطو�
 const kChip = k => k && KINDS[k] ? `<span class="kchip" data-k="${k}">${KINDS[k]}</span>` : '';
 const nKind = (t, n) => t.nk && (nLv(n) === 1) ? t.nk[n[0]] : null;
 const tKinds = t => t.kind ? [t.kind] : [...new Set(t.nodes.map(n => nKind(t, n)).filter(Boolean))];
-const kLegend = u => { const ks = new Set(); (u.isAll ? UNITS : [u]).forEach(x => { x.topics.forEach(t => tKinds(t).forEach(k => ks.add(k))); x.comparisons.forEach(c => c.kind && ks.add(c.kind)); });
+const kLegend = u => { const ks = new Set(); (u.isAll ? UNITS : [u]).forEach(x => { x.topics.forEach(t => sumKinds(t).forEach(k => ks.add(k))); x.comparisons.forEach(c => c.kind && ks.add(c.kind)); });
   return ks.size ? `<div class="klegend" aria-label="دليل ألوان نوع المحتوى"><span class="small">لون الشارة يدل على نوع المحتوى:</span> ${Object.keys(KINDS).filter(k => ks.has(k)).map(kChip).join(' ')}</div>` : ''; };
 const nForm = (one, two, few, many) => n => n === 1 ? one : n === 2 ? two : n >= 3 && n <= 10 ? AR(n) + ' ' + few : AR(n) + ' ' + many;
 const countTopics = nForm('محور واحد', 'محوران', 'محاور', 'محورًا');
@@ -122,16 +122,25 @@ function applyKinds(units, K) {
     u.topics.forEach((t, i) => { const v = k.t && k.t[i]; if (typeof v === 'string') t.kind = v; else if (v) t.nk = v; });
     u.comparisons.forEach(c => { if (k.c && k.c[c.id]) c.kind = k.c[c.id]; }); });
 }
+/* الخلاصة المختصرة (books/<id>/data/brief.js، لكتاب عليه brief: true في data/library.js): تعرضها صفحة الخلاصة بدل عقد المحور،
+   وتبقى العقد الكاملة لخرائط المفاهيم. لكل وحدة t (محور لكل محور: intro وitems [عنوان، نص، صفحة، {lv}] وkey) وtables (معرّفات الجداول المعروضة في الخلاصة) */
+function applyBrief(units, B) {
+  if (!B) return;
+  units.forEach(u => { const b = B[u.id]; if (!b) return;
+    u.topics.forEach((t, i) => { if (b.t && b.t[i]) t.brief = b.t[i]; });
+    if (b.tables) u.briefTables = b.tables; });
+}
 function loadBook(id) {
   if (DATA[id]) return Promise.resolve(DATA[id]);
   if (loading[id]) return loading[id];
   const b = BOOKS[id];
-  ['course', 'units', 'questions', 'categories', 'auditNotes', 'memoRefs', 'bankVersion', 'exercises', 'kinds'].forEach(k => { delete MASAR[k]; });
-  loading[id] = ['course', 'questions', 'notes', 'kinds'].concat(b.exercises ? ['exercises'] : []).reduce((p, f) => p.then(() => loadScript(b.dir + 'data/' + f + '.js')), Promise.resolve())
+  ['course', 'units', 'questions', 'categories', 'auditNotes', 'memoRefs', 'bankVersion', 'exercises', 'kinds', 'brief'].forEach(k => { delete MASAR[k]; });
+  loading[id] = ['course', 'questions', 'notes', 'kinds'].concat(b.exercises ? ['exercises'] : []).concat(b.brief ? ['brief'] : []).reduce((p, f) => p.then(() => loadScript(b.dir + 'data/' + f + '.js')), Promise.resolve())
     .then(() => {
       DATA[id] = { course: MASAR.course, units: MASAR.units, questions: MASAR.questions, categories: MASAR.categories,
         auditNotes: MASAR.auditNotes || [], memoRefs: MASAR.memoRefs || [], bankVersion: MASAR.bankVersion || 1, exercises: MASAR.exercises || [] };
       applyKinds(MASAR.units, MASAR.kinds || {});
+      applyBrief(MASAR.units, MASAR.brief);
       return DATA[id];
     })
     .catch(e => { delete loading[id]; throw e; });
@@ -1101,17 +1110,23 @@ function figuresView() {
 }
 
 /* ---------- الخلاصة ---------- */
+const sumNodes = t => t.brief ? t.brief.items : t.nodes;
+const sumKinds = t => t.kind ? [t.kind] : [...new Set(sumNodes(t).map(n => nKind(t, n)).filter(Boolean))];
 function summaryBlocks(u, hl) {
+  const tabs = u.briefTables ? u.comparisons.filter(c => u.briefTables.includes(c.id)) : u.comparisons;
+  const hidden = u.comparisons.length - tabs.length;
   return `${u.note ? `<div class="note">${esc(u.note)}</div>` : ''}
-  ${u.topics.map(t => `<section class="panel${t.kind ? ' kinded' : ''}"${t.kind ? ` data-k="${t.kind}"` : ''}><div class="small khead">ص ${tPages(t)}${tKinds(t).map(kChip).join('')}</div>${tPath(t)}<${hl}>${esc(t.title)}</${hl}><p>${esc(t.intro)}</p><div class="lvlist">${t.nodes.map(n => `<div class="lvn lv${nLv(n)}">${nMark(n)}<p>${kChip(nKind(t, n))}<strong>${esc(n[0])}:</strong> ${esc(n[1])} <span class="node-page">(ص ${nPage(n)})</span></p></div>`).join('')}</div><p class="small">مفتاح الاسترجاع: ${esc(t.key)}</p>${srcBtn(t.from)}</section>`).join('')}
-  <div class="sectionhead"><${hl}>جداول المقارنة${hl === 'h3' ? ' · ' + u.name : ''}</${hl}></div>
-  ${u.comparisons.map(c => `<h3 style="margin-top:18px">${esc(c.title)} <span class="small">(${esc(c.ref)})</span> ${kChip(c.kind)}</h3>${tableHtml(c)}${c.note ? `<p class="tbl-note">${esc(c.note)}</p>` : ''}`).join('')}`;
+  ${u.topics.map(t => `<section class="panel${t.kind ? ' kinded' : ''}"${t.kind ? ` data-k="${t.kind}"` : ''}><div class="small khead">ص ${tPages(t)}${sumKinds(t).map(kChip).join('')}</div>${tPath(t)}<${hl}>${esc(t.title)}</${hl}><p>${esc(t.brief ? t.brief.intro : t.intro)}</p><div class="lvlist">${sumNodes(t).map(n => `<div class="lvn lv${nLv(n)}">${nMark(n)}<p>${kChip(nKind(t, n))}<strong>${esc(n[0])}:</strong> ${esc(n[1])} <span class="node-page">(ص ${nPage(n)})</span></p></div>`).join('')}</div><p class="small">مفتاح الاسترجاع: ${esc(t.brief ? t.brief.key : t.key)}</p>${srcBtn(t.from)}</section>`).join('')}
+  ${tabs.length ? `<div class="sectionhead"><${hl}>جداول المقارنة${hl === 'h3' ? ' · ' + u.name : ''}</${hl}></div>` : ''}
+  ${tabs.map(c => `<h3 style="margin-top:18px">${esc(c.title)} <span class="small">(${esc(c.ref)})</span> ${kChip(c.kind)}</h3>${tableHtml(c)}${c.note ? `<p class="tbl-note">${esc(c.note)}</p>` : ''}`).join('')}
+  ${hidden ? `<p class="small brief-more">${hidden === 1 ? 'جدول مقارنة آخر' : hidden === 2 ? 'جدولا مقارنة آخران' : AR(hidden) + (hidden <= 10 ? ' جداول مقارنة أخرى' : ' جدول مقارنة آخر')} في هذه الوحدة تجدها في صفحة <button class="row-link" onclick="M.go('#unit-${u.id}-compare')">المقارنات</button>.</p>` : ''}`;
 }
 function summaryView(u) {
   $('#main').innerHTML = `<div class="print-head">مسار · ${esc(C.title)} — ${u.isAll ? 'المقرر كاملًا' : u.name + ': ' + esc(u.title)} · ${esc(C.reference)} ص ${pagesOf(u)}</div>` +
   head('مراجعة قبل الاختبار', 'خلاصة ' + (u.isAll ? 'المقرر' : u.name), (u.isAll ? 'خلاصات ' + allUnitsGen() + ' متتابعة بترتيب ' + DW() + '. ' : '') + 'مرّ على المحاور جميعها، ثم أغلق الشرح واختبر قدرتك على استحضار العناوين والأفكار. الخلاصة تحتفظ بالشروط والقيود كما وردت.') +
   `<div class="toolbar">${FRAMED ? '' : `<button class="has-ic" onclick="M.print()">${ic('print')}طباعة الخلاصة</button>`}<button class="primary" ${unitStats(u.id).wrong ? '' : 'disabled'} onclick="M.practiceWrong('${u.id}')">راجع أخطائي في الأسئلة</button></div>
   ${FRAMED ? '<p class="small print-hint">الطباعة غير متاحة داخل هذا العرض المضمَّن. للطباعة شغّل الموقع من ملفاته أو افتحه في نافذة مستقلة؛ الخلاصة مهيأة للطباعة.</p>' : ''}<p id="printHint" class="small print-hint" hidden>إن لم تظهر نافذة الطباعة، استخدم Ctrl+P على الحاسوب، أو قائمة المتصفح ثم «طباعة» على الهاتف.</p>
+  ${(u.isAll ? UNITS : [u]).some(x => x.topics.some(t => t.brief)) ? `<div class="note brief-note">هذه خلاصة مختصرة لأصول ${DW()}: عناوينه ومفاهيمه الرئيسية دون التفصيلات والأمثلة. والتفصيلات في <button class="row-link" onclick="M.go('#unit-${u.id}-maps')">خرائط المفاهيم</button> و<button class="row-link" onclick="M.go('#unit-${u.id}-compare')">المقارنات</button>.</div>` : ''}
   ${kLegend(u)}
   ${u.isAll ? `<nav class="panel" aria-label="الانتقال إلى وحدة"><strong>انتقل إلى:</strong> ${UNITS.map(x => `<button class="row-link" onclick="document.getElementById('sum-${x.id}').scrollIntoView({behavior:'smooth'})">${x.name}</button>`).join(' · ')}</nav>` +
     UNITS.map(x => `<section id="sum-${x.id}" class="sum-unit"><div class="sectionhead"><h2>${x.name}: ${esc(x.title)} <span class="small">(ص ${pagesOf(x)})</span></h2></div>${summaryBlocks(x, 'h3')}</section>`).join('')

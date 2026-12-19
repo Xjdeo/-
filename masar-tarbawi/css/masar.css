@@ -1038,7 +1038,7 @@ html.heritage-night,
 .star-btn svg{width:20px;height:20px}
 .chapter-choice .star-btn{grid-column:3}
 .src-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
-.node-page{font-size:.8rem;color:var(--muted);margin-inline-start:6px}
+.node-page{font-size:.8rem;color:var(--muted);margin-inline-start:6px;white-space:nowrap}
 .tbl-note{font-size:.84rem;color:var(--muted);margin:8px 2px 0}
 .cov td,.cov th{font-size:.92rem}
 .issues li{font-family:var(--read);line-height:1.85;margin:.3em 0}
