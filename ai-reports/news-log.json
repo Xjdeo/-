@@ -1,15 +1,108 @@
 {
   "description": "سجل منع التكرار لتقارير الذكاء الاصطناعي اليومية. يُقرأ قبل كل تقرير ويُحدَّث بعده.",
   "last_report": {
-    "date": "2026-12-12",
-    "prepared_at": "2026-12-12T09:40:00+03:00",
-    "coverage_start": "2026-12-08T23:15:00+03:00",
-    "coverage_end": "2026-12-12T09:40:00+03:00",
-    "file": "ai-reports/reports/2026-12-12.md",
-    "doc_url": "https://claude.ai/artifact/HTyqE87wnvjJtCRih1riNQ",
+    "date": "2026-12-19",
+    "prepared_at": "2026-12-19T09:40:00+03:00",
+    "coverage_start": "2026-12-12T09:40:00+03:00",
+    "coverage_end": "2026-12-19T09:40:00+03:00",
+    "file": "ai-reports/reports/2026-12-19.md",
+    "doc_url": "https://claude.ai/artifact/9pWV8XQCw71YWLWFkCmHDf",
     "cadence": "weekly (Saturday)"
   },
   "items": [
+    {
+      "id": "openai-gpt-live-1-2",
+      "title": "GPT-Live-1.2 with full-duplex video; Egyptian Arabic voices",
+      "company": "OpenAI",
+      "url": "https://openai.com/index/introducing-gpt-live-1-2/",
+      "announced": "2026-12-18",
+      "first_listed": "2026-12-19",
+      "availability": "ChatGPT and API",
+      "verification": "official-search"
+    },
+    {
+      "id": "anthropic-claude-conjectures",
+      "title": "Claude Conjectures with up to $100M grants",
+      "company": "Anthropic",
+      "url": "https://www.anthropic.com/news",
+      "announced": "2026-12-17",
+      "first_listed": "2026-12-19",
+      "availability": "announced",
+      "verification": "official-search",
+      "notes": "title only"
+    },
+    {
+      "id": "anthropic-sheets-ga-live-translation",
+      "title": "Claude Sheets GA; live translation beta; quick write; Claude Motion GA",
+      "company": "Anthropic",
+      "url": "https://claude.com/changelog/claude-translates-face-to-face-conversations",
+      "announced": "2026-12-17",
+      "first_listed": "2026-12-19",
+      "availability": "GA / beta",
+      "verification": "official-search"
+    },
+    {
+      "id": "mistral-5-nano-flash",
+      "title": "Mistral 5 Nano and Flash (preview), with NVIDIA",
+      "company": "Mistral AI; NVIDIA",
+      "url": "https://mistral.ai/news/mistral-5/",
+      "announced": "2026-12-17",
+      "first_listed": "2026-12-19",
+      "availability": "open weights + API, preview",
+      "verification": "official-search",
+      "notes": "date approx."
+    },
+    {
+      "id": "anthropic-dev-tools-dec16",
+      "title": "OpenTelemetry GA, Rust SDK beta, MCP tunnels GA",
+      "company": "Anthropic",
+      "url": "https://claude.com/changelog",
+      "announced": "2026-12-16",
+      "first_listed": "2026-12-19",
+      "availability": "GA / beta",
+      "verification": "official-search"
+    },
+    {
+      "id": "google-gemini-decision-2",
+      "title": "Gemini Decision 2; Lyria 4 model card",
+      "company": "Google",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/",
+      "announced": "2026-12-15",
+      "first_listed": "2026-12-19",
+      "availability": "AI Studio; preview in Gemini for business",
+      "verification": "official-search"
+    },
+    {
+      "id": "anthropic-russia-recruitment-report",
+      "title": "Report on Claude misuse in deceptive recruitment for Russia's war",
+      "company": "Anthropic",
+      "url": "https://www.anthropic.com/news",
+      "announced": "2026-12-15",
+      "first_listed": "2026-12-19",
+      "availability": "published",
+      "verification": "official-search"
+    },
+    {
+      "id": "deepseek-v4-1-flash-1214",
+      "title": "DeepSeek-V4.1-Flash-1214",
+      "company": "DeepSeek",
+      "url": "https://api-docs.deepseek.com/news/news261214/",
+      "announced": "2026-12-14",
+      "first_listed": "2026-12-19",
+      "availability": "web, app, API; HF weights",
+      "verification": "official-search"
+    },
+    {
+      "id": "pqc-nine-company-statement",
+      "title": "Nine-company joint statement on post-quantum cryptography transition",
+      "company": "Amazon; Anthropic; Apple; Cloudflare; Google; Meta; Microsoft; OpenAI; Oracle",
+      "url": "https://www.anthropic.com/news/joint-statement-post-quantum-cryptography",
+      "announced": "2026-12-02",
+      "first_listed": "2026-12-19",
+      "availability": "statement",
+      "verification": "official-search",
+      "notes": "backfill"
+    },
     {
       "id": "openai-gpt-6-3-astra",
       "title": "GPT-6.3 Astra with persistent mode",
@@ -127,12 +220,12 @@
       "id": "openai-anthropic-crypto-flaws",
       "title": "OpenAI/Anthropic joint statement: unreleased models found weaknesses in internet cryptography",
       "company": "OpenAI; Anthropic",
-      "url": "https://www.cnbc.com/2026/12/06/openai-anthropic-accelerating-efforts-to-prevent-cryptography-attacks.html",
+      "url": "https://openai.com/index/joint-statement-recent-advances-cryptography/",
       "announced": "2026-12-05",
       "first_listed": "2026-12-08",
       "availability": "statement",
-      "verification": "secondary",
-      "notes": "PQC migration H1 2027; algorithms undisclosed"
+      "verification": "official-search",
+      "notes": "PQC migration H1 2027; algorithms undisclosed; upgraded to official on 2026-12-19"
     },
     {
       "id": "openai-api-health-alerts",
@@ -900,20 +993,20 @@
       "url": "https://llmgateway.io/timeline",
       "first_listed": "2026-12-12",
       "status": "trackers only"
+    },
+    {
+      "id": "misc-dec-14-18",
+      "title": "Meta Muse Video/Image; NVIDIA Nemotron 3.5 Decision; Mistral EUR229M financing; DeepSeek round 105.5B yuan; Gemini Helium/Titanium",
+      "company": "various",
+      "url": "https://www.startrise.io/models/",
+      "first_listed": "2026-12-19",
+      "status": "secondary/trackers"
     }
   ],
   "upcoming": [
     {
-      "date": "2026-12-14",
-      "event": "claude.ai/design closes"
-    },
-    {
-      "date": "2026-12-15",
-      "event": "Lyria RealTime shut down in Gemini API"
-    },
-    {
-      "date": "2026-12-17",
-      "event": "Sonnet 4.6 leaves Claude Code; old Gemini Gems removed"
+      "date": "TBD",
+      "event": "Mistral 5 final release (after preview)"
     },
     {
       "date": "2026-12",
@@ -941,7 +1034,7 @@
     },
     {
       "date": "2027-H1",
-      "event": "OpenAI/Anthropic migrate to post-quantum cryptography (secondary)"
+      "event": "OpenAI/Anthropic migrate to post-quantum cryptography (official)"
     },
     {
       "date": "2027-12-02",
