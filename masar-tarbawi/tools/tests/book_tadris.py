@@ -8,9 +8,9 @@ with sync_playwright() as p:
     br=p.chromium.launch(); pg=br.new_page(viewport={'width':1280,'height':900})
     errs=[]; pg.on('pageerror',lambda e: errs.append(str(e)))
     pg.goto(B+'#library'); pg.wait_for_timeout(400)
-    c=pg.locator('.book-card').nth(2).inner_text()
+    c=pg.locator('.book-card', has_text='استراتيجيات التدريس').inner_text()
     ok('مدقق' in c and 'المؤلف غير مذكور' not in c and '٣٠ سؤالًا' in c and 'سبع وحدات' in c,'card3: '+c.replace('\n',' | '))
-    pg.locator('.book-card').nth(2).locator('button.primary').click(); pg.wait_for_timeout(700)
+    pg.locator('.book-card', has_text='استراتيجيات التدريس').locator('button.primary').click(); pg.wait_for_timeout(700)
     ok(pg.evaluate('location.hash')=='#b/tadris/course','opened')
     hero=pg.inner_text('.course-hero'); ok('(المؤلف غير مذكور)' in hero or 'المؤلف غير مذكور' in hero,'hero author')
     routes=['course','bank','mock','figures','about']+[f'unit-{u}-{t}' for u in ['u1','u2','u3','u4','u5','u6','u7','all'] for t in ['home','practice','exam','maps','compare','figures','summary']]

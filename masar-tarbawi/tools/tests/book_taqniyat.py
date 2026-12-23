@@ -8,7 +8,7 @@ with sync_playwright() as p:
     br=p.chromium.launch(); pg=br.new_page(viewport={'width':1280,'height':900})
     errs=[]; pg.on('pageerror',lambda e: errs.append(str(e)))
     pg.goto(B+'#library'); pg.wait_for_timeout(400)
-    card=pg.locator('.book-card').nth(4).inner_text()
+    card=pg.locator('.book-card', has_text='تقنيات').inner_text()
     ok('مدقق' in card and 'تقنيات' in card,'draft label taqniyat: '+card[:80])
     routes=['course','bank','mock','figures','about']+[f'unit-{u}-{t}' for u in U+['all'] for t in ['home','practice','exam','maps','compare','figures','summary']]
     for r in routes:

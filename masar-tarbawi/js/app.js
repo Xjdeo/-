@@ -135,12 +135,12 @@ function loadBook(id) {
   if (loading[id]) return loading[id];
   const b = BOOKS[id];
   ['course', 'units', 'questions', 'categories', 'auditNotes', 'memoRefs', 'bankVersion', 'exercises', 'kinds', 'brief'].forEach(k => { delete MASAR[k]; });
-  loading[id] = ['course', 'questions', 'notes', 'kinds'].concat(b.exercises ? ['exercises'] : []).concat(b.brief ? ['brief'] : []).reduce((p, f) => p.then(() => loadScript(b.dir + 'data/' + f + '.js')), Promise.resolve())
+  loading[id] = loadScript(b.dir + 'data/all.js')   // ملفات بيانات الكتاب مجموعة بـ tools/bundle.py
     .then(() => {
       DATA[id] = { course: MASAR.course, units: MASAR.units, questions: MASAR.questions, categories: MASAR.categories,
-        auditNotes: MASAR.auditNotes || [], memoRefs: MASAR.memoRefs || [], bankVersion: MASAR.bankVersion || 1, exercises: MASAR.exercises || [] };
+        auditNotes: MASAR.auditNotes || [], memoRefs: MASAR.memoRefs || [], bankVersion: MASAR.bankVersion || 1, exercises: (b.exercises && MASAR.exercises) || [] };
       applyKinds(MASAR.units, MASAR.kinds || {});
-      applyBrief(MASAR.units, MASAR.brief);
+      applyBrief(MASAR.units, b.brief && MASAR.brief);
       return DATA[id];
     })
     .catch(e => { delete loading[id]; throw e; });
@@ -1126,7 +1126,7 @@ function summaryView(u) {
   head('مراجعة قبل الاختبار', 'خلاصة ' + (u.isAll ? 'المقرر' : u.name), (u.isAll ? 'خلاصات ' + allUnitsGen() + ' متتابعة بترتيب ' + DW() + '. ' : '') + 'مرّ على المحاور جميعها، ثم أغلق الشرح واختبر قدرتك على استحضار العناوين والأفكار. الخلاصة تحتفظ بالشروط والقيود كما وردت.') +
   `<div class="toolbar">${FRAMED ? '' : `<button class="has-ic" onclick="M.print()">${ic('print')}طباعة الخلاصة</button>`}<button class="primary" ${unitStats(u.id).wrong ? '' : 'disabled'} onclick="M.practiceWrong('${u.id}')">راجع أخطائي في الأسئلة</button></div>
   ${FRAMED ? '<p class="small print-hint">الطباعة غير متاحة داخل هذا العرض المضمَّن. للطباعة شغّل الموقع من ملفاته أو افتحه في نافذة مستقلة؛ الخلاصة مهيأة للطباعة.</p>' : ''}<p id="printHint" class="small print-hint" hidden>إن لم تظهر نافذة الطباعة، استخدم Ctrl+P على الحاسوب، أو قائمة المتصفح ثم «طباعة» على الهاتف.</p>
-  ${(u.isAll ? UNITS : [u]).some(x => x.topics.some(t => t.brief)) ? `<div class="note brief-note">هذه خلاصة مختصرة لأصول ${DW()}: عناوينه ومفاهيمه الرئيسية دون التفصيلات والأمثلة. والتفصيلات في <button class="row-link" onclick="M.go('#unit-${u.id}-maps')">خرائط المفاهيم</button> و<button class="row-link" onclick="M.go('#unit-${u.id}-compare')">المقارنات</button>.</div>` : ''}
+  ${(u.isAll ? UNITS : [u]).some(x => x.topics.some(t => t.brief)) ? `<div class="note brief-note">هذه خلاصة مختصرة لأصول ${DW()}: ${DG("عناوينها ومفاهيمها","عناوينه ومفاهيمه")} الرئيسية دون التفصيلات والأمثلة. والتفصيلات في <button class="row-link" onclick="M.go('#unit-${u.id}-maps')">خرائط المفاهيم</button> و<button class="row-link" onclick="M.go('#unit-${u.id}-compare')">المقارنات</button>.</div>` : ''}
   ${kLegend(u)}
   ${u.isAll ? `<nav class="panel" aria-label="الانتقال إلى وحدة"><strong>انتقل إلى:</strong> ${UNITS.map(x => `<button class="row-link" onclick="document.getElementById('sum-${x.id}').scrollIntoView({behavior:'smooth'})">${x.name}</button>`).join(' · ')}</nav>` +
     UNITS.map(x => `<section id="sum-${x.id}" class="sum-unit"><div class="sectionhead"><h2>${x.name}: ${esc(x.title)} <span class="small">(ص ${pagesOf(x)})</span></h2></div>${summaryBlocks(x, 'h3')}</section>`).join('')

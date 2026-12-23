@@ -88,6 +88,9 @@ if (process.argv[2]) {
         if (want.length) { note = '; صور ناقصة: ' + want.join(','); bad++; } else note = '; صور الصفحات: ' + fs.readdirSync(pd).filter(f => f.endsWith('.webp')).length; }
       console.log(b.id + ': قيد الإعداد (لم يُفحص محتواه)' + note); return; }
     const { M, err } = checkBook(path.join(ROOT, b.dir));
+    /* data/all.js (الذي يحمّله الموقع) يجب أن يطابق الملفات المفردة */
+    const dd = path.join(ROOT, b.dir, 'data'), want = ['course', 'questions', 'notes', 'kinds', 'exercises', 'brief'].map(f => path.join(dd, f + '.js')).filter(f => fs.existsSync(f)).map(f => fs.readFileSync(f, 'utf8')).join('\n;\n');
+    if (!fs.existsSync(path.join(dd, 'all.js')) || fs.readFileSync(path.join(dd, 'all.js'), 'utf8') !== want) err.push('data/all.js قديم: شغّل python3 tools/bundle.py');
     if (M.units.length !== b.units) err.push('library units ' + b.units + ' ≠ ' + M.units.length);
     if (M.questions.length !== b.questions) err.push('library questions ' + b.questions + ' ≠ ' + M.questions.length);
     { const miss = p => (M.course.missingPages || []).some(m => p >= m.from && p <= m.to); let have = 0; for (let p = M.course.firstPage || 1; p <= M.course.pageCount; p++) if (!miss(p)) have++;
