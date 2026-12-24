@@ -329,7 +329,7 @@ document.addEventListener('change', e => {
 }, true);
 function scopeBar() {
   const favs = store.get('favs', []);
-  return `<div class="scopebar"><label for="scopeSel">الوحدة</label><select id="scopeSel" onchange="M.setScope(this.value)"><option value="all" ${UF === 'all' ? 'selected' : ''}>كل الوحدات</option>${pinnedUnits().map(x => `<option value="${x.id}" ${UF === x.id ? 'selected' : ''}>${favs.includes(x.id) ? '★ ' : ''}${esc(x.name)}: ${esc(x.title)}</option>`).join('')}</select>${UF !== 'all' ? `<button type="button" class="pin-btn" aria-pressed="${favs.includes(UF)}" onclick="M.togglePin()"><span aria-hidden="true">${favs.includes(UF) ? '★' : '☆'}</span> ثبّت الوحدة</button><span class="small">${({ bank: 'تُعرض أسئلة هذه الوحدة وحدها', figures: 'تُعرض أعلام هذه الوحدة ونظرياتها وحدها', mock: 'يُبنى الاختبار على أسئلة هذه الوحدة وحدها' })[R.mode] || 'تُعرض أنشطة هذه الوحدة وحدها'}</span>` : ''}</div>`;
+  return `<div class="scopebar"><label for="scopeSel">الوحدة</label><select id="scopeSel" onchange="M.setScope(this.value)"><option value="all" ${UF === 'all' ? 'selected' : ''}>كل الوحدات</option>${pinnedUnits().map(x => `<option value="${x.id}" ${UF === x.id ? 'selected' : ''}>${favs.includes(x.id) ? '★ ' : ''}${esc(x.name)}: ${esc(x.title)}</option>`).join('')}</select>${UF !== 'all' ? `<button type="button" class="pin-btn" aria-pressed="${favs.includes(UF)}" onclick="M.togglePin()"><span aria-hidden="true">${favs.includes(UF) ? '★' : '☆'}</span> <span class="pin-t">ثبّت الوحدة</span></button><span class="small">${({ bank: 'تُعرض أسئلة هذه الوحدة وحدها', figures: 'تُعرض أعلام هذه الوحدة ونظرياتها وحدها', mock: 'يُبنى الاختبار على أسئلة هذه الوحدة وحدها' })[R.mode] || 'تُعرض أنشطة هذه الوحدة وحدها'}</span>` : ''}</div>`;
 }                               // قائمة الأنشطة المطوية على الجوال
 const tabsFor = u => TABS.filter(t => t[0] === 'figures' ? u.figures.length : t[0] === 'order' || t[0] === 'match' ? exOf(u.id, t[0]).length : true);
 
@@ -372,6 +372,7 @@ function render(scrollTop) {
   if (timerHandle) { clearInterval(timerHandle); timerHandle = null; }
   const V = { welcome: welcomeView, library: libraryView, about: aboutView, course: courseView, bank: bankView, mock: mockView, figures: figuresView, unit: unitView };
   (V[R.mode] || libraryView)();
+  if (R.mode !== 'unit') document.querySelectorAll('aside .scopebar').forEach(e => e.remove());
   if (['bank', 'figures', 'mock'].includes(R.mode)) $('#main').insertAdjacentHTML('afterbegin', scopeBar());
   markRecentSelects();
   document.title = R.book ? 'مسار · ' + (R.mode === 'unit' ? scopeName(U[R.unit]) + ' · ' : '') + C.title + ' — ' + BOOK.author : 'مسار · ' + LIB.site.subtitle;
@@ -413,6 +414,9 @@ function paintChrome() {
     tb.setAttribute('aria-label', due ? 'مراجعة اليوم: ' + countQ(due) : 'مراجعة اليوم: لا شيء مستحق'); }
   const bk = BOOKS[R.book];
   $('#brandSub').textContent = bk ? bk.short : LIB.site.subtitle;
+  const bm = $('#brandMark'); bm.hidden = !bk; bm.dataset.m = bk ? bk.mark : '';
+  document.querySelector('.brand').setAttribute('aria-label', 'مسار ' + (bk ? bk.short : LIB.site.subtitle) + '، قائمة الكتب');
+  if (bk && bk.tone) document.body.style.setProperty('--tone', bk.tone); else document.body.style.removeProperty('--tone');
   $('#chapterBadge').textContent = R.mode === 'unit' && U ? (UF === 'all' ? 'الكل' : 'الوحدة ' + AR(U[UF].number)) : '';
 }
 function rerender() { const y = window.scrollY; render(false); window.scrollTo({ top: y }); }
@@ -454,19 +458,19 @@ function welcomeView() {
 </section>`;
 }
 
+/* علامة الكتاب: حرف على لونه الثابت (mark وtone في data/library.js) */
+const bookMark = b => `<span class="bk-mark" style="${b.tone ? `--tone:${b.tone}` : ''}" aria-hidden="true">${esc(b.mark || b.title.slice(0, 1))}</span>`;
 function libraryView() {
   const lastId = G.get('lastBook', null);
-  // لون مميز لكل كتاب: يُلوّن شريطه وتُلوَّن خلفية بطاقته بتدرج خفيف جدًّا
-  const BOOK_TONE = { harthi: '#2E5E4E', zahrani: '#5E3B6E', tadris: '#2B5A78', qiyada: '#7A3D3D', taqniyat: '#5B6B2B', manahij: '#8A4B1E', madkhal: '#2F7378' };
   const card = b => {
     const isReady = b.status === 'ready', p = isReady ? bookProgress(b) : null, cur = b.id === lastId && isReady;
     const done = p ? pct(Math.min(p.answered, b.questions), b.questions) : 0;
     const meta = [b.kind, b.institution, b.year].filter(Boolean).map(esc).join('، ');
     const facts = [b.code ? 'المقرر ' + esc(b.code) : '', AR(b.pages) + ' صفحة', isReady ? unitsN(b.units) : '', isReady ? countQ(b.questions) : ''].filter(Boolean).join('، ');
-    return `<li class="book-card ${isReady ? '' : 'is-soon'} ${cur ? 'is-current' : ''}" style="${BOOK_TONE[b.id] ? `--tone:${BOOK_TONE[b.id]}` : ''}">
-    <div class="book-spine" aria-hidden="true"><span>${esc(b.mark || b.title.slice(0, 1))}</span></div>
+    return `<li class="book-card ${isReady ? '' : 'is-soon'} ${cur ? 'is-current' : ''}" style="${b.tone ? `--tone:${b.tone}` : ''}">
+    <div class="book-spine" aria-hidden="true"></div>
     <div class="book-body">
-      <h2><span class="book-title">${esc(b.title)}</span>${b.author && !/غير مذكور/.test(b.author) ? `<span class="book-author">${esc(b.author)}</span>` : ''}</h2>
+      ${bookMark(b)}<h2><span class="book-title">${esc(b.title)}</span>${b.author && !/غير مذكور/.test(b.author) ? `<span class="book-author">${esc(b.author)}</span>` : ''}</h2>
       <p class="book-meta">${meta}</p>
       <p class="book-facts">${facts}</p>
       ${isReady && b.draft ? `<details class="book-review"><summary><span class="book-badge">مدقق</span> تفاصيل المراجعة</summary><p>${esc(b.draft)}</p></details>` : ''}
@@ -483,20 +487,22 @@ function libraryView() {
   const notReady = R.notReady && BOOKS[R.notReady];
   // تابع من حيث توقفت: بطاقة مختصرة لآخر كتاب فتحه الطالب، إن كان جاهزًا
   const resumeBook = lastId && LIB.books.find(b => b.id === lastId && b.status === 'ready');
-  const resumeHtml = resumeBook ? `<section class="resume-card" aria-label="تابع من حيث توقفت"><p><span>آخر كتاب فتحته</span><strong>${esc(resumeBook.title)}</strong></p><button class="primary" onclick="M.openBook('${resumeBook.id}')">تابع الكتاب</button></section>` : '';
+  const rp = resumeBook ? bookProgress(resumeBook) : null;
+  const rGo = resumeBook ? (rp.last ? `M.go('#b/${resumeBook.id}/unit-${rp.last.unit}-${rp.last.tab}')` : `M.openBook('${resumeBook.id}')`) : '';
+  const resumeHtml = resumeBook ? `<div class="lib-resume" role="group" aria-label="تابع من حيث توقفت">${bookMark(resumeBook)}
+    <p><span>آخر كتاب فتحته</span><strong>${esc(resumeBook.title)}</strong><span>${resumeBook.anon ? '' : esc(resumeBook.author) + '، '}${rp.answered ? `أجبت عن ${AR(Math.min(rp.answered, resumeBook.questions))} من ${AR(resumeBook.questions)}` : 'لم تبدأ أسئلته بعد'}</span></p>
+    <button class="primary" onclick="${rGo}">أكمل</button></div>` : '';
   // تجميع: المذكرات المقررة أولًا، ثم الملخصات والفصول والمقالات
   const isMemo = b => /^مذكرة/.test(b.kind || '');
   const groupsHtml = [['مذكرات مقررة', LIB.books.filter(isMemo)], ['ملخصات وفصول ومقالات', LIB.books.filter(b => !isMemo(b))]]
     .filter(([, list]) => list.length)
     .map(([title, list]) => `<h2 class="lib-group-h">${title}</h2><ol class="books" aria-label="${title}">${list.map(card).join('')}</ol>`).join('');
   $('#main').innerHTML = `<section class="course-hero library-hero">
-    <div class="eyebrow">مسار · ${esc(LIB.site.subtitle)}</div>
-    <h1>اختر الكتاب<br>الذي تذاكره</h1>
-    <p>لكل كتاب وحداته وأسئلته ومحاكاة اختباره، ويُحفظ تقدمك في كل كتاب على حدة. تنتقل بين الكتب في أي وقت من زر «الكتب» أعلى الصفحة.</p>
+    <h1>اختر الكتاب الذي تذاكره</h1>
+    ${resumeHtml || '<p>لكل كتاب وحداته وأسئلته ومحاكاة اختباره، ويُحفظ تقدمك في كل كتاب على حدة.</p>'}
   </section>
   ${notReady ? `<div class="banner" role="status"><p><strong>«${esc(notReady.title)}» ${byA(notReady)} لم يُفتح بعد.</strong> أنشطته قيد الإعداد.</p></div>` : ''}
   ${LS_OK ? '' : `<div class="banner" role="status"><p><strong>المتصفح لا يسمح بحفظ البيانات</strong> (تصفح خاص أو إعدادات خصوصية). الموقع يعمل، لكن تقدمك يضيع عند إغلاق الصفحة أو إعادة تحميلها.</p></div>`}
-  ${resumeHtml}
   ${groupsHtml}
   <footer>${esc(LIB.site.footer)}</footer>`;
   renderAside();
@@ -546,11 +552,9 @@ function courseView() {
   const SP = startSteps(all);
   $('#main').innerHTML = `
   <section class="course-hero">
-    <p class="book-switch"><span>${esc(C.title)} — <strong>${esc(C.author)}</strong></span><button class="row-link" onclick="M.go('#library')">تغيير الكتاب</button></p>
-    <div class="eyebrow">مسار · ${esc(C.title)}${C.code ? ' (' + esc(C.code) + ')' : ''}</div>
-    <h1>المقرر كله<br>في مكان واحد</h1>
-    <p>مراجعة ${esc(C.reference)} ${byA(C)}: ${unitsN(UNITS.length)} ${esc(C.orderNote)}.</p>
-    <p class="course-meta">${AR(ALL.topics.length)} محورًا، ${AR(ALL.comparisons.length)} مقارنة، ${AR(all.total)} سؤالًا، الصفحات ${pagesOf(ALL)}</p>
+    <div class="ch-title">${bookMark(BOOKS[BOOK.id])}<div><h1>${esc(C.title)}</h1><p class="ch-author">${C.anon ? 'المؤلف غير مذكور' : esc(C.author)}${C.code ? '، المقرر ' + esc(C.code) : ''}</p></div>
+      <button class="row-link" onclick="M.go('#library')">تغيير الكتاب</button></div>
+    <p class="course-meta">${unitsN(UNITS.length)}، ${AR(ALL.topics.length)} محورًا، ${AR(ALL.comparisons.length)} مقارنة، ${AR(all.total)} سؤالًا، الصفحات ${pagesOf(ALL)}</p>
     <div class="actions">
       ${lastOk ? `<button class="primary" onclick="M.go('#unit-${last.unit}-${last.tab}')">تابع من حيث توقفت</button>` : `<button class="primary" onclick="${SP.cur < 0 ? "M.go('#mock')" : SP.steps[SP.cur].go}">${SP.cur < 0 ? 'أعد الاختبار الشامل' : 'ابدأ الخطوة التالية'}</button>`}
       <span class="bank-cta"><button onclick="M.go('#bank')">بنك الأسئلة</button><span class="bank-hint">صفِّ بالنوع، أو اعرض الأسئلة بإجاباتها</span></span>
@@ -631,7 +635,7 @@ function guidance(rows) {
 function renderAside() {
   if (R.mode !== 'unit') { $('#chapterContext').innerHTML = ''; $('#nav').innerHTML = ''; return; }
   const u = scopeU(), s = unitStats(u.id);
-  $('#chapterContext').innerHTML = `<button class="back-link" onclick="M.go('#course')">لوحة المقرر</button><span class="ctx-num" style="font-size:1rem">كل</span><span class="ctx-name">نطاق ${DW()}${DG(' كاملة', ' كاملًا')} · ص ${pagesOf(ALL)}</span><strong>المقرر كاملًا</strong>`;
+  $('#chapterContext').innerHTML = `<button class="back-link" onclick="M.go('#course')">لوحة المقرر</button>${bookMark(BOOKS[BOOK.id])}<strong>${esc(BOOKS[BOOK.id].short)}</strong><span class="ctx-name">المقرر كاملًا، ص ${pagesOf(ALL)}</span>`;
   const vis = tabsFor(u), has = id => vis.some(t => t[0] === id);
   const btn = t => `<button class="${R.tab === t[0] ? 'active' : ''}" ${R.tab === t[0] ? 'aria-current="page"' : ''} onclick="M.go('#unit-${u.id}-${t[0]}')"><span class="nav-glyph" aria-hidden="true">${ic(t[2], '')}</span>${tabLabel(u, t[0])}</button>`;
   $('#nav').classList.toggle('open', actsOpen);
@@ -647,9 +651,18 @@ function renderAside() {
 function unitView() {
   const u = scopeU();
   ({ home: unitHome, practice: unitPractice, order: drillsView, match: drillsView, exam: unitExam, maps: mapsView, compare: compareView, figures: unitFigures, summary: summaryView })[R.tab](u);
-  $('#main').insertAdjacentHTML('afterbegin', scopeBar());
   renderAside();
+  placeScope();
 }
+/* على الشاشة الضيقة يدخل اختيار الوحدة في الشريط المختصر مع النشاط والتقدم؛ وعلى الواسعة يبقى أعلى المحتوى */
+const NARROW = window.matchMedia('(max-width:900px)');
+function placeScope() {
+  document.querySelectorAll('.scopebar').forEach(e => e.remove());
+  if (R.mode !== 'unit') return;
+  if (NARROW.matches) $('#nav').insertAdjacentHTML('afterend', scopeBar());
+  else $('#main').insertAdjacentHTML('afterbegin', scopeBar());
+}
+NARROW.addEventListener('change', () => { if (R && R.mode === 'unit') placeScope(); });
 function unitHome(u) {
   if (u.isAll) return allHome();
   const s = unitStats(u.id), n = s.total;

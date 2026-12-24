@@ -45,7 +45,7 @@ with sync_playwright() as p:
     pg.goto(B+'#b/harthi/unit-u7-home'); pg.wait_for_timeout(500)
     ok('الوحدة السابعة' in pg.inner_text('main'),'book1 unit7 exists after switching')
     pg.goto(B+'#b/zahrani/unit-u7-home'); pg.wait_for_timeout(400)
-    ok(pg.evaluate('location.hash').startswith('#b/zahrani/') and 'المقرر كله' in pg.inner_text('main h1'),'book2 unit7 missing -> course page')
+    ok(pg.evaluate('location.hash').startswith('#b/zahrani/') and pg.locator('.ch-title').count()==1,'book2 unit7 missing -> course page')
     # favorites isolation
     pg.goto(B+'#b/zahrani/course'); pg.wait_for_timeout(300)
     ok('اضغط النجمة' in pg.inner_text('.dash'),'book2 favs empty')
