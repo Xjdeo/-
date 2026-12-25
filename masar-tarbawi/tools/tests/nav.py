@@ -13,7 +13,7 @@ with sync_playwright() as p:
     pg = br.new_page(viewport={'width': 1280, 'height': 900}); pg.on('pageerror', lambda e: errs.append(str(e)))
     pg.goto(B + '#library'); pg.wait_for_timeout(300)
     ok(pg.locator('#dueTop').is_hidden(), 'no due button outside a book')
-    pg.goto(B + '#b/harthi/unit-u1-maps'); pg.wait_for_timeout(400)
+    pg.goto(B + '#b/harthi/unit-u5-maps'); pg.wait_for_timeout(400)
     ok(pg.locator('#dueTop').is_hidden(), 'no due button when nothing is due')
     labels = pg.locator('#nav .navgroup-l').all_inner_texts()
     ok(labels == ['تعلّم', 'تدرّب', 'قِس نفسك'], 'three groups in order: %s' % labels)

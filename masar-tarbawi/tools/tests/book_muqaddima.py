@@ -39,8 +39,8 @@ with sync_playwright() as p:
     cu=pg.evaluate("Object.entries((MASAR.questions||[]).reduce((a,q)=>{a[q.unit]=(a[q.unit]||0)+1;return a},{}))")
     ok(dict(cu)=={'u1':6,'u2':5,'u3':6,'u4':5,'u5':4,'u6':7,'u7':4,'u8':5,'u9':4,'u10':4},'per-unit %s'%cu)
     ok(pg.evaluate("MASAR.questions.every(q=>q.options&&q.options.length==4)"),'4 options')
-    ne=pg.evaluate("(MASAR.exercises||[]).length"); ok(ne==20,'exercises count %d'%ne)
-    for r in ('unit-u10-order','unit-u6-match','unit-all-order','unit-all-match'):
+    ne=pg.evaluate("(MASAR.exercises||[]).length"); ok(ne==19,'exercises count %d'%ne)
+    for r in ('unit-u8-order','unit-u6-match','unit-all-order','unit-all-match'):
         pg.goto(B+'#b/muqaddima/'+r); pg.wait_for_timeout(300); ok(len(pg.inner_text('main'))>150,r+' renders')
     pg.goto(B+'#b/muqaddima/unit-u6-practice'); pg.wait_for_timeout(400); ok(len(pg.inner_text('main'))>150,'u6 practice renders')
     pg.goto(B+'#b/muqaddima/unit-all-exam'); pg.wait_for_timeout(400); ok(len(pg.inner_text('main'))>150,'exam renders')

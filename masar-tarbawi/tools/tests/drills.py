@@ -10,18 +10,18 @@ def ok(c, m):
 with sync_playwright() as p:
     br = p.chromium.launch(); pg = br.new_page(viewport={'width': 1280, 'height': 900})
     errs = []; pg.on('pageerror', lambda e: errs.append(str(e)))
-    pg.goto(B + '#b/harthi/unit-u1-home'); pg.wait_for_timeout(400)
+    pg.goto(B + '#b/harthi/unit-u6-home'); pg.wait_for_timeout(400)
     nav = pg.inner_text('#nav')
     ok('تمارين الترتيب' in nav and 'تمارين التوصيل' in nav, 'tabs shown in sidebar')
     ok(pg.locator('.am-item:has-text("تمارين الترتيب")').inner_text().find('تمرين واحد') >= 0, 'unit home order card with count')
-    ok(pg.locator('.am-item:has-text("تمارين التوصيل")').inner_text().find('٣ تمارين') >= 0, 'unit home match card with count')
+    ok(pg.locator('.am-item:has-text("تمارين التوصيل")').inner_text().find('٤ تمارين') >= 0, 'unit home match card with count')
     # الترتيب
-    pg.goto(B + '#b/harthi/unit-u1-order'); pg.wait_for_timeout(300)
-    ok(pg.inner_text('#drt') == 'أهداف علم النفس الأربعة', 'order title')
+    pg.goto(B + '#b/harthi/unit-u6-order'); pg.wait_for_timeout(300)
+    ok(pg.inner_text('#drt') == 'مراحل التذكر', 'order title')
     rows = lambda: pg.locator('.ordrow .ordtext').all_inner_texts()
-    start = rows(); ok(start != ['الوصف', 'الفهم والتفسير', 'التنبؤ', 'التحكم والضبط'] and sorted(start) == sorted(['الوصف', 'الفهم والتفسير', 'التنبؤ', 'التحكم والضبط']), 'shuffled, same items')
+    start = rows(); ok(start != ['الحفظ', 'الاسترجاع', 'التعرف', 'التحديد'] and sorted(start) == sorted(['الحفظ', 'الاسترجاع', 'التعرف', 'التحديد']), 'shuffled, same items')
     ok(pg.locator('.ordrow').first.locator('button').first.is_disabled(), 'first up disabled')
-    want = ['الوصف', 'الفهم والتفسير', 'التنبؤ', 'التحكم والضبط']
+    want = ['الحفظ', 'الاسترجاع', 'التعرف', 'التحديد']
     for target, name in enumerate(want):  # رتّب بالنقل إلى الأعلى
         while rows().index(name) > target:
             i = rows().index(name); pg.click(f'[data-mv="{i}:-1"]'); pg.wait_for_timeout(30)
@@ -30,15 +30,15 @@ with sync_playwright() as p:
     pg.click('main button:has-text("تحقق")'); pg.wait_for_timeout(200)
     ok('كل العناصر في موضعها الصحيح' in pg.inner_text('#drfb'), 'order all correct verdict')
     ok(pg.locator('.ordrow.is-right').count() == 4, '4 rows marked right')
-    ok(pg.locator('#drfb .sourcebtn').count() == 2, 'two source buttons (p3,p4)')
+    ok(pg.locator('#drfb .sourcebtn').count() == 2, 'two source buttons (p33,p34)')
     st = json.loads(pg.evaluate(f"localStorage.getItem('{NS}drills')"))
-    ok(st.get('u1-o1', {}).get('best') == 4 and st['u1-o1']['total'] == 4, 'result saved in harthi namespace')
+    ok(st.get('u6-o1', {}).get('best') == 4 and st['u6-o1']['total'] == 4, 'result saved in harthi namespace')
     pg.click('#drfb button:has-text("أعد التمرين")'); pg.wait_for_timeout(200)
     ok(pg.locator('#drfb').count() == 0 and pg.locator('.ordrow button').count() == 8, 'retry reshuffles and reopens')
     pg.click('main button:has-text("تحقق")'); pg.wait_for_timeout(200)
     fb = pg.inner_text('#drfb'); ok('الترتيب الصحيح كما في المذكرة' in fb, 'wrong order shows correct sequence')
     st = json.loads(pg.evaluate(f"localStorage.getItem('{NS}drills')"))
-    ok(st['u1-o1']['best'] == 4 and st['u1-o1']['n'] == 2, 'best kept, attempts counted')
+    ok(st['u6-o1']['best'] == 4 and st['u6-o1']['n'] == 2, 'best kept, attempts counted')
     # التوصيل
     pg.goto(B + '#b/harthi/unit-u1-match'); pg.wait_for_timeout(300)
     ok(pg.locator('main button:has-text("تحقق")').is_disabled(), 'check disabled before all picks')
@@ -69,9 +69,9 @@ with sync_playwright() as p:
     ok('unit-u5-maps' in pg.url and 'ماسلو' in pg.inner_text('main'), 'map link opens Maslow topic')
     # المقرر كاملًا
     pg.goto(B + '#b/harthi/unit-all-match'); pg.wait_for_timeout(300)
-    ok(pg.locator('#drsel option').count() == 17 and 'الوحدة الأولى — ' in pg.locator('#drsel option').first.inner_text(), 'all-scope match list (17) with unit names')
+    ok(pg.locator('#drsel option').count() == 18 and 'الوحدة الأولى — ' in pg.locator('#drsel option').first.inner_text(), 'all-scope match list (18) with unit names')
     pg.goto(B + '#b/harthi/unit-all-order'); pg.wait_for_timeout(300)
-    ok(pg.locator('#drsel option').count() == 9, 'all-scope order list (9)')
+    ok(pg.locator('#drsel option').count() == 8, 'all-scope order list (8)')
     # لوحة التقدم
     pg.goto(B + '#b/harthi/course'); pg.wait_for_timeout(300)
     d = pg.inner_text('.dash'); ok('تمارين الترتيب والتوصيل' in d and 'حللت ثلاثة' not in d and ('حللت ٣ تمارين من ٢٦' in d), 'dashboard drill line: ' + d.split('تمارين الترتيب والتوصيل')[-1][:80])
@@ -89,7 +89,7 @@ with sync_playwright() as p:
     btn = pg.locator('main button:has-text("مسح تقدمي")')
     btn.first.click(); pg.wait_for_timeout(150); pg.click('main button:has-text("نعم، امسح التقدم")'); pg.wait_for_timeout(300)
     ok(pg.evaluate(f"localStorage.getItem('{NS}drills')") is None, 'reset clears drills')
-    pg.goto(B + '#b/harthi/unit-u1-order'); pg.wait_for_timeout(300)
+    pg.goto(B + '#b/harthi/unit-u6-order'); pg.wait_for_timeout(300)
     ok(pg.locator('#drfb').count() == 0, 'reset clears checked state in memory')
     # الجوال
     m = br.new_page(viewport={'width': 375, 'height': 760})
