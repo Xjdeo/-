@@ -449,28 +449,41 @@ const ready = () => LIB.books.filter(b => b.status === 'ready');
 const byA = (x, tag) => x.anon ? ` (${esc(x.author)})` : `لـ${tag ? `<${tag}>${esc(x.author)}</${tag}>` : esc(x.author)}`;
 /* فرع الشعار زخرفة في الصفحة الرئيسية */
 const WL_BRANCH = '<svg class="wl-branch" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M7 27 C7 20 16 20 16 16 S25 12 25 5"/><circle cx="7" cy="27" r="3" fill="currentColor" stroke="none"/><circle cx="16" cy="16" r="2.6" fill="currentColor" fill-opacity=".45" stroke="none"/><circle cx="25" cy="5" r="3" fill="var(--paper)"/></svg>';
+/* المذكرات المقررة أولًا، ثم الملخصات والفصول والمقالات: تقسيم واحد لصفحتي الواجهة والكتب */
+const isMemo = b => /^مذكرة/.test(b.kind || '');
+const bookGroups = list => [['مذكرات مقررة', list.filter(isMemo)], ['ملخصات وفصول ومقالات', list.filter(b => !isMemo(b))]].filter(([, l]) => l.length);
+/* تابع من حيث توقفت: بطاقة مختصرة لآخر كتاب فتحه الطالب، إن كان جاهزًا */
+function resumeCard() {
+  const lastId = G.get('lastBook', null), b = lastId && ready().find(x => x.id === lastId);
+  if (!b) return '';
+  const p = bookProgress(b), go = p.last ? `M.go('#b/${b.id}/unit-${p.last.unit}-${p.last.tab}')` : `M.openBook('${b.id}')`;
+  return `<div class="lib-resume" role="group" aria-label="تابع من حيث توقفت">${bookMark(b)}
+    <p><span>آخر كتاب فتحته</span><strong>${esc(b.title)}</strong><span>${b.anon ? '' : esc(b.author) + '، '}${p.answered ? `أجبت عن ${AR(Math.min(p.answered, b.questions))} من ${AR(b.questions)}` : 'لم تبدأ أسئلته بعد'}</span></p>
+    <button class="primary" onclick="${go}">أكمل</button></div>`;
+}
+/* ما في كل كتاب، بمجموعات الأنشطة نفسها وأيقوناتها (GROUPS وTABS) */
+const WL_ACTS = {
+  maps: 'فروع كل محور وشرحها وصفحاتها', compare: 'جداول تفرّق بين المتقارب', figures: 'في الكتب التي تذكر أعلامًا', summary: 'مختصر كل وحدة، قابل للطباعة',
+  practice: 'اختيار من متعدد مع تعليل كل إجابة', order: 'خطوات ومراحل ترتبها بنفسك', match: 'تصل كل عنصر بما يقابله',
+  exam: 'محاكاة موقوتة لوحدة أو لعدة وحدات', due: 'أسئلة يحين وقت مراجعتها'
+};
 function welcomeView() {
   const skip = G.get('skipWelcome', false);
-  $('#main').innerHTML = `<section class="welcome">
-  <header class="wl-hero">
+  const card = b => { const p = bookProgress(b), n = Math.min(p.answered, b.questions);
+    return `<li><button class="wl-book" style="${b.tone ? `--tone:${b.tone}` : ''}" onclick="M.openBook('${b.id}')">${bookMark(b)}
+    <span class="wl-info"><span class="wl-title">${esc(b.title)}</span>${/غير مذكور/.test(b.author || '') ? '' : `<span class="wl-author">${esc(b.author)}</span>`}
+    <span class="wl-facts">${unitsN(b.units)}، ${countQ(b.questions)}</span>${n ? `<span class="wl-done"><span class="bar b1" aria-hidden="true"><span style="width:${pct(n, b.questions)}%"></span></span><span>أجبت عن ${AR(n)} من ${AR(b.questions)}</span></span>` : ''}</span></button></li>`; };
+  const act = (id, label, icon) => `<li><span class="wl-ic">${ic(icon)}</span><span><strong>${label}</strong><span>${WL_ACTS[id]}</span></span></li>`;
+  $('#main').innerHTML = `<section class="welcome wl-page">
+  <div class="wl-hero">
     <span class="wl-deco" aria-hidden="true">${WL_BRANCH}</span>
-    <div class="wl-eyebrow">${WL_BRANCH}مسار · ${esc(LIB.site.subtitle)}</div>
     <h1>مرحبًا بك في مسار</h1>
     <p class="wl-lead">رفيقك لمذاكرة مقررات الفصل. لكل كتاب أنشطته المبنية على نصه وحده.</p>
-  </header>
-  <h2 class="wl-books-h">الكتب الجاهزة</h2>
-  <ul class="wl-books" aria-label="الكتب الجاهزة للمذاكرة">${ready().map(b => `<li><button class="wl-book" onclick="M.openBook('${b.id}')">
-    <span class="wl-mark" aria-hidden="true">${esc(b.mark || b.title.slice(0, 1))}</span>
-    <span class="wl-info"><span class="wl-title">${esc(b.title)}</span><span class="wl-author">${esc(b.author)}</span>
-    <span class="wl-facts">${AR(b.units)} وحدات، ${countQ(b.questions)}</span></span>
-    <span class="wl-badge">جاهز</span></button></li>`).join('')}</ul>
-  <h2 class="wl-books-h">ماذا تجد في كل كتاب</h2>
-  <ul class="wl-features">
-    <li><strong>خرائط مفاهيم</strong><span>تفتح فروع كل محور لتقرأ العلاقة والشرح</span></li>
-    <li><strong>تدريب موضوعي</strong><span>أسئلة اختيار من متعدد، مع تعليل كل إجابة</span></li>
-    <li><strong>محاكاة اختبار</strong><span>موقوتة لكل وحدة، وشاملة للوحدات التي تختارها</span></li>
-    <li><strong>أعلام ونظريات</strong><span>وخلاصات قابلة للطباعة</span></li>
-  </ul>
+    ${resumeCard()}
+  </div>
+  ${bookGroups(ready()).map(([title, list]) => `<h2 class="lib-group-h">${title}</h2><ul class="wl-books" aria-label="${title}">${list.map(card).join('')}</ul>`).join('')}
+  <h2 class="lib-group-h">ماذا تجد في كل كتاب</h2>
+  <div class="wl-groups">${GROUPS.map(g => `<section class="wl-group"><h3>${g.label}</h3><ul>${g.ids.map(id => { const t = TABS.find(x => x[0] === id); return act(id, id === 'summary' ? 'خلاصة الوحدة' : t[1], t[2]); }).join('')}${g.ids.includes('exam') ? act('due', 'مراجعة اليوم', 'retry') : ''}</ul></section>`).join('')}</div>
   <div class="wl-note"><h2>الموقع مساعد للمذاكرة</h2><p>لا يغني عن الكتب المقررة ولا عن توجيهات أساتذة المقررات. الأسئلة صياغات تعليمية مقترحة، والمحاكاة للتدريب وليست نموذجًا رسميًّا للاختبار.</p></div>
   <label class="wl-skip"><input type="checkbox" ${skip ? 'checked' : ''} onchange="M.setSkip(this.checked)">تجاوز هذه الصفحة في الزيارات القادمة، وافتح قائمة الكتب مباشرة</label>
   <p class="small wl-hint">يمكنك العودة إليها من زر «عن الموقع» أعلى صفحة الكتب. يُحفظ اختيار التجاوز في هذا المتصفح.</p>
@@ -504,17 +517,8 @@ function libraryView() {
     </div></li>`;
   };
   const notReady = R.notReady && BOOKS[R.notReady];
-  // تابع من حيث توقفت: بطاقة مختصرة لآخر كتاب فتحه الطالب، إن كان جاهزًا
-  const resumeBook = lastId && LIB.books.find(b => b.id === lastId && b.status === 'ready');
-  const rp = resumeBook ? bookProgress(resumeBook) : null;
-  const rGo = resumeBook ? (rp.last ? `M.go('#b/${resumeBook.id}/unit-${rp.last.unit}-${rp.last.tab}')` : `M.openBook('${resumeBook.id}')`) : '';
-  const resumeHtml = resumeBook ? `<div class="lib-resume" role="group" aria-label="تابع من حيث توقفت">${bookMark(resumeBook)}
-    <p><span>آخر كتاب فتحته</span><strong>${esc(resumeBook.title)}</strong><span>${resumeBook.anon ? '' : esc(resumeBook.author) + '، '}${rp.answered ? `أجبت عن ${AR(Math.min(rp.answered, resumeBook.questions))} من ${AR(resumeBook.questions)}` : 'لم تبدأ أسئلته بعد'}</span></p>
-    <button class="primary" onclick="${rGo}">أكمل</button></div>` : '';
-  // تجميع: المذكرات المقررة أولًا، ثم الملخصات والفصول والمقالات
-  const isMemo = b => /^مذكرة/.test(b.kind || '');
-  const groupsHtml = [['مذكرات مقررة', LIB.books.filter(isMemo)], ['ملخصات وفصول ومقالات', LIB.books.filter(b => !isMemo(b))]]
-    .filter(([, list]) => list.length)
+  const resumeHtml = resumeCard();
+  const groupsHtml = bookGroups(LIB.books)
     .map(([title, list]) => `<h2 class="lib-group-h">${title}</h2><ol class="books" aria-label="${title}">${list.map(card).join('')}</ol>`).join('');
   $('#main').innerHTML = `<section class="course-hero library-hero">
     <h1>اختر الكتاب الذي تذاكره</h1>

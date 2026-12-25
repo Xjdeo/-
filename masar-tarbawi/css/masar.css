@@ -1236,73 +1236,56 @@ body.in-book .lib-only{display:none!important}
 @media (max-width:380px){.tabbar button{font-size:.66rem;white-space:nowrap;padding-inline:0}}
 .course-hero .course-meta{font-size:.92rem;color:rgba(249,247,241,.78);margin:10px 0 0}
 
-/* ---------- الصفحة الرئيسية: بطاقات الكتب الجاهزة، وشارة الحالة، وفرع الشعار ---------- */
-.wl-branch{width:20px;height:20px;color:var(--brass);vertical-align:-4px;margin-inline-end:6px}
-.wl-books-h{font-size:1.1rem;margin:26px 0 12px;color:var(--navy)}
-.wl-books{list-style:none;margin:0 0 22px;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
-.wl-book{width:100%;display:flex;align-items:center;gap:12px;text-align:start;padding:14px;background:var(--sunken);border:1px solid var(--line);border-radius:12px;color:var(--ink)}
-.wl-book:hover:not(:disabled){border-color:var(--brass);background:var(--surface)}
-.wl-mark{width:42px;height:42px;flex:none;border-radius:10px;background:var(--navy);color:var(--ivory);display:grid;place-items:center;font-family:var(--head);font-size:1.25rem;font-weight:700}
-.wl-info{display:flex;flex-direction:column;min-width:0;flex:1}
-.wl-title{font-weight:700;color:var(--navy);line-height:1.5}
-.wl-author{font-size:.88rem;color:var(--muted);line-height:1.5}
-.wl-facts{font-size:.8rem;color:var(--muted)}
-.wl-badge{flex:none;font-size:.78rem;font-weight:700;color:var(--good);background:var(--good-bg);border-radius:99px;padding:.2em .7em;align-self:flex-start}
-
-/* الصفحة الرئيسية: عنوان أقصر، ومزايا بعناوين قصيرة */
+/* ---------- صفحة الواجهة: لوحة مختصرة، وكتب بألوانها، والأنشطة بمجموعاتها ---------- */
 .welcome h1{font-size:clamp(1.9rem,5.5vw,2.8rem)}
 .wl-lead{font-size:1.05rem;color:var(--muted);margin:.6em 0 0}
-.wl-features{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
-.wl-features li{display:flex;flex-direction:column;gap:4px;background:var(--sunken);border:1px solid var(--line);border-inline-start:3px solid var(--brass);border-radius:10px;padding:12px 14px}
-.wl-features strong{color:var(--navy)}
-.wl-features span{font-size:.9rem;color:var(--muted);line-height:1.6}
-.wl-skip{margin-top:18px}
-.wl-hint{margin-top:8px}
-
-/* رأس كحلي للصفحة الرئيسية مع زخرفة الفرع، على غرار صفحة المقرر */
-.wl-hero{position:relative;overflow:hidden;background:var(--navy);color:var(--ivory);margin:-40px -40px 0;padding:40px 40px 34px;border-radius:10px 10px 0 0}
-.wl-hero h1{color:var(--ivory)}
-.wl-hero h1:after{background:linear-gradient(to left,var(--brass-soft),transparent)}
-.wl-hero .wl-eyebrow{color:var(--brass-soft)}
-.wl-hero .wl-eyebrow .wl-branch{color:var(--brass-soft)}
-.wl-hero .wl-lead{color:rgba(249,247,241,.86)}
-.wl-deco{position:absolute;inset-inline-end:-30px;top:-40px;pointer-events:none}
-.wl-deco svg{width:300px;height:300px;color:var(--brass-soft);opacity:.14}
+.wl-page{background:none;border:0;box-shadow:none;padding:0;margin-top:4px}
+.wl-hero{position:relative;overflow:hidden;background:var(--navy);color:var(--ivory);border-radius:10px;padding:22px 24px;margin-bottom:22px;box-shadow:inset 0 0 0 1px rgba(217,180,122,.28),0 3px 12px rgba(27,42,74,.14)}
 .wl-hero>*:not(.wl-deco){position:relative}
-@media (max-width:640px){
-  .wl-hero{margin:-24px -18px 0;padding:28px 18px 24px}
-  .wl-deco svg{width:180px;height:180px}
-}
-:root[data-night-mode="true"] .wl-hero{background:#101A33;color:#E9E1D6}
-:root[data-night-mode="true"] .wl-hero h1{color:#F4EBDD}
-:root[data-night-mode="true"] .wl-hero .wl-eyebrow,
-:root[data-night-mode="true"] .wl-hero .wl-eyebrow .wl-branch{color:#E0BA73}
+main .wl-hero h1{font-size:clamp(1.55rem,3.8vw,2.2rem);line-height:1.45;margin:0;color:var(--ivory)}
+.wl-hero h1:after{display:none}
+.wl-hero .wl-lead{color:rgba(249,247,241,.86);font-size:1rem;line-height:1.7;margin:6px 0 0}
+.wl-hero .bk-mark{box-shadow:0 0 0 1.5px var(--brass-soft)}
+.wl-hero .lib-resume .primary{background:var(--brass-soft);color:#1B2A4A;border-color:var(--brass-soft);padding-inline:1.5em}
+.wl-deco{position:absolute;inset-inline-end:-10px;top:-30px;pointer-events:none}
+.wl-deco svg{width:190px;height:190px;color:var(--brass-soft);opacity:.14}
+.wl-books{list-style:none;margin:0 0 24px;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px}
+.wl-books li{display:flex}
+.wl-book{width:100%;display:flex;align-items:flex-start;gap:12px;text-align:start;padding:14px;background:var(--surface);border:1px solid var(--line);border-inline-start:6px solid var(--tone,var(--brass));border-radius:var(--r-m);color:var(--ink)}
+.wl-book:hover:not(:disabled){background:color-mix(in srgb,var(--tone,var(--brass)) 6%,var(--surface));border-color:var(--tone,var(--brass))}
+.wl-info{display:flex;flex-direction:column;gap:1px;min-width:0;flex:1}
+.wl-title{font-family:var(--head);font-size:1.18rem;font-weight:700;line-height:1.5;color:var(--navy)}
+.wl-author{font-size:.98rem;font-weight:600;line-height:1.55;color:color-mix(in srgb,var(--tone,var(--brass-ink)) 88%,#000)}
+.wl-facts{font-size:.9rem;font-weight:500;color:#3F4652}
+.wl-done{display:grid;gap:4px;margin-top:8px;font-size:.88rem;font-weight:500;color:var(--muted)}
+.wl-done .bar{display:block;height:6px}
+.wl-done .bar>span{display:block}
+.wl-groups{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:start}
+.wl-group{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-m);padding:14px 16px}
+.wl-group h3{margin:0 0 10px;padding-bottom:8px;border-bottom:1px solid var(--line);font-size:1.12rem;color:var(--navy)}
+.wl-group ul{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.wl-group li{display:flex;gap:10px;align-items:flex-start}
+.wl-group li>span:last-child{display:grid;line-height:1.55;min-width:0}
+.wl-group li strong{font-size:.98rem;color:var(--ink)}
+.wl-group li strong+span{font-size:.9rem;color:var(--muted)}
+.wl-ic{flex:none;width:34px;height:34px;border-radius:9px;display:grid;place-items:center;background:var(--sunken);color:var(--brass-ink)}
+.wl-ic svg{width:19px;height:19px;margin:0}
+.wl-note{background:var(--hint-bg);border:1px solid var(--line);border-inline-start:4px solid var(--brass);border-inline-end:1px solid var(--line);border-radius:var(--r-m);padding:14px 18px}
+.wl-note h2,.wl-note p{color:var(--hint-ink)}
+.wl-skip{border-top:1px dashed var(--line);padding-top:16px;margin-top:22px;color:var(--muted);font-size:.95rem;justify-content:flex-start}
+.wl-hint{color:var(--muted);margin-top:8px;text-align:start}
+@media (max-width:900px){.wl-groups{grid-template-columns:minmax(0,1fr)}.wl-group ul{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}}
+@media (max-width:640px){.wl-page{padding:0}.wl-hero{padding:18px 16px}.wl-deco svg{width:150px;height:150px}.wl-books{grid-template-columns:minmax(0,1fr);gap:10px}}
+:root[data-night-mode="true"] .wl-page{background:none;border:0;box-shadow:none}
+:root[data-night-mode="true"] .wl-hero{background:#101A33}
+:root[data-night-mode="true"] .wl-hero h1,:root[data-night-mode="true"] .wl-title,:root[data-night-mode="true"] .wl-group h3{color:#F4EBDD}
 :root[data-night-mode="true"] .wl-hero .wl-lead{color:rgba(233,225,214,.86)}
-
-/* أقسام ما تحت الكتب: كل قسم بخلفية وتعامل مختلف ليبقى التباين بينها واضحًا */
-/* المزايا: بطاقات بيضاء بخط نحاسي علوي */
-.wl-features li{background:var(--surface);border:1px solid var(--line);border-top:3px solid var(--brass);border-inline-start:1px solid var(--line);box-shadow:0 1px 2px rgba(30,37,48,.04)}
-.wl-features strong{color:var(--navy);font-size:1.02rem}
-/* الملاحظة: لوح دافئ بلون التلميح، بخط نحاسي على الطرف */
-.wl-note{background:var(--hint-bg);border:1px solid var(--line);border-inline-end:4px solid var(--brass);border-radius:10px;padding:18px 22px}
-.wl-note h2{color:var(--hint-ink)}
-.wl-note p{color:var(--hint-ink)}
-/* مفتاح التجاوز: بلا خلفية، فاصل منقط فوقه، نص هادئ */
-.wl-skip{background:transparent;border-top:1px dashed var(--line);padding-top:16px;margin-top:26px;color:var(--muted);font-size:.95rem}
-.wl-hint{color:var(--muted)}
-:root[data-night-mode="true"] .wl-features li{background:var(--surface);border-color:var(--line);border-top-color:var(--brass)}
-:root[data-night-mode="true"] .wl-features strong{color:var(--ink)}
-:root[data-night-mode="true"] .wl-note{background:var(--hint-bg);border-color:var(--line);border-inline-end-color:var(--brass)}
-:root[data-night-mode="true"] .wl-note h2,:root[data-night-mode="true"] .wl-note p{color:var(--hint-ink)}
-:root[data-night-mode="true"] .wl-skip{border-top-color:var(--line);color:var(--muted)}
-
-/* وضوح نصوص بطاقات الكتب الجاهزة: أغمق وأكبر قليلًا */
-.wl-title{font-size:1.08rem;color:var(--navy);font-weight:700}
-.wl-author{font-size:.95rem;color:var(--brass-ink);font-weight:600}
-.wl-facts{font-size:.9rem;color:#3F4652;font-weight:500}
-:root[data-night-mode="true"] .wl-title{color:#F4EBDD}
-:root[data-night-mode="true"] .wl-author{color:#E0BA73}
+:root[data-night-mode="true"] .wl-book{border-inline-start-color:color-mix(in srgb,var(--tone,var(--brass)) 65%,#F4EBDD)}
+:root[data-night-mode="true"] .wl-author{color:color-mix(in srgb,var(--tone,var(--brass)) 40%,#F4EBDD)}
 :root[data-night-mode="true"] .wl-facts{color:#D8D0C2}
+:root[data-night-mode="true"] .wl-ic{color:#E0BA73}
+:root[data-night-mode="true"] .wl-note{background:var(--hint-bg);border-color:var(--line);border-inline-start-color:var(--brass)}
+:root[data-night-mode="true"] .wl-note h2,:root[data-night-mode="true"] .wl-note p{color:var(--hint-ink)}
 
 /* قائمة الكتب: بطاقات مضغوطة في شبكة، وشريط نحاسي واحد، وزر أساسي واحد */
 .books{grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:14px}
