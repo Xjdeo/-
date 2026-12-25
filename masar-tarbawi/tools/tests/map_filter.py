@@ -42,7 +42,7 @@ with sync_playwright() as p:
     pg.select_option('#scopeSel', 'u3'); pg.wait_for_timeout(300)
     n3q = pg.evaluate("MASAR.questions.filter(q=>q.unit==='u3').length")
     ok(pg.locator('select[aria-label="الوحدة"]').count() == 0 and ('%s' % ['٠','١','٢','٣','٤','٥','٦','٧','٨','٩'][n3q]) in pg.locator('p.small[aria-live]').first.inner_text(), 'bank filtered to unit 3 via the shared bar')
-    ok(pg.evaluate("document.activeElement.id") == 'scopeSel', 'focus stays on the scope bar after choosing')
+    ok(pg.evaluate("document.activeElement.id") == 'scopeBtn', 'focus stays on the scope bar after choosing')
     pg.goto(B + '#b/harthi/unit-u6-maps'); pg.go_back(); pg.wait_for_timeout(300)
     ok(pg.locator('#scopeSel').input_value() == 'u3', 'visiting a unit page and coming back keeps the bank filter')
     pg.goto(B + '#b/harthi/figures'); pg.wait_for_timeout(300)

@@ -67,6 +67,19 @@ const countMin = nForm('دقيقة واحدة', 'دقيقتان', 'دقائق', 
 const countQo = n => n === 2 ? 'سؤالين' : countQ(n);   // صيغة المجرور والمنصوب
 const firstNum = s => { const m = String(s).replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)).match(/\d+/); return m ? +m[0] : null; };
 
+/* رقم الوحدة في دائرة بدرجة من لون الكتاب (tone): الأولى أغمق والأخيرة أفتح، ولا تنزل درجة عن تباين ٤٫٦ مع الرقم الأبيض */
+const hexRgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
+const lum = c => { const [r, g, b] = c.map(v => { v /= 255; return v <= .03928 ? v / 12.92 : Math.pow((v + .055) / 1.055, 2.4); }); return .2126 * r + .7152 * g + .0722 * b; };
+const mixTo = (c, to, k) => c.map((v, i) => Math.round(v + (to[i] - v) * k));
+function unitTone(u) {
+  const base = hexRgb((BOOK && BOOK.tone) || '#1B2A4A');
+  if (u.isAll) return `rgb(${mixTo(base, [0, 0, 0], .45).join(',')})`;
+  let top = 0; while (top < .5 && 1.05 / (lum(mixTo(base, [255, 255, 255], top + .02)) + .05) >= 4.6) top += .02;
+  const k = UNITS.length > 1 ? UNITS.indexOf(u) / (UNITS.length - 1) : .5, v = -.42 + k * (.42 + top);   // من ‎-٠٫٤٢ (نحو الأسود) إلى أفتح درجة مقروءة
+  return `rgb(${(v < 0 ? mixTo(base, [0, 0, 0], -v) : mixTo(base, [255, 255, 255], v)).join(',')})`;
+}
+const uNum = u => `<span class="un" style="--u:${unitTone(u)}" aria-hidden="true">${AR(u.number)}</span>`;
+
 /* ---------- التخزين ---------- */
 const NS_G = 'masar-tarbawi:v1:';                 // الإعدادات العامة، وهي أيضًا مساحة كتاب النسخة الأولى حفاظًا على تقدمه
 const GLOBAL_KEYS = ['night', 'skipWelcome', 'lastBook'];
@@ -130,17 +143,23 @@ function applyBrief(units, B) {
     u.topics.forEach((t, i) => { if (b.t && b.t[i]) t.brief = b.t[i]; });
     if (b.tables) u.briefTables = b.tables; });
 }
+/* سلّم المراحل (books/<id>/data/ladders.js، اختياري): يظهر في الخلاصة وحدها، ولا يوضع إلا حيث رسم المصدر التدرج أو نص على التتابع */
+function applyLadders(units, L) {
+  if (!L) return;
+  units.forEach(u => (L[u.id] || []).forEach(x => { const t = u.topics[x.t]; if (t) (t.ladders = t.ladders || []).push(x); }));
+}
 function loadBook(id) {
   if (DATA[id]) return Promise.resolve(DATA[id]);
   if (loading[id]) return loading[id];
   const b = BOOKS[id];
-  ['course', 'units', 'questions', 'categories', 'auditNotes', 'memoRefs', 'bankVersion', 'exercises', 'kinds', 'brief'].forEach(k => { delete MASAR[k]; });
+  ['course', 'units', 'questions', 'categories', 'auditNotes', 'memoRefs', 'bankVersion', 'exercises', 'kinds', 'brief', 'ladders'].forEach(k => { delete MASAR[k]; });
   loading[id] = loadScript(b.dir + 'data/all.js')   // ملفات بيانات الكتاب مجموعة بـ tools/bundle.py
     .then(() => {
       DATA[id] = { course: MASAR.course, units: MASAR.units, questions: MASAR.questions, categories: MASAR.categories,
         auditNotes: MASAR.auditNotes || [], memoRefs: MASAR.memoRefs || [], bankVersion: MASAR.bankVersion || 1, exercises: (b.exercises && MASAR.exercises) || [] };
       applyKinds(MASAR.units, MASAR.kinds || {});
       applyBrief(MASAR.units, b.brief && MASAR.brief);
+      applyLadders(MASAR.units, MASAR.ladders);
       return DATA[id];
     })
     .catch(e => { delete loading[id]; throw e; });
@@ -219,7 +238,7 @@ window.addEventListener('storage', ev => {
   if (JSON.stringify(fresh) === JSON.stringify(answers)) return;
   answers = fresh;
   const a = document.activeElement;
-  if (!a || !/INPUT|SELECT|TEXTAREA/.test(a.tagName)) rerender();
+  if (!a || !(/INPUT|SELECT|TEXTAREA/.test(a.tagName) || a.closest('.lb-wrap'))) rerender();
 });
 
 /* ---------- الإحصاءات ---------- */
@@ -282,7 +301,7 @@ function go(hash) {
   location.hash = hash;
 }
 let scopeFocus = false;                             // بعد اختيار وحدة من الشريط يبقى التركيز عليه (لوحة المفاتيح)
-window.addEventListener('hashchange', () => { actsOpen = false; render(true); if (scopeFocus) { scopeFocus = false; drFocus('#scopeSel'); return; } const m = document.getElementById('main'); if (m) m.focus({ preventScroll: true }); });
+window.addEventListener('hashchange', () => { actsOpen = false; render(true); if (scopeFocus) { scopeFocus = false; focusScope(); return; } const m = document.getElementById('main'); if (m) m.focus({ preventScroll: true }); });
 
 const TABS = [
   ['home', 'نظرة على الوحدة', 'home'], ['practice', 'التدريب الموضوعي', 'practice'],
@@ -329,7 +348,7 @@ document.addEventListener('change', e => {
 }, true);
 function scopeBar() {
   const favs = store.get('favs', []);
-  return `<div class="scopebar"><label for="scopeSel">الوحدة</label><select id="scopeSel" onchange="M.setScope(this.value)"><option value="all" ${UF === 'all' ? 'selected' : ''}>كل الوحدات</option>${pinnedUnits().map(x => `<option value="${x.id}" ${UF === x.id ? 'selected' : ''}>${favs.includes(x.id) ? '★ ' : ''}${esc(x.name)}: ${esc(x.title)}</option>`).join('')}</select>${UF !== 'all' ? `<button type="button" class="pin-btn" aria-pressed="${favs.includes(UF)}" onclick="M.togglePin()"><span aria-hidden="true">${favs.includes(UF) ? '★' : '☆'}</span> <span class="pin-t">ثبّت الوحدة</span></button><span class="small">${({ bank: 'تُعرض أسئلة هذه الوحدة وحدها', figures: 'تُعرض أعلام هذه الوحدة ونظرياتها وحدها', mock: 'يُبنى الاختبار على أسئلة هذه الوحدة وحدها' })[R.mode] || 'تُعرض أنشطة هذه الوحدة وحدها'}</span>` : ''}</div>`;
+  return `<div class="scopebar"><label for="scopeBtn">الوحدة</label><select id="scopeSel" onchange="M.setScope(this.value)"><option value="all" data-l="كل الوحدات" data-n="الكل" data-c="${unitTone(ALL)}" ${UF === 'all' ? 'selected' : ''}>كل الوحدات</option>${pinnedUnits().map(x => `<option value="${x.id}" data-l="${esc(x.title)}" data-n="${AR(x.number)}" data-c="${unitTone(x)}"${favs.includes(x.id) ? ' data-pin="1"' : ''} ${UF === x.id ? 'selected' : ''}>${favs.includes(x.id) ? '★ ' : ''}${esc(x.name)}: ${esc(x.title)}</option>`).join('')}</select>${UF !== 'all' ? `<button type="button" class="pin-btn" aria-pressed="${favs.includes(UF)}" onclick="M.togglePin()"><span aria-hidden="true">${favs.includes(UF) ? '★' : '☆'}</span> <span class="pin-t">ثبّت الوحدة</span></button><span class="small">${({ bank: 'تُعرض أسئلة هذه الوحدة وحدها', figures: 'تُعرض أعلام هذه الوحدة ونظرياتها وحدها', mock: 'يُبنى الاختبار على أسئلة هذه الوحدة وحدها' })[R.mode] || 'تُعرض أنشطة هذه الوحدة وحدها'}</span>` : ''}</div>`;
 }                               // قائمة الأنشطة المطوية على الجوال
 const tabsFor = u => TABS.filter(t => t[0] === 'figures' ? u.figures.length : t[0] === 'order' || t[0] === 'match' ? exOf(u.id, t[0]).length : true);
 
@@ -509,7 +528,7 @@ function libraryView() {
 }
 function aboutView() {
   const cov = UNITS.map(u => { const n = unitQs(u.id).length; const covered = new Set(unitQs(u.id).map(q => q.topic)).size;
-    return `<tr><td><strong>${u.name}</strong><br><span class="small">${esc(u.title)}</span></td><td>${pagesOf(u)}</td><td>${AR(u.topics.length)}</td><td>${AR(covered)} من ${AR(u.topics.length)}</td><td>${AR(n)}</td><td><span class="status-ok">${esc(C.status || 'مدقق')}</span></td></tr>`; }).join('');
+    return `<tr><td><span class="un-cell">${uNum(u)}<span><strong>${u.name}</strong><br><span class="small">${esc(u.title)}</span></span></span></td><td>${pagesOf(u)}</td><td>${AR(u.topics.length)}</td><td>${AR(covered)} من ${AR(u.topics.length)}</td><td>${AR(n)}</td><td><span class="status-ok">${esc(C.status || 'مدقق')}</span></td></tr>`; }).join('');
   $('#main').innerHTML = `<section class="welcome">
   <div class="wl-eyebrow">مسار · ${esc(C.title)}${C.code ? ' (' + esc(C.code) + ')' : ''}</div>
   <h1>عن هذا الكتاب في مسار</h1>
@@ -657,10 +676,12 @@ function unitView() {
 /* على الشاشة الضيقة يدخل اختيار الوحدة في الشريط المختصر مع النشاط والتقدم؛ وعلى الواسعة يبقى أعلى المحتوى */
 const NARROW = window.matchMedia('(max-width:900px)');
 function placeScope() {
+  const had = !!document.activeElement.closest('.scopebar');
   document.querySelectorAll('.scopebar').forEach(e => e.remove());
   if (R.mode !== 'unit') return;
   if (NARROW.matches) $('#nav').insertAdjacentHTML('afterend', scopeBar());
   else $('#main').insertAdjacentHTML('afterbegin', scopeBar());
+  if (had) focusScope();
 }
 NARROW.addEventListener('change', () => { if (R && R.mode === 'unit') placeScope(); });
 function unitHome(u) {
@@ -670,7 +691,7 @@ function unitHome(u) {
   const status = !s.answered ? `لم تبدأ بعد. أمامك ${AR(n)} أسئلة في هذه الوحدة.`
     : `أجبت عن ${AR(s.answered)} من ${AR(n)}، منها ${AR(s.correct)} صحيحة${s.wrong ? ' و' + AR(s.wrong) + ' خاطئة' : ''}.`;
   const ex = store.get('exam:' + u.id, null);
-  $('#main').innerHTML = `<section class="hero"><div class="eyebrow">${u.name} · ص ${pagesOf(u)}</div><h1>${esc(u.title)}</h1>
+  $('#main').innerHTML = `<section class="hero"><div class="eyebrow">${uNum(u)}${u.name} · ص ${pagesOf(u)}</div><h1>${esc(u.title)}</h1>
   <p>${esc(u.subject)}.</p>
   <div class="actions"><button class="primary has-ic" data-ic="play" onclick="M.startPractice('${u.id}', ${s.answered === n ? 'true' : 'false'})">${ic('play')}${label}</button><button onclick="M.go('#unit-${u.id}-exam')">الاختبار الشامل</button></div>
   <p class="resume">${status}</p></section>
@@ -714,7 +735,7 @@ function allHome() {
   <div class="actions"><button class="primary has-ic" data-ic="play" onclick="M.startPractice('all', ${s.answered === n ? 'true' : 'false'})">${ic('play')}${label}</button><button onclick="M.go('#mock')">${ex && !ex.submitted ? 'تابع الاختبار الشامل' : 'الاختبار الشامل'}</button></div>
   <p class="resume">${!s.answered ? 'لم تبدأ بعد.' : `أجبت عن ${AR(s.answered)} من ${AR(n)}، منها ${AR(s.correct)} صحيحة${s.wrong ? ' و' + AR(s.wrong) + ' خاطئة' : ''}.`} التقدم هنا هو تقدمك نفسه في الوحدات؛ السؤال الواحد يُحسب مرة واحدة أينما أجبت عنه.</p></section>
   ${actMap(u)}
-  <section class="panel"><h2>الوحدات في هذا النطاق</h2><ol style="margin:0;padding-inline-start:1.3em">${UNITS.map(x => { const st = unitStats(x.id); return `<li style="margin:.3em 0"><button class="row-link" onclick="M.openMapUnit('${x.id}')">${x.name}: ${esc(x.title)}</button> <span class="small">(${AR(x.topics.length)} محاور، ${qCountLabel(st.total)}، ص ${pagesOf(x)})</span></li>`; }).join('')}</ol>
+  <section class="panel"><h2>الوحدات في هذا النطاق</h2><ol class="un-list">${UNITS.map(x => { const st = unitStats(x.id); return `<li>${uNum(x)}<span><button class="row-link" onclick="M.openMapUnit('${x.id}')">${x.name}: ${esc(x.title)}</button> <span class="small">(${AR(x.topics.length)} محاور، ${qCountLabel(st.total)}، ص ${pagesOf(x)})</span></span></li>`; }).join('')}</ol>
    <p class="small" style="margin:10px 0 0">الضغط على اسم الوحدة يفتح خرائطها ضمن هذا النطاق المتصل، فيأخذك «المحور التالي» إلى الوحدة التي بعدها.</p></section>${foot()}`;
 }
 
@@ -751,7 +772,7 @@ function questionCard(q, opts) {
      <div class="src-row">${srcBtn(q.page)}<span class="small">المحور: ${esc(t.title)} · ص ${tPages(t)}</span></div></div>` : '';
   return `<div class="qcard" id="qcard">
    ${opts.dots || ''}
-   <div class="qmeta"><span class="badge counter">سؤال ${AR(opts.num)} من ${AR(opts.total)}</span>${opts.showUnit ? `<span class="badge ch-badge">${u.name}</span>` : ''}<span class="badge">${esc(t.title)}</span><span class="badge">${CATS[q.cat]}</span></div>
+   <div class="qmeta"><span class="badge counter">سؤال ${AR(opts.num)} من ${AR(opts.total)}</span>${opts.showUnit ? `<span class="badge ch-badge" style="--u:${unitTone(u)}">${u.name}</span>` : ''}<span class="badge">${esc(t.title)}</span><span class="badge">${CATS[q.cat]}</span></div>
    <p class="qtext" id="qtext-${q.id}">${qText(q.q)}</p>
    <div role="radiogroup" aria-labelledby="qtext-${q.id}">${optHtml}</div>
    ${revealed ? fb : `<div class="actions" style="margin-bottom:0"><button class="primary has-ic" data-ic="check" id="checkBtn" ${pick == null ? 'disabled' : ''} onclick="${opts.onCheck}">${ic('check')}تحقق من الإجابة</button>${pick == null ? '<span class="small">اختر بديلًا أولًا.</span>' : ''}</div>`}
@@ -867,7 +888,7 @@ function reviewItem(q, o) {
   const u = U[q.unit], ok = o.choice === q.correct;
   const status = o.choice == null ? (o.practice ? 'لم تُجب عنه بعد' : 'متروك (صفر)') : ok ? '✓ صحيح' : '✗ خطأ';
   return `<article class="panel review ${o.choice == null ? '' : ok ? 'r-ok' : 'r-bad'}">
-   <div class="qmeta"><span class="badge counter">${AR(o.num)}</span>${o.showUnit ? `<span class="badge ch-badge">${u.name}</span>` : ''}<span class="badge">${CATS[q.cat]}</span><span class="badge">${status}</span></div>
+   <div class="qmeta"><span class="badge counter">${AR(o.num)}</span>${o.showUnit ? `<span class="badge ch-badge" style="--u:${unitTone(u)}">${u.name}</span>` : ''}<span class="badge">${CATS[q.cat]}</span><span class="badge">${status}</span></div>
    <p class="qtext">${qText(q.q)}</p>
    <ul class="opts rv-opts">${q.options.map((x, i) => `<li class="${i === q.correct ? 'ok' : i === o.choice ? 'bad' : ''}"><span class="rv-mark" aria-hidden="true">${i === q.correct ? '✓' : i === o.choice ? '✗' : ''}</span>${LETTERS[i]}. ${esc(x)}${i === q.correct ? ' <strong>(الصحيحة)</strong>' : ''}${i === o.choice && !ok ? ' <strong>(اختيارك)</strong>' : ''}</li>`).join('')}</ul>
    <p><strong>التعليل:</strong> ${esc(q.why)}</p><p class="why-near"><strong>لماذا ليس «${esc(q.options[q.near])}»؟</strong> ${esc(q.nearWhy)}</p>
@@ -943,6 +964,8 @@ function drillsView(u) {
   }
   $('#main').innerHTML = h + '</section>' + foot();
 }
+/* زر قائمة الوحدات يُبنى بعد الرسم مباشرة، فيُؤجَّل التركيز إليه */
+function focusScope() { setTimeout(() => drFocus('#scopeBtn'), 0); }
 function drFocus(sel) { const el = document.querySelector(sel); if (el) el.focus(); }
 
 /* ---------- الاختبارات ---------- */
@@ -997,7 +1020,7 @@ function examRunning(e) {
   timerHandle = setInterval(() => { const el = document.getElementById('timer'); if (!el) return; const left = e.end - Date.now(); el.querySelector('span').textContent = fmtTime(left); el.classList.toggle('low', left < 60000); if (left <= 0) { clearInterval(timerHandle); timerHandle = null; finishExam(store.get('exam:' + e.scope), true); rerender(); } }, 1000);
   return `<div class="timerbar"><span class="timer ${e.end - Date.now() < 60000 ? 'low' : ''}" id="timer" role="timer" aria-label="الوقت المتبقي">${ic('exam', '')}<span>${fmtTime(e.end - Date.now())}</span></span><span class="small">أجبت عن ${AR(answered)} من ${AR(n)}</span><button class="primary" onclick="M.examConfirm('${e.scope}',true)">سلّم الاختبار</button></div>
   ${conf}
-  <div class="qcard mock-q"><div class="qmeta"><span class="badge counter">سؤال ${AR(e.cur + 1)} من ${AR(n)}</span>${e.scope === 'all' ? `<span class="badge ch-badge">${U[q.unit].name}</span>` : ''}</div>
+  <div class="qcard mock-q"><div class="qmeta"><span class="badge counter">سؤال ${AR(e.cur + 1)} من ${AR(n)}</span>${e.scope === 'all' ? `<span class="badge ch-badge" style="--u:${unitTone(U[q.unit])}">${U[q.unit].name}</span>` : ''}</div>
    <p class="qtext" id="exq">${qText(q.q)}</p><div role="radiogroup" aria-labelledby="exq">${opt}</div>
    ${e.ans[q.id] != null ? `<button class="sourcebtn" style="margin-top:6px" onclick="M.examClear('${e.scope}')">امسح إجابتي</button>` : ''}</div>
   <div class="actions nav-row"><button class="has-ic" data-ic="prev" ${e.cur === 0 ? 'disabled' : ''} onclick="M.examGo('${e.scope}',${e.cur - 1})">${ic('prev')}السابق</button><button class="has-ic primary" data-ic="next" ${e.cur === n - 1 ? 'disabled' : ''} onclick="M.examGo('${e.scope}',${e.cur + 1})">التالي${ic('next')}</button></div>
@@ -1125,15 +1148,39 @@ function figuresView() {
 /* ---------- الخلاصة ---------- */
 const sumNodes = t => t.brief ? t.brief.items : t.nodes;
 const sumKinds = t => t.kind ? [t.kind] : [...new Set(sumNodes(t).map(n => nKind(t, n)).filter(Boolean))];
+function ladderHtml(u, t, x, kind) {
+  const ps = [...new Set(x.steps.flatMap(s => s[4] ? [s[3], s[4]] : [s[3]]))], one = ps.length === 1, pyr = x.kind === 'pyramid';
+  const grouped = x.steps.some((s, i) => i && s[1] && s[1] === x.steps[i - 1][1]), gHead = i => grouped && (!i || x.steps[i][1] !== x.steps[i - 1][1]);   // وسم تشترك فيه درجات متتالية (قبل الدرس، أثناءه) يصير عنوانًا فوقها
+  return `<figure class="lad${pyr ? ' lad-pyr' : ''}" style="--u:${unitTone(u.isAll ? U[t.unitId] : u)}"><figcaption>${kChip(kind)}<strong>${esc(x.title)}</strong> <span class="node-page">(ص ${ps.length > 2 ? AR(Math.min(...ps)) + '–' + AR(Math.max(...ps)) : ps.map(AR).join('، ')})</span>${pyr ? `<span class="small lad-src">${DG('رسمته', 'رسمه')} ${DW()} هرمًا، والترقيم من القاعدة إلى القمة.</span>` : ''}${x.intro ? `<span class="small lad-src">${esc(x.intro)}</span>` : ''}</figcaption>
+  <ol class="ladder" role="list"${x.start ? ` start="${x.start}"` : ''}>${x.steps.map((s, i) => `<li class="lad-step${gHead(i) ? ' has-g' : ''}">${gHead(i) ? `<div class="lad-g">${esc(s[1])}</div>` : ''}<span class="lad-n">${AR(i + (x.start || 1))}</span><div class="lad-body"><strong>${esc(s[0])}</strong>${s[1] && !grouped ? ` <span class="lad-tag">${esc(s[1])}</span>` : ''}${one ? '' : ` <span class="node-page">(ص ${AR(s[3])}${s[4] ? '–' + AR(s[4]) : ''})</span>`}${s[2] ? `<p>${esc(s[2])}</p>` : ''}</div></li>`).join('')}</ol></figure>`;
+}
+/* عناصر المحور في الخلاصة؛ ويحل السلّم محل العناصر التي في rep، وما بقي من فروعها يُنسب إلى أصله */
+function sumList(u, t) {
+  const nodes = sumNodes(t), L = t.ladders || [], gone = new Set(L.flatMap(x => (x.rep || []).map(r => r[0])));
+  const at = x => x.rep ? x.rep[0][0] : x.after ? x.after[0] + .5 : -1;
+  const lad = i => L.filter(x => at(x) === i).map(x => ladderHtml(u, t, x, x.rep && !t.kind ? nKind(t, nodes[at(x)]) : null)).join('');
+  const cut = (i, s) => L.filter(x => x.cut && x.after[0] === i).reduce((v, x) => v.replace(x.cut, ''), s);
+  return lad(-1) + nodes.map((n, i) => {
+    const pi = nodes.indexOf(nParent(nodes, i)), up = gone.has(pi) ? `<span class="under-l">فرع من «${esc(nodes[pi][0])}»</span> ` : '';
+    return lad(i) + (gone.has(i) ? '' : `<div class="lvn lv${nLv(n)}">${nMark(n)}<p>${up}${kChip(nKind(t, n))}<strong>${esc(n[0])}:</strong> ${esc(cut(i, n[1]))} <span class="node-page">(ص ${nPage(n)})</span></p></div>`) + lad(i + .5);
+  }).join('');
+}
 function summaryBlocks(u, hl) {
   const tabs = u.briefTables ? u.comparisons.filter(c => u.briefTables.includes(c.id)) : u.comparisons;
   const hidden = u.comparisons.length - tabs.length;
   return `${u.note ? `<div class="note">${esc(u.note)}</div>` : ''}
-  ${u.topics.map(t => `<section class="panel${t.kind ? ' kinded' : ''}"${t.kind ? ` data-k="${t.kind}"` : ''}><div class="small khead">ص ${tPages(t)}${sumKinds(t).map(kChip).join('')}</div>${tPath(t)}<${hl}>${esc(t.title)}</${hl}><p>${esc(t.brief ? t.brief.intro : t.intro)}</p><div class="lvlist">${sumNodes(t).map(n => `<div class="lvn lv${nLv(n)}">${nMark(n)}<p>${kChip(nKind(t, n))}<strong>${esc(n[0])}:</strong> ${esc(n[1])} <span class="node-page">(ص ${nPage(n)})</span></p></div>`).join('')}</div><p class="small">مفتاح الاسترجاع: ${esc(t.brief ? t.brief.key : t.key)}</p>${srcBtn(t.from)}</section>`).join('')}
+  ${u.topics.map(t => `<section class="panel${t.kind ? ' kinded' : ''}"${t.kind ? ` data-k="${t.kind}"` : ''}><div class="small khead">ص ${tPages(t)}${sumKinds(t).map(kChip).join('')}</div>${tPath(t)}<${hl}>${esc(t.title)}</${hl}><p>${esc(t.brief ? t.brief.intro : t.intro)}</p><div class="lvlist">${sumList(u, t)}</div><p class="small">مفتاح الاسترجاع: ${esc(t.brief ? t.brief.key : t.key)}</p>${srcBtn(t.from)}</section>`).join('')}
   ${tabs.length ? `<div class="sectionhead"><${hl}>جداول المقارنة${hl === 'h3' ? ' · ' + u.name : ''}</${hl}></div>` : ''}
   ${tabs.map(c => `<h3 style="margin-top:18px">${esc(c.title)} <span class="small">(${esc(c.ref)})</span> ${kChip(c.kind)}</h3>${tableHtml(c)}${c.note ? `<p class="tbl-note">${esc(c.note)}</p>` : ''}`).join('')}
   ${hidden ? `<p class="small brief-more">${hidden === 1 ? 'جدول مقارنة آخر' : hidden === 2 ? 'جدولا مقارنة آخران' : AR(hidden) + (hidden <= 10 ? ' جداول مقارنة أخرى' : ' جدول مقارنة آخر')} في هذه الوحدة تجدها في صفحة <button class="row-link" onclick="M.go('#unit-${u.id}-compare')">المقارنات</button>.</p>` : ''}`;
 }
+/* الوحدات المفتوحة في خلاصة المقرر تُحفظ للكتاب؛ وعند الطباعة تُفتح كلها ويُرفع الوضع الليلي، ثم يعود الأمران كما كانا */
+const sumOpen = () => store.get('sumOpen', []) || [];
+const sumAllLabel = () => UNITS.every(x => sumOpen().includes(x.id)) ? 'اطوِ الكل' : 'افتح الكل';
+let printing = null;
+let nightWas = null;
+window.addEventListener('beforeprint', () => { if (printing) return; nightWas = document.documentElement.getAttribute('data-night-mode'); document.documentElement.removeAttribute('data-night-mode'); printing = [...document.querySelectorAll('details.sum-unit:not([open])')]; printing.forEach(d => { d.open = true; }); });
+window.addEventListener('afterprint', () => { const p = printing || []; if (nightWas !== null) document.documentElement.setAttribute('data-night-mode', nightWas); nightWas = null; p.forEach(d => { d.open = false; }); setTimeout(() => { printing = null; }, 100); });
 function summaryView(u) {
   $('#main').innerHTML = `<div class="print-head">مسار · ${esc(C.title)} — ${u.isAll ? 'المقرر كاملًا' : u.name + ': ' + esc(u.title)} · ${esc(C.reference)} ص ${pagesOf(u)}</div>` +
   head('مراجعة قبل الاختبار', 'خلاصة ' + (u.isAll ? 'المقرر' : u.name), (u.isAll ? 'خلاصات ' + allUnitsGen() + ' متتابعة بترتيب ' + DW() + '. ' : '') + 'مرّ على المحاور جميعها، ثم أغلق الشرح واختبر قدرتك على استحضار العناوين والأفكار. الخلاصة تحتفظ بالشروط والقيود كما وردت.') +
@@ -1141,8 +1188,8 @@ function summaryView(u) {
   ${FRAMED ? '<p class="small print-hint">الطباعة غير متاحة داخل هذا العرض المضمَّن. للطباعة شغّل الموقع من ملفاته أو افتحه في نافذة مستقلة؛ الخلاصة مهيأة للطباعة.</p>' : ''}<p id="printHint" class="small print-hint" hidden>إن لم تظهر نافذة الطباعة، استخدم Ctrl+P على الحاسوب، أو قائمة المتصفح ثم «طباعة» على الهاتف.</p>
   ${(u.isAll ? UNITS : [u]).some(x => x.topics.some(t => t.brief)) ? `<div class="note brief-note">هذه خلاصة مختصرة لأصول ${DW()}: ${DG("عناوينها ومفاهيمها","عناوينه ومفاهيمه")} الرئيسية دون التفصيلات والأمثلة. والتفصيلات في <button class="row-link" onclick="M.go('#unit-${u.id}-maps')">خرائط المفاهيم</button> و<button class="row-link" onclick="M.go('#unit-${u.id}-compare')">المقارنات</button>.</div>` : ''}
   ${kLegend(u)}
-  ${u.isAll ? `<nav class="panel" aria-label="الانتقال إلى وحدة"><strong>انتقل إلى:</strong> ${UNITS.map(x => `<button class="row-link" onclick="document.getElementById('sum-${x.id}').scrollIntoView({behavior:'smooth'})">${x.name}</button>`).join(' · ')}</nav>` +
-    UNITS.map(x => `<section id="sum-${x.id}" class="sum-unit"><div class="sectionhead"><h2>${x.name}: ${esc(x.title)} <span class="small">(ص ${pagesOf(x)})</span></h2></div>${summaryBlocks(x, 'h3')}</section>`).join('')
+  ${u.isAll ? `<nav class="panel sum-nav" aria-label="الانتقال إلى وحدة"><strong>انتقل إلى:</strong><span class="sum-go">${UNITS.map(x => `<button type="button" aria-label="${x.name}: ${esc(x.title)}" title="${x.name}: ${esc(x.title)}" onclick="M.sumGo('${x.id}')">${uNum(x)}</button>`).join('')}</span><button type="button" class="sum-all" onclick="M.sumAll()">${sumAllLabel()}</button></nav>` +
+    UNITS.map(x => `<details id="sum-${x.id}" class="sum-unit" style="--u:${unitTone(x)}"${sumOpen().includes(x.id) ? ' open' : ''} ontoggle="M.sumFold('${x.id}',this.open)"><summary>${uNum(x)}<h2>${x.name}: ${esc(x.title)}</h2><span class="small">ص ${pagesOf(x)}</span></summary><div class="sum-body">${summaryBlocks(x, 'h3')}</div></details>`).join('')
   : summaryBlocks(u, 'h2')}` + foot();
 }
 
@@ -1231,13 +1278,16 @@ window.M = {
   cmp(uid, id) { cmpState[uid] = id; rerender(); },
   bankSet(k, v) { const b = bankState(); b[k] = v; store.set('bank', b); const s = ps('bank'); if (k !== 'view') { s.cur = null; } savePs('bank', s); rerender(); },
   figSet(k, v) { figF[k] = v; if (k === 'q') { const list = M._figFilter(); $('#figBody').innerHTML = figRows(list); $('#figCount').textContent = figCount(list.length, allFigures().length); } else rerender(); },
+  sumFold(id, on) { if (printing) return; const o = sumOpen().filter(x => x !== id); if (on) o.push(id); store.set('sumOpen', o); const b = document.querySelector('.sum-all'); if (b) b.textContent = sumAllLabel(); },
+  sumGo(id) { const d = document.getElementById('sum-' + id); d.open = true; d.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); d.querySelector('summary').focus({ preventScroll: true }); },
+  sumAll() { const all = [...document.querySelectorAll('details.sum-unit')], on = !all.every(d => d.open); all.forEach(d => { d.open = on; }); },
   print() { try { window.print(); } catch (e) { $('#printHint').hidden = false; } setTimeout(() => { const h = $('#printHint'); if (h) h.hidden = false; }, 600); },
   openActs() { go('#unit-' + UF + '-home'); },
   togglePin() { let f = store.get('favs', []); f = f.includes(UF) ? f.filter(x => x !== UF) : f.concat(UF); store.set('favs', f); rerender(); drFocus('.pin-btn'); },
   examStartOne() { startExam(UF, [UF], unitQs(UF).length); rerender(); },
   setScope(v) {
     if (R.mode === 'unit') { const tab = tabsFor(U[v]).some(t => t[0] === R.tab) ? R.tab : 'home'; scopeFocus = true; go('#unit-' + v + '-' + tab); return; }
-    UF = v; store.set('uf', v); rerender(); drFocus('#scopeSel');
+    UF = v; store.set('uf', v); rerender(); focusScope();
   },
   examStartAll() { const sel = store.get('mockSel', { units: UNITS.map(u => u.id), count: 20 }); if (!sel.units.length) return; startExam('all', UNITS.map(u => u.id).filter(id => sel.units.includes(id)), sel.count); rerender(); },
   mockUnit(id, on) { const sel = store.get('mockSel', { units: UNITS.map(u => u.id), count: 20 }); sel.units = on ? [...new Set(sel.units.concat(id))] : sel.units.filter(x => x !== id); store.set('mockSel', sel); rerender(); },
@@ -1297,8 +1347,18 @@ render(true);
     list.setAttribute('role', 'listbox');
     list.hidden = true;
     wrap.append(btn, list);
+    const rich = sel.id === 'scopeSel';   // قائمة الوحدات: رقم الوحدة في دائرة بلونها، ثم عنوانها
+    if (rich) { btn.id = 'scopeBtn'; list.id = 'scopeList'; list.setAttribute('aria-label', 'الوحدة'); btn.setAttribute('aria-controls', 'scopeList'); wrap.classList.add('lb-units'); }
+    const richInto = (el, opt) => {
+      const num = document.createElement('span'), txt = document.createElement('span');
+      num.className = 'un' + (opt.value === 'all' ? ' un-all' : ''); num.textContent = opt.dataset.n; num.style.setProperty('--u', opt.dataset.c); num.setAttribute('aria-hidden', 'true');
+      txt.className = 'lb-t'; txt.textContent = opt.dataset.l;
+      el.replaceChildren(num, txt);
+      if (opt.dataset.pin) { const st = document.createElement('span'); st.className = 'lb-pin'; st.textContent = '★'; st.setAttribute('aria-hidden', 'true'); el.append(st); }
+      el.setAttribute('aria-label', (el === btn ? 'الوحدة المختارة: ' : '') + opt.text.replace(/^● /, '').replace(/^★ /, 'مثبّتة، '));
+    };
     const selectedText = () => (sel.options[sel.selectedIndex] || {}).text || '';
-    const paint = () => { btn.textContent = selectedText(); };
+    const paint = () => { if (rich) richInto(btn, sel.options[sel.selectedIndex]); else btn.textContent = selectedText(); };
     const build = () => {
       list.innerHTML = '';
       const add = (opt, grp) => {
@@ -1309,14 +1369,18 @@ render(true);
         const on = opt.value === sel.value;
         li.setAttribute('aria-selected', on ? 'true' : 'false');
         li.className = on ? 'is-current' : '';
-        li.textContent = opt.text;
+        if (rich) richInto(li, opt); else li.textContent = opt.text;
         if (grp) li.classList.add('in-group');
         li.addEventListener('click', () => choose(opt.value));
         li.addEventListener('keydown', e => {
           if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); choose(opt.value); }
           if (e.key === 'ArrowDown') { e.preventDefault(); (li.nextElementSibling && focusOpt(li.nextElementSibling)); }
           if (e.key === 'ArrowUp') { e.preventDefault(); (li.previousElementSibling && focusOpt(li.previousElementSibling)); }
-          if (e.key === 'Escape') { e.preventDefault(); close(); btn.focus(); }
+          if (e.key === 'Home' || e.key === 'End') { e.preventDefault(); const all = list.querySelectorAll('[role="option"]'); focusOpt(all[e.key === 'Home' ? 0 : all.length - 1]); }
+          if (e.key.length === 1 && /\S/.test(e.key) && !e.ctrlKey && !e.metaKey) {   // البحث بأول حرف
+            const all = [...list.querySelectorAll('[role="option"]')], k = all.indexOf(li), hit = all.slice(k + 1).concat(all.slice(0, k)).find(o => (o.querySelector('.lb-t') || o).textContent.trim().startsWith(e.key));
+            if (hit) { e.preventDefault(); focusOpt(hit); }
+          }
         });
         list.appendChild(li);
       };
@@ -1355,12 +1419,15 @@ render(true);
     btn.addEventListener('keydown', e => {
       if (e.key === 'ArrowDown' && list.hidden) { e.preventDefault(); open(); }
     });
-    document.addEventListener('click', e => { if (!wrap.contains(e.target)) close(); });
+    wrap.addEventListener('focusout', e => { if (!list.hidden && e.relatedTarget && !wrap.contains(e.relatedTarget)) close(); });
+    wrap.addEventListener('keydown', e => { if (e.key === 'Escape' && !list.hidden) { e.preventDefault(); close(); btn.focus(); } });
+    wrap.closeList = close;
     paint();
     // بعد أي تغيير من خارج القائمة نحدّث النص المعروض
     sel.addEventListener('change', paint);
   };
-  const scan = () => document.querySelectorAll('select.topic-pick:not([data-upgraded])').forEach(upgrade);
+  document.addEventListener('click', e => document.querySelectorAll('.lb-wrap').forEach(w => { if (w.closeList && !w.contains(e.target)) w.closeList(); }));   // مستمع واحد لكل القوائم
+  const scan = () => document.querySelectorAll('select.topic-pick:not([data-upgraded]),#scopeSel:not([data-upgraded])').forEach(upgrade);
   new MutationObserver(scan).observe(document.body, { childList: true, subtree: true });
   scan();
 })();

@@ -23,6 +23,21 @@ function checkBook(dir) {
           if (!n) err.push('kinds ' + uid + ' t' + i + ' node «' + term + '» not a level-1 node'); if (!KN.includes(kk)) err.push('kinds ' + uid + ' «' + term + '» ' + kk); }); });
       Object.entries(k.c || {}).forEach(([cid, kk]) => { if (!u.comparisons.some(c => c.id === cid)) err.push('kinds ' + uid + ' table ' + cid); if (!KN.includes(kk)) err.push('kinds ' + uid + ' table ' + cid + ' ' + kk); }); });
   }
+  /* سلّم المراحل (data/ladders.js، اختياري): محور موجود، وrep/after تطابق عناصر الخلاصة ترتيبًا وعنوانًا، وثلاث درجات على الأقل بصفحات داخل الوحدة */
+  const lf = path.join(dir, 'data', 'ladders.js');
+  if (fs.existsSync(lf)) {
+    const L = load([lf]).ladders || {}, bp = path.join(dir, 'data', 'brief.js'), BR = fs.existsSync(bp) ? load([bp]).brief : null;
+    Object.keys(L).forEach(uid => { const u = M.units.find(x => x.id === uid); if (!u) { err.push('ladders unit ' + uid); return; }
+      L[uid].forEach(x => { const w = 'ladder ' + uid + ' t' + x.t + ' «' + x.title + '» ', t = u.topics[x.t]; if (!t) { err.push(w + 'topic'); return; }
+        const nodes = BR ? BR[uid].t[x.t].items : t.nodes;
+        (x.rep || []).concat(x.after ? [x.after] : []).forEach(k => { if (!nodes[k[0]] || nodes[k[0]][0] !== k[1]) err.push(w + 'item ' + k); });
+        if (!['steps', 'stages', 'pyramid'].includes(x.kind)) err.push(w + 'kind'); if (!['text', 'drawn'].includes(x.src)) err.push(w + 'src');
+        if (x.kind === 'pyramid' && x.src !== 'drawn') err.push(w + 'pyramid not drawn');
+        if (x.cut && !(x.after && nodes[x.after[0]][1].includes(x.cut))) err.push(w + 'cut');
+        nodes.forEach((n, i) => { if (!(x.rep || []).some(k => k[0] === i) && x.rep && ((n[n.length - 1] || {}).lv || 1) <= 2 && x.steps.some(s => s[0] === n[0]) && !x.same) err.push(w + 'item «' + n[0] + '» repeats a step'); });
+        if ((x.steps || []).length < 3) err.push(w + 'steps < 3');
+        x.steps.forEach(s => { if (s.length < 4 || s.length > 5 || !s[0] || typeof s[3] !== 'number' || s[3] < u.from || s[3] > u.to || (s.length === 5 && !(s[4] > s[3] && s[4] <= u.to))) err.push(w + 'step «' + s[0] + '» page ' + s[3]); if (/·\s*[٠-٩0-9]/.test(s.join(' '))) err.push(w + '· before digit'); }); }); });
+  }
   /* الخلاصة المختصرة (data/brief.js، اختيارية): محور لكل محور، وعناصر بصفحات داخل المحور، ومستويان فقط، وجداول موجودة */
   const bf = path.join(dir, 'data', 'brief.js');
   if (fs.existsSync(bf)) {
@@ -89,7 +104,7 @@ if (process.argv[2]) {
       console.log(b.id + ': قيد الإعداد (لم يُفحص محتواه)' + note); return; }
     const { M, err } = checkBook(path.join(ROOT, b.dir));
     /* data/all.js (الذي يحمّله الموقع) يجب أن يطابق الملفات المفردة */
-    const dd = path.join(ROOT, b.dir, 'data'), want = ['course', 'questions', 'notes', 'kinds', 'exercises', 'brief'].map(f => path.join(dd, f + '.js')).filter(f => fs.existsSync(f)).map(f => fs.readFileSync(f, 'utf8')).join('\n;\n');
+    const dd = path.join(ROOT, b.dir, 'data'), want = ['course', 'questions', 'notes', 'kinds', 'exercises', 'brief', 'ladders'].map(f => path.join(dd, f + '.js')).filter(f => fs.existsSync(f)).map(f => fs.readFileSync(f, 'utf8')).join('\n;\n');
     if (!fs.existsSync(path.join(dd, 'all.js')) || fs.readFileSync(path.join(dd, 'all.js'), 'utf8') !== want) err.push('data/all.js قديم: شغّل python3 tools/bundle.py');
     if (M.units.length !== b.units) err.push('library units ' + b.units + ' ≠ ' + M.units.length);
     if (M.questions.length !== b.questions) err.push('library questions ' + b.questions + ' ≠ ' + M.questions.length);
