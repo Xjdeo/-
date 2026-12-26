@@ -1,15 +1,99 @@
 {
   "description": "سجل منع التكرار لتقارير الذكاء الاصطناعي اليومية. يُقرأ قبل كل تقرير ويُحدَّث بعده.",
   "last_report": {
-    "date": "2026-12-19",
-    "prepared_at": "2026-12-19T09:40:00+03:00",
-    "coverage_start": "2026-12-12T09:40:00+03:00",
-    "coverage_end": "2026-12-19T09:40:00+03:00",
-    "file": "ai-reports/reports/2026-12-19.md",
-    "doc_url": "https://claude.ai/artifact/9pWV8XQCw71YWLWFkCmHDf",
+    "date": "2026-12-26",
+    "prepared_at": "2026-12-26T09:40:00+03:00",
+    "coverage_start": "2026-12-19T09:40:00+03:00",
+    "coverage_end": "2026-12-26T09:40:00+03:00",
+    "file": "ai-reports/reports/2026-12-26.md",
+    "doc_url": "https://claude.ai/artifact/YSFDasipqf9iZT8ivN4dn1",
     "cadence": "weekly (Saturday)"
   },
   "items": [
+    {
+      "id": "openai-financial-services-canada",
+      "title": "ChatGPT for Financial Services; OpenAI office in Canada",
+      "company": "OpenAI",
+      "url": "https://openai.com/news/",
+      "announced": "2026-12-22",
+      "first_listed": "2026-12-26",
+      "availability": "unverified",
+      "verification": "official-search",
+      "notes": "titles only"
+    },
+    {
+      "id": "anthropic-projects-messaging",
+      "title": "Projects can message each other (beta); Resumable Messages beta",
+      "company": "Anthropic",
+      "url": "https://claude.com/changelog",
+      "announced": "2026-12-22",
+      "first_listed": "2026-12-26",
+      "availability": "beta",
+      "verification": "official-search"
+    },
+    {
+      "id": "anthropic-opus-sonnet-5-6",
+      "title": "Claude Opus 5.6 and Sonnet 5.6",
+      "company": "Anthropic",
+      "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+      "announced": "2026-12-21",
+      "first_listed": "2026-12-26",
+      "availability": "app, API, Bedrock, Google Cloud, Foundry",
+      "verification": "official-search",
+      "notes": "Opus $4/$20, Sonnet $2/$10; 1M context; 2x usage promo to 2027-01-03"
+    },
+    {
+      "id": "anthropic-alignment-reports-constitution-3d",
+      "title": "Alignment reports, constitution update, self-improvement speed-limit pilot, Claude 3D Builds beta",
+      "company": "Anthropic",
+      "url": "https://www.anthropic.com/news",
+      "announced": "2026-12-21",
+      "first_listed": "2026-12-26",
+      "availability": "published / beta",
+      "verification": "official-search"
+    },
+    {
+      "id": "openai-voyager-gpt-ada",
+      "title": "OpenAI Voyager program and GPT-Ada (invite-only preview)",
+      "company": "OpenAI",
+      "url": "https://openai.com/index/voyager/",
+      "announced": "2026-12-21",
+      "first_listed": "2026-12-26",
+      "availability": "invite-only",
+      "verification": "official-search"
+    },
+    {
+      "id": "openai-gpt-6-2-cyber",
+      "title": "GPT-6.2 Cyber",
+      "company": "OpenAI",
+      "url": "https://openai.com/news/product-releases/",
+      "announced": "2026-12-21",
+      "first_listed": "2026-12-26",
+      "availability": "unverified",
+      "verification": "official-search",
+      "notes": "title only"
+    },
+    {
+      "id": "mistral-voxtral-3-1",
+      "title": "Voxtral 3.1 audio family (public preview)",
+      "company": "Mistral AI",
+      "url": "https://docs.mistral.ai/resources/release-notes/2026-12-21-voxtral-3-1-audio-family",
+      "announced": "2026-12-21",
+      "first_listed": "2026-12-26",
+      "availability": "public preview",
+      "verification": "official-search"
+    },
+    {
+      "id": "google-gemini-helium",
+      "title": "Gemini Helium",
+      "company": "Google",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/",
+      "announced": "2026-12-18",
+      "first_listed": "2026-12-26",
+      "availability": "API, app, Gemini for business; cyber variant allowlisted (Dec 23)",
+      "verification": "official-search",
+      "notes": "backfill; was unconfirmed"
+    },
     {
       "id": "openai-gpt-live-1-2",
       "title": "GPT-Live-1.2 with full-duplex video; Egyptian Arabic voices",
@@ -1000,17 +1084,33 @@
       "company": "various",
       "url": "https://www.startrise.io/models/",
       "first_listed": "2026-12-19",
-      "status": "secondary/trackers"
+      "status": "secondary/trackers; Gemini Helium since confirmed (2026-12-26)"
+    },
+    {
+      "id": "helium-replaces-hydrogen",
+      "title": "Gemini Helium replacing Gemini 4 Hydrogen",
+      "company": "Google",
+      "url": "https://discuss.ai.google.dev/t/feedback-please-keep-gemini-4-hydrogen-available-in-google-ai-studio-legacy-paid-tier-helium-is-not-a-safe-1-1-replacement-for-strict-fact-checking-complex-prompts/215984",
+      "first_listed": "2026-12-26",
+      "status": "forum only"
+    },
+    {
+      "id": "tencent-hy4-1-qwen3-8-flash-next",
+      "title": "Tencent Hy4.1 Flash (Dec 24); Qwen3.8 Flash Next (Dec 15)",
+      "company": "Tencent; Alibaba",
+      "url": "https://llmgateway.io/timeline/2026",
+      "first_listed": "2026-12-26",
+      "status": "trackers only"
     }
   ],
   "upcoming": [
     {
-      "date": "TBD",
-      "event": "Mistral 5 final release (after preview)"
+      "date": "2027-01-03",
+      "event": "Claude 2x usage promotion ends (4pm PT)"
     },
     {
-      "date": "2026-12",
-      "event": "Copilot Code GA (plan)"
+      "date": "TBD",
+      "event": "Mistral 5 final release (after preview)"
     },
     {
       "date": "TBD",
@@ -1043,6 +1143,10 @@
     {
       "date": "TBD",
       "event": "ERNIE 5.5 Flash Preview weights"
+    },
+    {
+      "date": "2027-12-21",
+      "event": "Opus 5.6 / Sonnet 5.6 retirement not before"
     }
   ],
   "unlogged_daily_reports_backfilled": [
